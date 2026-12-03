@@ -1,0 +1,406 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block content_title %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block title %}Vehicles | FAST CARS{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="fc-app">
+
+
+    <aside class="fc-sidebar">
+        <a href="{% url 'admin-dashboard' %}" class="fc-brand">
+            <span class="fc-brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <div class="fc-nav-label">OVERVIEW</div>
+        <a class="fc-nav-link" href="{% url 'admin-dashboard' %}">
+            Dashboard
+        </a>
+
+        <div class="fc-nav-label">FLEET</div>
+        <a class="fc-nav-link" href="{% url 'admin-brands' %}">
+            Brands
+        </a>
+        <a class="fc-nav-link active" href="{% url 'admin-vehicles' %}">
+            Vehicles
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_booking_changelist' %}">
+            Bookings
+        </a>
+
+        <div class="fc-nav-label">CUSTOMERS</div>
+        <a class="fc-nav-link" href="{% url 'admin:core_users_changelist' %}">
+            Registered users
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_testimonial_changelist' %}">
+            Testimonials
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_contactquery_changelist' %}">
+            Contact queries
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_subscriber_changelist' %}">
+            Subscribers
+        </a>
+
+        <div class="fc-nav-label">WEBSITE</div>
+        <a class="fc-nav-link" href="{% url 'admin:core_showcase_changelist' %}">
+            Pages
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_contactinfo_changelist' %}">
+            Contact details
+        </a>
+
+        <div class="fc-nav-label">ACCOUNT</div>
+        <a class="fc-nav-link" href="{% url 'admin:password_change' %}">
+            Change password
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:logout' %}">
+            Log out
+        </a>
+    </aside>
+
+
+    <main class="fc-main">
+
+        <header class="fc-topbar">
+            <div class="fc-breadcrumb">Admin / Fleet / Vehicles</div>
+
+            <div class="fc-topbar-right">
+                <div class="fc-search">
+                    <span>⌕</span>
+                    <input type="search" placeholder="Search..." id="vehicleSearch">
+                </div>
+
+                <div class="fc-notification">✉</div>
+
+                <div class="fc-profile">
+            <span class="fc-avatar">
+                {{ request.user.first_name|first|default:request.user.email|first|upper }}
+            </span>
+                    <span>
+                <strong>{{ request.user.get_full_name|default:request.user.email }}</strong>
+                <small>Administrator</small>
+            </span>
+                </div>
+            </div>
+        </header>
+
+
+        <section class="fc-content fc-vehicles-content">
+
+            <div class="fc-page-heading">
+                <div>
+                    <h1>Vehicles</h1>
+                    <p>Manage your vehicle listings and availability.</p>
+                </div>
+
+                <a href="{% url 'admin-post-vehicle' %}" class="fc-vehicle-primary-button">
+                    <span class="fc-vehicle-add-icon">+</span>
+                    <span>Post a vehicle</span>
+                </a>
+            </div>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="fc-brand-message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <div class="fc-vehicles-panel">
+
+                <form method="get" class="fc-vehicle-filters">
+
+                    <div class="fc-vehicle-search">
+                        <input
+                                type="search"
+                                name="q"
+                                placeholder="Search vehicles..."
+                                value="{{ search_query }}"
+                        >
+                    </div>
+
+                    <select name="brand">
+                        <option value="">All brands</option>
+                        {% for brand in brands %}
+                        <option value="{{ brand.id }}"
+                                {% if selected_brand == brand.id|stringformat:"s" %}selected{% endif %}>
+                        {{ brand.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="category">
+                        <option value="">All categories</option>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}"
+                                {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                        {{ category.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+
+                    <select name="status">
+                        <option value="">All statuses</option>
+                        <option value="available" {% if selected_status == "available" %}selected{% endif %}>Available</option>
+                        <option value="unavailable" {% if selected_status == "unavailable" %}selected{% endif %}>Unavailable</option>
+                        <option value="maintenance" {% if selected_status == "maintenance" %}selected{% endif %}>Maintenance</option>
+                    </select>
+
+                    <select name="publication_status">
+                        <option value="">All publication statuses</option>
+                        <option value="published" {% if selected_publication_status == "published" %}selected{% endif %}>
+                        Published
+                        </option>
+                        <option value="draft" {% if selected_publication_status == "draft" %}selected{% endif %}>
+                        Draft
+                        </option>
+                    </select>
+
+                    <button type="submit" class="fc-vehicle-filter-button">
+                        Filter
+                    </button>
+
+                </form>
+
+                <div class="fc-vehicles-summary">
+                    <span>{{ total_vehicles }} vehicle{{ total_vehicles|pluralize }}</span>
+                </div>
+
+                <div class="fc-table-scroll">
+                    <table class="fc-vehicles-table">
+                        <thead>
+                        <tr>
+                            <th>Vehicle</th>
+                            <th>Brand</th>
+                            <th>Category</th>
+                            <th>Daily rate</th>
+                            <th>Seats</th>
+                            <th>Fuel</th>
+                            <th>Status</th>
+                            <th>Publication Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        {% for vehicle in vehicles %}
+                        <tr>
+                            <td>
+                                <div class="fc-vehicle-identity">
+                                    {% if vehicle.images %}
+                                    <img src="{{ vehicle.images.0 }}" alt="{{ vehicle }}">
+                                    {% else %}
+                                    <div class="fc-vehicle-image-placeholder">
+                                        No image available
+                                    </div>
+                                    {% endif %}
+
+                                    <div>
+                                        <strong>{{ vehicle.model }}</strong>
+                                        <small>{{ vehicle.registration_number }}</small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>{{ vehicle.brand.name }}</td>
+                            <td>{{ vehicle.category.name }}</td>
+                            <td>₦{{ vehicle.daily_rate|floatformat:2 }}</td>
+                            <td>{{ vehicle.seats }}</td>
+                            <td>{{ vehicle.get_fuel_type_display }}</td>
+
+                            <td>
+                                        <span class="fc-vehicle-status {{ vehicle.availability_status }}">
+                                            {{ vehicle.get_availability_status_display }}
+                                        </span>
+                            </td>
+
+                            <td>
+                                {% if vehicle.is_published %}
+                                    <span class="fc-publication-status published">
+                                        Published
+                                    </span>
+                                {% else %}
+                                    <span class="fc-publication-status draft">
+                                         Draft
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="fc-vehicle-actions">
+                                    <a href="{% url 'admin-view-vehicle' vehicle.id %}" title="View">
+                                        <span>↗</span>
+                                    </a>
+                                    <a href="{% url 'admin-edit-vehicle' vehicle.id %}" title="Edit">
+                                        <span>✎</span>
+                                    </a>
+
+                                    <form method="POST"
+                                          action="{% url 'admin-toggle-publication' vehicle.id %}">
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                title="{% if vehicle.is_published %}Unpublish{% else %}Publish{% endif %}"
+                                                class="{% if vehicle.is_published %}fc-unpublish-button{% else %}fc-publish-button{% endif %}">
+                                            {% if vehicle.is_published %}
+                                            <span>↓</span>
+                                            {% else %}
+                                            <span>↑</span>
+                                            {% endif %}
+                                        </button>
+                                    </form>
+
+                                    <form method="POST"
+                                          action="{% url 'admin-delete-vehicle' vehicle.id %}"
+
+                                        {% csrf_token %}
+
+                                    <button type="button"
+                                            class="fc-delete-trigger"
+                                            title="Delete"
+                                            data-vehicle-name="{{ vehicle.brand.name }} {{ vehicle.model }}">
+                                        <span>×</span>
+                                    </button>
+
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="fc-vehicles-empty">
+                                No vehicles found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if page_obj.has_other_pages %}
+                <div class="fc-brand-pagination">
+                        <span>
+                            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        </span>
+
+                    <div class="fc-pagination-links">
+                        {% if page_obj.has_previous %}
+                        <a href="?q={{ search_query|urlencode }}&brand={{ selected_brand }}&category={{ selected_category }}&status={{ selected_status }}&page={{ page_obj.previous_page_number }}">Previous</a>
+                        {% endif %}
+
+                        {% if page_obj.has_next %}
+                        <a href="?q={{ search_query|urlencode }}&brand={{ selected_brand }}&category={{ selected_category }}&status={{ selected_status }}&page={{ page_obj.next_page_number }}">Next</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Delete Vehicle Confirmation Modal -->
+            <div class="fc-modal-overlay" id="deleteVehicleModal">
+                <div class="fc-confirm-modal">
+
+                    <div class="fc-modal-warning-icon">
+                        !
+                    </div>
+
+                    <h2>Delete vehicle?</h2>
+
+                    <p>
+                        Are you sure you want to delete
+                        <strong id="deleteVehicleName"></strong>?
+                        This action cannot be undone.
+                    </p>
+
+                    <div class="fc-modal-actions">
+                        <button type="button" id="cancelVehicleDelete">
+                            Cancel
+                        </button>
+
+                        <button type="button" id="confirmVehicleDelete">
+                            Delete vehicle
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script>
+    document.querySelectorAll(".fc-brand-message").forEach(function(message) {
+        setTimeout(function() {
+            message.classList.add("fc-message-hide");
+            setTimeout(function() {
+                message.remove();
+            }, 400);
+        }, 4000);
+    });
+</script>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const modal = document.getElementById("deleteVehicleModal");
+        const vehicleName = document.getElementById("deleteVehicleName");
+        const cancelButton = document.getElementById("cancelVehicleDelete");
+        const confirmButton = document.getElementById("confirmVehicleDelete");
+
+        let selectedDeleteForm = null;
+
+        // Open modal when a delete button is clicked
+        document.querySelectorAll(".fc-delete-trigger").forEach(button => {
+            button.addEventListener("click", function () {
+                selectedDeleteForm = this.closest("form");
+
+                vehicleName.textContent = this.dataset.vehicleName;
+                modal.classList.add("active");
+            });
+        });
+
+        // Close modal
+        cancelButton.addEventListener("click", function () {
+            modal.classList.remove("active");
+            selectedDeleteForm = null;
+        });
+
+        // Confirm deletion
+        confirmButton.addEventListener("click", function () {
+            if (selectedDeleteForm) {
+                selectedDeleteForm.submit();
+            }
+        });
+
+        // Close when clicking outside the modal
+        modal.addEventListener("click", function (event) {
+            if (event.target === modal) {
+                modal.classList.remove("active");
+                selectedDeleteForm = null;
+            }
+        });
+
+        // Close with Escape key
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                modal.classList.remove("active");
+                selectedDeleteForm = null;
+            }
+        });
+    });
+</script>
+
+{% endblock %}
