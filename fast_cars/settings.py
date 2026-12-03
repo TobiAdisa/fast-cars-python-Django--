@@ -141,3 +141,8 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+EMAILJS_SERVICE_ID = env('EMAILJS_SERVICE_ID', default='')
+EMAILJS_PUBLIC_KEY = env('EMAILJS_PUBLIC_KEY', default='')
+EMAILJS_OTP_TEMPLATE_ID = env('EMAILJS_OTP_TEMPLATE_ID', default='')
+EMAILJS_RENTAL_TEMPLATE_ID = env('EMAILJS_RENTAL_TEMPLATE_ID', default='')
