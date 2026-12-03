@@ -1,0 +1,326 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f6f6f2;
+    color: #111111;
+    min-height: 100vh;
+}
+
+/* Main Layout */
+
+.signup-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* Left Hero Section */
+
+.signup-hero {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 48px;
+    color: #ffffff;
+}
+
+.signup-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.35) 0%,
+            rgba(0, 0, 0, 0.05) 50%,
+            rgba(0, 0, 0, 0.85) 100%
+    );
+    z-index: 1;
+}
+
+.brand-header,
+.hero-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-badge {
+    background-color: #f6c026;
+    color: #111111;
+    font-weight: 800;
+    font-size: 16px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+}
+
+.brand-name {
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.8px;
+}
+
+.hero-footer h2 {
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.7px;
+}
+
+.hero-footer p {
+    font-size: 13px;
+    color: #d1d5db;
+    font-weight: 400;
+}
+
+/* Right Form Section */
+
+.signup-form-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 24px;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.form-title {
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.9px;
+    margin-bottom: 8px;
+}
+
+.form-subtitle {
+    font-size: 13px;
+    color: #666666;
+    margin-bottom: 28px;
+    font-weight: 400;
+}
+
+.form-subtitle a {
+    color: #111111;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.form-subtitle a:hover {
+    text-decoration: underline;
+}
+
+/* Form Fields */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #252525;
+}
+
+.input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-box input,
+.input-box select {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 400;
+    background-color: #ffffff;
+    border: 1px solid #dededb;
+    border-radius: 6px;
+    color: #111111;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+    border-color: #c49a20;
+    box-shadow: 0 0 0 3px rgba(246, 192, 38, 0.12);
+}
+
+.input-box input::placeholder {
+    color: #a0a0a0;
+}
+
+/* Password Toggle */
+
+.input-box input[type="password"],
+.input-box input[type="text"] {
+    padding-right: 46px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: #858585;
+    transition: color 0.2s;
+}
+
+.toggle-password:hover {
+    color: #111111;
+}
+
+.toggle-password:focus {
+    outline: none;
+}
+
+.toggle-password svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Helper Text */
+
+.helper-text {
+    display: block;
+    font-size: 11px;
+    color: #777777;
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.password-match {
+    color: #218838;
+}
+
+.password-mismatch {
+    color: #c62828;
+}
+
+/* Terms Checkbox */
+
+.terms-row {
+    margin-bottom: 20px;
+    font-size: 12px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    color: #444444;
+}
+
+.checkbox-label input[type="checkbox"] {
+    accent-color: #111111;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.checkbox-label a {
+    color: #111111;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+/* Submit Button */
+
+.btn-submit {
+    width: 100%;
+    background-color: #f6c026;
+    color: #111111;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: #e5b01c;
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+/* Django Messages */
+
+.form-message {
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.form-message.error {
+    background-color: #ffe5e5;
+    color: #c62828;
+}
+
+.form-message.success {
+    background-color: #e5f5e9;
+    color: #218838;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 768px) {
+
+    .signup-container {
+        grid-template-columns: 1fr;
+    }
+
+    .signup-hero {
+        min-height: 220px;
+        padding: 24px;
+    }
+
+    .hero-footer h2 {
+        font-size: 24px;
+    }
+
+    .signup-form-panel {
+        padding: 35px 22px;
+    }
+
+    .form-wrapper {
+        max-width: 460px;
+    }
+}

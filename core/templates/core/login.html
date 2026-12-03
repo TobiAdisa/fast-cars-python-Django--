@@ -1,0 +1,217 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Log In - FAST CARS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-hero" style="background-image: url('{% static 'images/lexus-rx.png' %}');">
+
+        <div class="brand-header">
+            <div class="brand-badge">F</div>
+            <span class="brand-name">FAST CARS</span>
+        </div>
+
+        <div class="hero-footer">
+            <h2>Book in minutes. Drive today.</h2>
+            <p>Over 18,000 trips completed in Lagos and Ibadan.</p>
+        </div>
+
+    </div>
+
+
+    <div class="login-form-panel">
+
+        <div class="form-wrapper">
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="form-message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <h1 class="form-title">Welcome back</h1>
+
+            <p class="form-subtitle">
+                New to FAST CARS?
+                <a href="/signup/">Create an account</a>
+            </p>
+
+
+            <form action="" method="POST" id="login-form">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label for="login_email">Email</label>
+
+                    <div class="input-box">
+
+                        <input type="email"
+                               id="login_email"
+                               name="email"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="login_password">Password</label>
+
+                    <div class="input-box">
+
+                        <input type="password"
+                               id="login_password"
+                               name="password"
+                               required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword()"
+                                aria-label="Show password">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round">
+
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="login-options">
+
+                    <label class="checkbox-label">
+
+                        <input type="checkbox" name="remember_me" checked>
+
+                        <span>Remember me</span>
+
+                    </label>
+
+                    <a href="{% url 'forgot_verify' %}" class="forgot-link">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+
+                <button type="submit" class="btn-login">
+                    Log in
+                </button>
+
+            </form>
+
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+
+            <button type="button"
+                    class="btn-guest"
+                    onclick="window.location.href='/cars/'">
+
+                Continue as guest — browse cars
+
+            </button>
+
+
+            <p class="admin-note">
+                Fleet staff? Use the
+                <a href="/admin/">admin login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function togglePassword() {
+
+        const passwordInput = document.getElementById('login_password');
+        const button = document.querySelector('.toggle-password');
+
+        if (passwordInput.type === 'password') {
+
+            passwordInput.type = 'text';
+
+            button.innerHTML = `
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                    <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7s-3.6 7-10 7a10.5 10.5 0 0 1-3-.4"/>
+                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7"/>
+
+                </svg>
+            `;
+
+            button.setAttribute('aria-label', 'Hide password');
+
+        } else {
+
+            passwordInput.type = 'password';
+
+            button.innerHTML = `
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+
+                </svg>
+            `;
+
+            button.setAttribute('aria-label', 'Show password');
+        }
+    }
+
+</script>
+
+</body>
+</html>
