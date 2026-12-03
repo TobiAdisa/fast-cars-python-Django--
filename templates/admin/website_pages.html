@@ -1,0 +1,461 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content_title %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block title %}Pages | FAST CARS{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="fc-app">
+
+    <!-- SIDEBAR -->
+    <aside class="fc-sidebar">
+
+        <a href="{% url 'admin-dashboard' %}" class="fc-brand">
+            <span class="fc-brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <div class="fc-nav-label">OVERVIEW</div>
+        <a class="fc-nav-link" href="{% url 'admin-dashboard' %}">
+            Dashboard
+        </a>
+
+        <div class="fc-nav-label">FLEET</div>
+        <a class="fc-nav-link" href="{% url 'admin-brands' %}">Brands</a>
+        <a class="fc-nav-link" href="{% url 'admin-vehicles' %}">Vehicles</a>
+        <a class="fc-nav-link" href="{% url 'admin-bookings' %}">Bookings</a>
+
+        <div class="fc-nav-label">CUSTOMERS</div>
+        <a class="fc-nav-link" href="{% url 'admin-registered-users' %}">
+            Registered users
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin-testimonials' %}">
+            Testimonials
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin-contact-queries' %}">
+            Contact queries
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_subscriber_changelist' %}">
+            Subscribers
+        </a>
+
+        <div class="fc-nav-label">WEBSITE</div>
+        <a class="fc-nav-link active" href="{% url 'admin-website-pages' %}">
+            Pages
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_contactinfo_changelist' %}">
+            Contact details
+        </a>
+
+        <div class="fc-nav-label">ACCOUNT</div>
+        <a class="fc-nav-link" href="{% url 'admin:password_change' %}">
+            Change password
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:logout' %}">
+            Log out
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="fc-main">
+
+        <!-- TOPBAR -->
+        <header class="fc-topbar">
+
+            <div class="fc-breadcrumb">
+                Admin / Website / Pages
+            </div>
+
+            <div class="fc-topbar-right">
+
+                <div class="fc-search">
+                    <span>⌕</span>
+                    <input type="search" placeholder="Search...">
+                </div>
+
+                <div class="fc-notification">✉</div>
+
+                <div class="fc-profile">
+                    <span class="fc-avatar">
+                        {{ request.user.first_name|first|default:request.user.email|first|upper }}
+                    </span>
+                    <span>
+                        <strong>
+                            {{ request.user.get_full_name|default:request.user.email }}
+                        </strong>
+                        <small>Administrator</small>
+                    </span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="fc-content">
+
+            <div class="fc-page-heading">
+                <div>
+                    <h1>Pages</h1>
+                    <p>Edit the text shown on the website</p>
+                </div>
+            </div>
+
+
+            {% if saved %}
+            <div class="fc-pages-success fc-auto-dismiss">
+                <span>✓</span>
+                {{ selected_page.title }} updated successfully
+            </div>
+            {% endif %}
+
+
+            {% if error == "required" %}
+            <div class="fc-pages-error">
+                Please provide both a page title and content.
+            </div>
+            {% endif %}
+
+
+            <div class="fc-pages-layout">
+
+                <!-- PAGE SELECTOR -->
+                <aside class="fc-pages-sidebar">
+
+                    {% for value, label in page_options %}
+
+                    <a
+                            href="{% url 'admin-website-pages' %}?page={{ value }}"
+                            class="fc-page-selector {% if selected_type == value %}active{% endif %}"
+                    >
+
+                        <strong>{{ label }}</strong>
+
+                        <small>
+                            {% for page in page_records %}
+                            {% if page.content_type == value %}
+                            Last edited {{ page.updated_at|date:"d M Y" }}
+                            {% endif %}
+                            {% endfor %}
+
+                            {% if selected_page and selected_type == value %}
+                            Last edited {{ selected_page.updated_at|date:"d M Y" }}
+                            {% endif %}
+
+                            {% if not selected_page and selected_type == value %}
+                            Not created yet
+                            {% endif %}
+                        </small>
+
+                    </a>
+
+                    {% endfor %}
+
+                </aside>
+
+
+                <!-- PAGE EDITOR -->
+                <div class="fc-pages-editor-panel">
+
+                    <form
+                            method="POST"
+                            id="fcPageEditorForm"
+                            class="fc-page-editor-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <input
+                                type="hidden"
+                                name="page_type"
+                                value="{{ selected_type }}"
+                        >
+
+
+                        <!-- PAGE TITLE -->
+                        <div class="fc-page-title-field">
+
+                            <label for="fcPageTitle">
+                                Page title
+                            </label>
+
+                            <div class="fc-page-title-input">
+
+                                <span aria-hidden="true">▤</span>
+
+                                <input
+                                        type="text"
+                                        id="fcPageTitle"
+                                        name="title"
+                                        value="{{ selected_page.title|default:'' }}"
+                                        placeholder="Enter page title"
+                                        required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EDITOR TOOLBAR -->
+                        <div class="fc-editor-toolbar">
+
+                            <button type="button" data-command="bold"
+                                    title="Bold">
+                                B
+                            </button>
+
+                            <button type="button" data-command="italic"
+                                    title="Italic">
+                                <i>I</i>
+                            </button>
+
+                            <button type="button" data-command="formatBlock"
+                                    data-value="H2" title="Heading 2">
+                                H2
+                            </button>
+
+                            <button type="button" data-command="insertUnorderedList"
+                                    title="Bulleted list">
+                                List
+                            </button>
+
+                            <button type="button" id="fcInsertLink"
+                                    title="Insert link">
+                                Link
+                            </button>
+
+                        </div>
+
+
+                        <!-- CONTENT EDITOR -->
+                        <div
+                                class="fc-page-content-editor"
+                                id="fcPageContentEditor"
+                                contenteditable="true"
+                                role="textbox"
+                                aria-label="Page content editor"
+                                aria-multiline="true"
+                        >{% if selected_page %}{{ selected_page.content|safe }}{% endif %}</div>
+
+                        <textarea
+                                name="content"
+                                id="fcPageContentInput"
+                                hidden
+                                required
+                        ></textarea>
+
+
+                        <!-- EDITOR ACTIONS -->
+                        <div class="fc-page-editor-actions">
+
+                            <button
+                                    type="button"
+                                    class="fc-page-preview-button"
+                                    id="fcPagePreviewButton"
+                            >
+                                Preview
+                            </button>
+
+                            <button
+                                    type="submit"
+                                    class="fc-page-save-button"
+                            >
+                                Save changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- PREVIEW MODAL -->
+<div class="fc-page-preview-overlay" id="fcPagePreviewOverlay">
+
+    <div class="fc-page-preview-modal">
+
+        <div class="fc-page-preview-header">
+
+            <div>
+                <h2>Page preview</h2>
+                <p>Preview how this content will appear</p>
+            </div>
+
+            <button
+                    type="button"
+                    id="fcClosePagePreview"
+                    aria-label="Close preview"
+            >
+                &times;
+            </button>
+
+        </div>
+
+        <div class="fc-page-preview-body">
+
+            <h1 id="fcPreviewTitle"></h1>
+
+            <div id="fcPreviewContent"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const editor = document.getElementById("fcPageContentEditor");
+        const contentInput = document.getElementById("fcPageContentInput");
+        const form = document.getElementById("fcPageEditorForm");
+
+        const titleInput = document.getElementById("fcPageTitle");
+
+        const previewOverlay = document.getElementById("fcPagePreviewOverlay");
+        const previewButton = document.getElementById("fcPagePreviewButton");
+        const closePreview = document.getElementById("fcClosePagePreview");
+
+        const previewTitle = document.getElementById("fcPreviewTitle");
+        const previewContent = document.getElementById("fcPreviewContent");
+
+
+        // FORMATTING TOOLBAR
+        document.querySelectorAll(".fc-editor-toolbar button[data-command]")
+            .forEach(function (button) {
+
+                button.addEventListener("click", function () {
+
+                    editor.focus();
+
+                    const command = this.dataset.command;
+                    const value = this.dataset.value || null;
+
+                    if (command === "formatBlock") {
+                        document.execCommand(command, false, value);
+                    } else {
+                        document.execCommand(command, false, null);
+                    }
+
+                });
+
+            });
+
+
+        // INSERT LINK
+        document.getElementById("fcInsertLink").addEventListener(
+            "click",
+            function () {
+
+                editor.focus();
+
+                const url = prompt("Enter the link URL:");
+
+                if (url) {
+                    document.execCommand("createLink", false, url);
+                }
+
+            }
+        );
+
+
+        // SYNC CONTENT WITH FORM
+        function syncContent() {
+            contentInput.value = editor.innerHTML;
+        }
+
+        editor.addEventListener("input", syncContent);
+
+
+        // SAVE
+        form.addEventListener("submit", function (event) {
+
+            syncContent();
+
+            if (!editor.innerText.trim()) {
+                event.preventDefault();
+                alert("Please enter page content.");
+                editor.focus();
+                return;
+            }
+
+        });
+
+
+        // PREVIEW
+        previewButton.addEventListener("click", function () {
+
+            syncContent();
+
+            previewTitle.textContent = titleInput.value || "Untitled page";
+            previewContent.innerHTML = editor.innerHTML;
+
+            previewOverlay.classList.add("active");
+            document.body.style.overflow = "hidden";
+
+        });
+
+
+        // CLOSE PREVIEW
+        function closePreviewModal() {
+            previewOverlay.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        closePreview.addEventListener("click", closePreviewModal);
+
+        previewOverlay.addEventListener("click", function (event) {
+
+            if (event.target === previewOverlay) {
+                closePreviewModal();
+            }
+
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closePreviewModal();
+            }
+
+        });
+
+        // AUTO-DISMISS SUCCESS AND ERROR MESSAGES
+document.querySelectorAll(".fc-auto-dismiss").forEach(function (toast) {
+
+    setTimeout(function () {
+        toast.classList.add("fc-toast-hide");
+
+        setTimeout(function () {
+            toast.remove();
+        }, 500);
+
+    }, 4000);
+
+});
+
+    });
+</script>
+
+{% endblock %}

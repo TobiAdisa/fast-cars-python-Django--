@@ -1,0 +1,530 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block content_title %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block title %}Testimonials | FAST CARS{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="fc-app">
+
+    <aside class="fc-sidebar">
+        <a href="{% url 'admin-dashboard' %}" class="fc-brand">
+            <span class="fc-brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <div class="fc-nav-label">OVERVIEW</div>
+        <a class="fc-nav-link" href="{% url 'admin-dashboard' %}">
+            Dashboard
+        </a>
+
+        <div class="fc-nav-label">FLEET</div>
+        <a class="fc-nav-link" href="{% url 'admin-brands' %}">Brands</a>
+        <a class="fc-nav-link" href="{% url 'admin-vehicles' %}">Vehicles</a>
+        <a class="fc-nav-link" href="{% url 'admin-bookings' %}">Bookings</a>
+
+        <div class="fc-nav-label">CUSTOMERS</div>
+        <a class="fc-nav-link" href="{% url 'admin:core_users_changelist' %}">
+            Registered users
+        </a>
+        <a class="fc-nav-link active" href="{% url 'admin-testimonials' %}">
+            Testimonials
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_contactquery_changelist' %}">
+            Contact queries
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_subscriber_changelist' %}">
+            Subscribers
+        </a>
+
+        <div class="fc-nav-label">WEBSITE</div>
+        <a class="fc-nav-link" href="{% url 'admin:core_showcase_changelist' %}">
+            Pages
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_contactinfo_changelist' %}">
+            Contact details
+        </a>
+
+        <div class="fc-nav-label">ACCOUNT</div>
+        <a class="fc-nav-link" href="{% url 'admin:password_change' %}">
+            Change password
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:logout' %}">
+            Log out
+        </a>
+    </aside>
+
+    <main class="fc-main">
+
+        <header class="fc-topbar">
+            <div class="fc-breadcrumb">Admin / Customers / Testimonials</div>
+
+            <div class="fc-topbar-right">
+                <div class="fc-search">
+                    <span>⌕</span>
+                    <input type="search" placeholder="Search...">
+                </div>
+
+                <div class="fc-notification">✉</div>
+
+                <div class="fc-profile">
+                    <span class="fc-avatar">
+                        {{ request.user.first_name|first|default:request.user.email|first|upper }}
+                    </span>
+                    <span>
+                        <strong>{{ request.user.get_full_name|default:request.user.email }}</strong>
+                        <small>Administrator</small>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <section class="fc-content">
+
+            <div class="fc-page-heading">
+                <div>
+                    <h1>Testimonials</h1>
+                    <p>{{ status_counts.pending }} waiting for approval</p>
+                </div>
+            </div>
+
+            <div class="fc-bookings-panel">
+
+                <!-- Testimonial status tabs -->
+                <div class="fc-bookings-tabs">
+                    <form method="get" class="fc-bookings-tab-form">
+
+                        <input type="hidden" name="search" value="{{ search_query }}">
+
+                        <button type="submit" name="status" value="all"
+                                class="fc-bookings-tab {% if selected_status == 'all' %}active{% endif %}">
+                            All <span>{{ status_counts.all }}</span>
+                        </button>
+
+                        <button type="submit" name="status" value="pending"
+                                class="fc-bookings-tab {% if selected_status == 'pending' %}active{% endif %}">
+                            Waiting <span>{{ status_counts.pending }}</span>
+                        </button>
+
+                        <button type="submit" name="status" value="active"
+                                class="fc-bookings-tab {% if selected_status == 'active' %}active{% endif %}">
+                            Active <span>{{ status_counts.active }}</span>
+                        </button>
+
+                        <button type="submit" name="status" value="inactive"
+                                class="fc-bookings-tab {% if selected_status == 'inactive' %}active{% endif %}">
+                            Inactive <span>{{ status_counts.inactive }}</span>
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- Search -->
+                <form method="get" class="fc-bookings-filters">
+
+                    <input type="hidden" name="status" value="{{ selected_status }}">
+
+                    <div class="fc-bookings-search">
+                        <input
+                                type="search"
+                                name="search"
+                                placeholder="Search testimonials"
+                                value="{{ search_query }}"
+                        >
+                    </div>
+
+                    <button type="submit" class="fc-bookings-filter-button">
+                        Search
+                    </button>
+
+                </form>
+
+
+                <!-- Testimonials table -->
+                <div class="fc-bookings-table-wrapper">
+
+                    <table class="fc-bookings-table">
+
+                        <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Review</th>
+                            <th>Rating</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        {% for testimonial in testimonials %}
+
+                        <tr>
+
+                            <!-- Customer -->
+                            <td>
+                                <div class="fc-booking-customer">
+                                    <strong>
+                                        {{ testimonial.user.get_full_name|default:testimonial.user.email }}
+                                    </strong>
+                                    <small>{{ testimonial.user.email }}</small>
+                                </div>
+                            </td>
+
+                            <!-- Review -->
+                            <td>
+                                <div class="fc-testimonial-review">
+                                    {{ testimonial.comment }}
+                                </div>
+                            </td>
+
+                            <!-- Rating -->
+                            <td>
+                                <div class="fc-testimonial-rating">
+                                    {% for star in "12345" %}
+                                    {% if forloop.counter <= testimonial.rating %}
+                                    <span class="fc-star filled">★</span>
+                                    {% else %}
+                                    <span class="fc-star">★</span>
+                                    {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </td>
+
+                            <td>
+                              <span class="fc-testimonial-status {{ testimonial.status }}">
+                                  {{ testimonial.get_status_display }}
+                              </span>
+                            </td>
+
+                            <!-- Actions -->
+                            <td>
+                                <div class="fc-testimonial-actions">
+                                    <!-- View button -->
+
+                                    <button
+                                            type="button"
+                                            class="fc-testimonial-view-button"
+                                            data-testimonial-id="{{ testimonial.pk }}"
+                                            data-customer="{{ testimonial.user.get_full_name|default:testimonial.user.email }}"
+                                            data-email="{{ testimonial.user.email }}"
+                                            data-comment="{{ testimonial.comment }}"
+                                            data-rating="{{ testimonial.rating }}"
+                                            data-date="{{ testimonial.created_at|date:'d M Y, h:i A' }}"
+                                    >
+                                        View
+                                    </button>
+
+
+                                    <!-- Visibility toggle -->
+
+                                    <form method="POST"
+                                          action="{% url 'admin-toggle-testimonial' testimonial.pk %}"
+                                          class="fc-testimonial-toggle-form">
+
+                                        {% csrf_token %}
+
+                                        <label class="fc-toggle-switch">
+                                            <input
+                                                    type="checkbox"
+                                                    name="visibility"
+                                                    onchange="this.form.submit()"
+                                                    {% if testimonial.status == "active" %}checked{% endif %}
+                                            >
+                                            <span class="fc-toggle-slider"></span>
+                                        </label>
+
+                                    </form>
+
+
+                                    <!-- Delete button -->
+                                    <button
+                                            type="button"
+                                            class="fc-testimonial-delete-button"
+                                            data-testimonial-id="{{ testimonial.pk }}"
+                                            data-customer="{{ testimonial.user.get_full_name|default:testimonial.user.email }}"
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="5" class="fc-bookings-empty">
+                                No testimonials found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="fc-brand-pagination">
+
+    <span>
+        Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+        of {{ page_obj.paginator.count }} testimonials
+    </span>
+
+                    <div class="fc-pagination-links">
+
+                        {% if page_obj.has_previous %}
+                        <a href="?status={{ selected_status }}&search={{ search_query|urlencode }}&page={{ page_obj.previous_page_number }}">
+                            Previous
+                        </a>
+                        {% endif %}
+
+                        <span>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+                        {% if page_obj.has_next %}
+                        <a href="?status={{ selected_status }}&search={{ search_query|urlencode }}&page={{ page_obj.next_page_number }}">
+                            Next
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Testimonial details modal -->
+            <div class="fc-testimonial-modal-overlay" id="fcTestimonialModal">
+
+                <div class="fc-testimonial-modal">
+
+                    <div class="fc-testimonial-modal-header">
+                        <div>
+                            <h2>Testimonial details</h2>
+                            <p>Customer review information</p>
+                        </div>
+
+                        <button type="button" id="fcCloseTestimonialModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <div class="fc-testimonial-modal-body">
+
+                        <div class="fc-testimonial-detail-row">
+                            <span>Customer</span>
+                            <strong id="fcTestimonialCustomer"></strong>
+                        </div>
+
+                        <div class="fc-testimonial-detail-row">
+                            <span>Email address</span>
+                            <strong id="fcTestimonialEmail"></strong>
+                        </div>
+
+                        <div class="fc-testimonial-detail-row">
+                            <span>Rating</span>
+                            <strong id="fcTestimonialRating"></strong>
+                        </div>
+
+                        <div class="fc-testimonial-detail-row">
+                            <span>Date submitted</span>
+                            <strong id="fcTestimonialDate"></strong>
+                        </div>
+
+                        <div class="fc-testimonial-full-review">
+                            <h3>Customer review</h3>
+                            <p id="fcTestimonialComment"></p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+
+                        const modal = document.getElementById("fcTestimonialModal");
+
+                        const viewButtons = document.querySelectorAll(
+                            ".fc-testimonial-view-button"
+                        );
+
+                        const closeButton = document.getElementById(
+                            "fcCloseTestimonialModal"
+                        );
+
+                        function closeTestimonialModal() {
+                            modal.style.display = "none";
+                        }
+
+                        viewButtons.forEach(function (button) {
+
+                            button.addEventListener("click", function () {
+
+                                document.getElementById("fcTestimonialCustomer").textContent =
+                                    this.dataset.customer;
+
+                                document.getElementById("fcTestimonialEmail").textContent =
+                                    this.dataset.email;
+
+                                document.getElementById("fcTestimonialComment").textContent =
+                                    this.dataset.comment;
+
+                                document.getElementById("fcTestimonialDate").textContent =
+                                    this.dataset.date;
+
+                                const rating = Number(this.dataset.rating);
+
+                                document.getElementById("fcTestimonialRating").textContent =
+                                    "★".repeat(rating) + "☆".repeat(5 - rating);
+
+                                modal.style.display = "flex";
+                            });
+
+                        });
+
+                        closeButton.addEventListener("click", closeTestimonialModal);
+
+                        modal.addEventListener("click", function (event) {
+                            if (event.target === modal) {
+                                closeTestimonialModal();
+                            }
+                        });
+
+    // ==============================
+    // DELETE TESTIMONIAL MODAL
+    // ==============================
+
+    const deleteModal = document.getElementById(
+        "fcDeleteTestimonialModal"
+    );
+
+    const deleteButtons = document.querySelectorAll(
+        ".fc-testimonial-delete-button"
+    );
+
+    const deleteForm = document.getElementById(
+        "fcDeleteTestimonialForm"
+    );
+
+    const deleteMessage = document.getElementById(
+        "fcDeleteTestimonialMessage"
+    );
+
+    const closeDeleteButton = document.getElementById(
+        "fcCloseDeleteModal"
+    );
+
+    const keepTestimonialButton = document.getElementById(
+        "fcKeepTestimonial"
+    );
+
+    function closeDeleteModal() {
+        deleteModal.style.display = "none";
+    }
+
+    deleteButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const testimonialId = this.dataset.testimonialId;
+            const customerName = this.dataset.customer;
+
+            deleteMessage.textContent =
+                `Are you sure you want to permanently delete the testimonial submitted by ${customerName}?`;
+
+            deleteForm.action =
+                `/admin/testimonials/${testimonialId}/delete/`;
+
+            deleteModal.style.display = "flex";
+        });
+
+    });
+
+    closeDeleteButton.addEventListener(
+        "click",
+        closeDeleteModal
+    );
+
+    keepTestimonialButton.addEventListener(
+        "click",
+        closeDeleteModal
+    );
+
+    deleteModal.addEventListener("click", function (event) {
+        if (event.target === deleteModal) {
+            closeDeleteModal();
+        }
+    });
+
+                    });
+                </script>
+
+
+            </div>
+
+
+            <!-- Delete testimonial confirmation modal -->
+            <div class="fc-testimonial-delete-overlay" id="fcDeleteTestimonialModal">
+
+                <div class="fc-testimonial-delete-modal">
+
+                    <div class="fc-testimonial-delete-header">
+                        <div>
+                            <h2>Delete testimonial</h2>
+                            <p>This action cannot be undone.</p>
+                        </div>
+
+                        <button type="button" id="fcCloseDeleteModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form method="POST" id="fcDeleteTestimonialForm">
+
+                        {% csrf_token %}
+
+                        <div class="fc-testimonial-delete-body">
+                            <p id="fcDeleteTestimonialMessage">
+                                Are you sure you want to delete this testimonial?
+                            </p>
+                        </div>
+
+                        <div class="fc-testimonial-delete-footer">
+                            <button type="button" id="fcKeepTestimonial">
+                                Keep testimonial
+                            </button>
+
+                            <button type="submit" class="fc-confirm-delete-button">
+                                Delete testimonial
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+
+        </section>
+
+    </main>
+</div>
+{% endblock %}
