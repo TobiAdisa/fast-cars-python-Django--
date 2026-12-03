@@ -569,8 +569,7 @@ def login_page(request):
                 'Login successful! Welcome back.'
             )
 
-            # Temporary: remain on login page until dashboard is created
-            return redirect('login')
+            return redirect('home')
 
         messages.error(
             request,
@@ -675,7 +674,6 @@ def signup_page(request):
 
         # Create user
         user = User(
-            username=email,
             email=email,
             phone=phone,
             first_name=first_name,
@@ -683,9 +681,6 @@ def signup_page(request):
             security_question=security_question,
             security_answer_hash=make_password(security_answer)
         )
-
-        user.set_password(password)
-        user.save()
 
         messages.success(
             request,
