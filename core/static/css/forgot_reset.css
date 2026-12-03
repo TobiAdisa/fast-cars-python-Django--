@@ -1,0 +1,368 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f6f6f2;
+    color: #111111;
+    min-height: 100vh;
+}
+
+.reset-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* Hero section */
+
+.reset-hero {
+    position: relative;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 48px;
+    color: #ffffff;
+}
+
+.reset-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.35) 0%,
+            rgba(0, 0, 0, 0.05) 50%,
+            rgba(0, 0, 0, 0.85) 100%
+    );
+    z-index: 1;
+}
+
+.brand-header,
+.hero-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.brand-badge {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f6c026;
+    color: #111111;
+    font-size: 19px;
+    font-weight: 800;
+    font-style: italic;
+    border-radius: 6px;
+}
+
+.brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.hero-footer h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.hero-footer p {
+    font-size: 14px;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+/* Form panel */
+
+.reset-form-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 30px;
+}
+
+.form-wrapper {
+    width: 100%;
+    max-width: 430px;
+}
+
+/* Step indicator */
+
+.step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #777777;
+    margin-bottom: 18px;
+}
+
+.step-bars {
+    display: flex;
+    gap: 5px;
+}
+
+.step-bar {
+    width: 30px;
+    height: 4px;
+    border-radius: 5px;
+    background: #deded9;
+}
+
+.step-bar.active {
+    background: #f6c026;
+}
+
+/* Heading */
+
+.form-title {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 9px;
+}
+
+.form-subtitle {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777777;
+    margin-bottom: 24px;
+}
+
+/* Verified banner */
+
+.verified-banner {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 14px;
+    margin-bottom: 23px;
+    background: #eaf7ee;
+    border: 1px solid #ccebd6;
+    border-radius: 7px;
+    color: #1e6b38;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.verified-icon {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* Messages */
+
+.messages {
+    margin-bottom: 18px;
+}
+
+.message {
+    padding: 12px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.message.error {
+    background: #fff0f0;
+    color: #b42318;
+    border: 1px solid #ffd0d0;
+}
+
+.message.success {
+    background: #effaf1;
+    color: #247a39;
+    border: 1px solid #ccebd3;
+}
+
+/* Form fields */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #222222;
+    margin-bottom: 8px;
+}
+
+.input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-box input {
+    width: 100%;
+    height: 49px;
+    padding: 0 48px 0 14px;
+    font-size: 13px;
+    background: #ffffff;
+    border: 1px solid #e2e2df;
+    border-radius: 7px;
+    color: #111111;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-box input::placeholder {
+    color: #a3a3a3;
+    font-size: 12px;
+}
+
+.input-box input:focus {
+    border-color: #d6a719;
+    box-shadow: 0 0 0 3px rgba(246, 192, 38, 0.13);
+}
+
+/* Password visibility toggle */
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #858585;
+    cursor: pointer;
+}
+
+.toggle-password svg {
+    width: 19px;
+    height: 19px;
+}
+
+.toggle-password:hover {
+    color: #111111;
+}
+
+.helper-text {
+    display: block;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #888888;
+    margin-top: 8px;
+}
+
+/* Update button */
+
+.btn-update {
+    width: 100%;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #f6c026;
+    color: #111111;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-update:hover {
+    background: #e5b01c;
+    transform: translateY(-1px);
+}
+
+.button-arrow {
+    font-size: 18px;
+}
+
+/* Back to login */
+
+.back-note {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 12px;
+    color: #777777;
+}
+
+.back-note a {
+    color: #111111;
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+.back-note a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .reset-hero {
+        padding: 35px 30px;
+    }
+
+    .hero-footer h2 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .reset-container {
+        grid-template-columns: 1fr;
+    }
+
+    .reset-hero {
+        min-height: 230px;
+        padding: 25px;
+    }
+
+    .hero-footer h2 {
+        font-size: 23px;
+    }
+
+    .reset-form-panel {
+        padding: 45px 24px;
+    }
+}
+
+@media (max-width: 420px) {
+    .reset-hero {
+        min-height: 200px;
+    }
+
+    .form-title {
+        font-size: 26px;
+    }
+
+    .reset-form-panel {
+        padding: 35px 20px;
+    }
+}

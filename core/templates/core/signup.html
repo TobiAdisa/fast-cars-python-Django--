@@ -1,0 +1,281 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - FAST CARS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+</head>
+
+<body>
+
+<div class="signup-container">
+
+    <div class="signup-hero" style="background-image: url('{% static 'images/Media.png' %}');">
+
+        <div class="brand-header">
+            <div class="brand-badge">F</div>
+            <span class="brand-name">FAST CARS</span>
+        </div>
+
+        <div class="hero-footer">
+            <h2>Book in minutes. Drive today.</h2>
+            <p>Over 18,000 trips completed in Lagos and Ibadan.</p>
+        </div>
+
+    </div>
+
+    <div class="signup-form-panel">
+        <div class="form-wrapper">
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="form-message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <h1 class="form-title">Create your account</h1>
+
+            <p class="form-subtitle">
+                Already have an account?
+                <a href="/login/">Log in</a>
+            </p>
+
+            <form action="" method="POST" id="signup-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="full_name">Full name</label>
+                    <div class="input-box">
+                        <input type="text" id="full_name" name="full_name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-box">
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone number</label>
+                    <div class="input-box">
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-box">
+                        <input type="password" id="password" name="password" required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('password', this)"
+                                aria-label="Show password">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+
+                        </button>
+                    </div>
+
+                    <span class="helper-text">
+                        At least 8 characters, with a number
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm password</label>
+
+                    <div class="input-box">
+                        <input type="password"
+                               id="confirm_password"
+                               name="confirm_password"
+                               required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('confirm_password', this)"
+                                aria-label="Show password">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+
+                        </button>
+                    </div>
+
+                    <span id="password-match-message" class="helper-text"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="security_question">Security question</label>
+
+                    <div class="input-box">
+                        <select id="security_question"
+                                name="security_question" required>
+
+                            <option value="" disabled selected>
+                                Select a security question
+                            </option>
+
+                            <option value="mothers_maiden">
+                                What is your mother's maiden name?
+                            </option>
+
+                            <option value="first_pet">
+                                What was the name of your first pet?
+                            </option>
+
+                            <option value="birth_city">
+                                What city were you born in?
+                            </option>
+
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="security_answer">Security answer</label>
+
+                    <div class="input-box">
+                        <input type="text"
+                               id="security_answer"
+                               name="security_answer"
+                               required>
+                    </div>
+
+                    <span class="helper-text">
+                        Used to recover your password
+                    </span>
+                </div>
+
+                <div class="terms-row">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms" required>
+
+                        <span>
+                            I agree to the <a href="#">Terms of use</a>
+                            and <a href="#">Privacy policy</a>
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Create account
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    function togglePassword(inputId, button) {
+
+        const input = document.getElementById(inputId);
+
+        if (input.type === "password") {
+
+            input.type = "text";
+
+            button.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                    <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-4 4.8"/>
+                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.5 10.5 0 0 0 3-.4"/>
+                </svg>
+            `;
+
+            button.setAttribute("aria-label", "Hide password");
+
+        } else {
+
+            input.type = "password";
+
+            button.innerHTML = `
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            `;
+
+            button.setAttribute("aria-label", "Show password");
+        }
+    }
+
+
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm_password");
+    const matchMessage = document.getElementById("password-match-message");
+    const signupForm = document.getElementById("signup-form");
+
+
+    function checkPasswords() {
+
+        if (confirmPassword.value === "") {
+            matchMessage.textContent = "";
+            matchMessage.className = "helper-text";
+            return false;
+        }
+
+        if (password.value === confirmPassword.value) {
+
+            matchMessage.textContent = "Passwords match.";
+            matchMessage.className = "helper-text password-match";
+            return true;
+
+        } else {
+
+            matchMessage.textContent = "Passwords do not match.";
+            matchMessage.className = "helper-text password-mismatch";
+            return false;
+        }
+    }
+
+
+    password.addEventListener("input", checkPasswords);
+    confirmPassword.addEventListener("input", checkPasswords);
+
+
+    signupForm.addEventListener("submit", function(event) {
+
+        if (password.value !== confirmPassword.value) {
+
+            event.preventDefault();
+
+            checkPasswords();
+            confirmPassword.focus();
+        }
+    });
+
+</script>
+
+</body>
+</html>
