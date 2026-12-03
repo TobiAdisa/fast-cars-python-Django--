@@ -1,0 +1,7556 @@
+/* =================================
+   FAST CARS ADMIN BRANDING
+================================= */
+
+:root {
+    --fc-dark: #15171b;
+    --fc-yellow: #ffc629;
+    --fc-cream: #f4f2ec;
+    --fc-white: #ffffff;
+    --fc-text: #242424;
+    --fc-muted: #858585;
+}
+
+/* Main header */
+#header {
+    background: var(--fc-dark);
+    color: var(--fc-white);
+    padding: 15px 25px;
+    min-height: 65px;
+}
+
+/* FAST CARS logo */
+#site-name {
+    margin: 0;
+}
+
+#site-name a {
+    color: var(--fc-white);
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#site-name a span {
+    color: var(--fc-yellow);
+}
+
+#site-name small {
+    display: block;
+    color: #bdbdbd;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 3px;
+}
+
+/* User links */
+#user-tools {
+    color: #eeeeee;
+}
+
+#user-tools a {
+    color: var(--fc-yellow);
+}
+
+/* Breadcrumbs */
+div.breadcrumbs {
+    background: var(--fc-cream);
+    color: var(--fc-text);
+    padding: 12px 25px;
+}
+
+div.breadcrumbs a {
+    color: var(--fc-text);
+}
+
+/* Page background */
+body {
+    background: #f8f8f6;
+    color: var(--fc-text);
+}
+
+/* Main content spacing */
+#content {
+    padding: 25px;
+}
+
+/* Section headings */
+.module h2,
+.module caption,
+.inline-group h2 {
+    background: var(--fc-dark);
+    color: var(--fc-white);
+}
+
+/* Buttons */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input {
+    background: var(--fc-yellow) !important;
+    color: var(--fc-dark) !important;
+    border: none !important;
+    border-radius: 5px;
+    font-weight: 700;
+    padding: 9px 15px;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+.submit-row input:hover {
+    background: #e9b21e !important;
+}
+
+/* Links */
+a:link,
+a:visited {
+    color: #8a6500;
+}
+
+a:hover {
+    color: var(--fc-dark);
+}
+
+/* Navigation sidebar */
+#nav-sidebar {
+    background: var(--fc-dark);
+}
+
+#nav-sidebar a {
+    color: var(--fc-white);
+}
+
+#nav-sidebar .current-model {
+    background: var(--fc-yellow);
+}
+
+#nav-sidebar .current-model a {
+    color: var(--fc-dark);
+}
+
+/* Table headers */
+#result_list thead th {
+    background: var(--fc-cream);
+    color: var(--fc-dark);
+}
+
+/* Responsive spacing */
+@media (max-width: 767px) {
+    #content {
+        padding: 15px;
+    }
+
+    #header {
+        padding: 12px 15px;
+    }
+}
+/* =================================
+   FAST CARS ADMIN LOGIN
+================================= */
+
+body.fc-login-page {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+
+    background-color: #15171b;
+
+    background-image:
+        repeating-linear-gradient(
+            12deg,
+            transparent 0px,
+            transparent 78px,
+            rgba(255, 198, 41, 0.09) 79px,
+            rgba(255, 198, 41, 0.09) 84px,
+            transparent 85px,
+            transparent 125px
+        );
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.fc-login-card {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    color: #171717;
+}
+
+.fc-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.fc-logo-icon {
+    background: #ffc629;
+    color: #15171b;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 22px;
+    transform: skew(-10deg);
+}
+
+.fc-logo-text {
+    font-size: 19px;
+    font-weight: 900;
+    font-style: italic;
+}
+
+.fc-login-card h1 {
+    font-size: 24px;
+    margin: 0 0 6px;
+    font-weight: 800;
+}
+
+.fc-login-subtitle {
+    color: #777777;
+    font-size: 13px;
+    margin: 0 0 25px;
+}
+
+.fc-login-error {
+    background: #fbe8e8;
+    color: #a52d2d;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.fc-login-error span {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.fc-form-group {
+    margin-bottom: 20px;
+}
+
+.fc-form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.fc-form-group input {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    border: 1px solid #dedede;
+    border-radius: 9px;
+    font-size: 13px;
+    outline: none;
+}
+
+.fc-form-group input:focus {
+    border-color: #ffc629;
+    box-shadow: 0 0 0 2px rgba(255, 198, 41, 0.15);
+}
+
+.fc-login-button {
+    width: 100%;
+    height: 52px;
+    background: #15171b;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.fc-login-button:hover {
+    background: #292c32;
+}
+
+.fc-back-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: #252525;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .fc-login-card {
+        padding: 28px 24px;
+    }
+}
+
+/* FAST CARS Dashboard */
+
+/* =========================================
+   FAST CARS - FIGMA DASHBOARD
+========================================= */
+
+:root {
+    --fc-yellow: #ffc928;
+    --fc-dark: #151619;
+    --fc-cream: #f5f4ef;
+    --fc-white: #ffffff;
+    --fc-text: #202124;
+    --fc-muted: #858585;
+    --fc-border: #e9e8e3;
+}
+
+body:has(.fc-app) {
+    background: var(--fc-cream) !important;
+}
+
+body:has(.fc-app) #header,
+body:has(.fc-app) #nav-sidebar,
+body:has(.fc-app) .breadcrumbs,
+body:has(.fc-app) .toggle-nav-sidebar,
+body:has(.fc-app) #footer {
+    display: none !important;
+}
+
+body:has(.fc-app) #container {
+    min-height: 100vh;
+}
+
+body:has(.fc-app) #content {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+body:has(.fc-app) #content-main {
+    float: none !important;
+    width: 100% !important;
+}
+
+body:has(.fc-app) .main {
+    margin-left: 0 !important;
+}
+
+.fc-app {
+    display: flex;
+    min-height: 100vh;
+    margin: -10px -20px 0;
+    color: var(--fc-text);
+    background: var(--fc-cream);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Sidebar */
+
+.fc-sidebar {
+    width: 250px;
+    min-width: 250px;
+    background: var(--fc-dark);
+    color: #fff;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.fc-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    margin-bottom: 38px;
+    padding: 0 4px;
+}
+
+.fc-brand-mark {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: var(--fc-yellow);
+    color: #171717;
+    border-radius: 7px;
+    font-size: 20px;
+}
+
+.fc-nav-label {
+    color: #777a80;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 18px 8px 9px;
+}
+
+.fc-nav-link {
+    min-height: 37px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 9px 10px;
+    margin: 2px 0;
+    border-radius: 7px;
+    color: #d4d4d5 !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    transition: background .2s ease;
+}
+
+.fc-nav-link > span:first-child {
+    width: 15px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.fc-nav-link:hover {
+    background: #292b30;
+    color: #fff !important;
+}
+
+.fc-nav-link.active {
+    background: var(--fc-yellow);
+    color: #1c1c1c !important;
+    font-weight: 700;
+}
+
+.fc-nav-count {
+    margin-left: auto;
+    min-width: 19px;
+    text-align: center;
+    border-radius: 20px;
+    background: #33353a;
+    color: white;
+    padding: 3px 5px;
+    font-size: 10px;
+}
+
+.fc-nav-link.active .fc-nav-count {
+    background: #fff;
+    color: #222;
+}
+
+/* Main workspace */
+
+.fc-main {
+    flex: 1;
+    min-width: 0;
+    background: var(--fc-cream);
+}
+
+.fc-topbar {
+    min-height: 68px;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--fc-cream);
+}
+
+.fc-breadcrumb {
+    font-size: 11px;
+    color: var(--fc-muted);
+}
+
+.fc-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.fc-search {
+    width: 180px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    border: 1px solid var(--fc-border);
+    background: white;
+    border-radius: 7px;
+    color: #777;
+}
+
+.fc-search input {
+    width: 100%;
+    min-width: 0;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    font-size: 11px;
+    padding: 0 !important;
+}
+
+.fc-notification {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: white;
+    border: 1px solid var(--fc-border);
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.fc-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+}
+
+.fc-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #25262a;
+    color: white;
+    font-weight: 700;
+}
+
+.fc-profile strong,
+.fc-profile small {
+    display: block;
+}
+
+.fc-profile strong {
+    font-size: 11px;
+    max-width: 150px;
+    overflow-wrap: anywhere;
+}
+
+.fc-profile small {
+    color: var(--fc-muted);
+    margin-top: 3px;
+    font-size: 10px;
+}
+
+/* Dashboard content */
+
+.fc-content {
+    padding: 8px 28px 35px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.fc-page-heading {
+    margin-bottom: 20px;
+}
+
+.fc-page-heading h1 {
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 5px;
+    color: var(--fc-text);
+}
+
+.fc-page-heading p {
+    margin: 0;
+    color: var(--fc-muted);
+    font-size: 11px;
+}
+
+/* Statistics and fleet */
+
+.fc-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.fc-stat-card,
+.fc-panel {
+    background: var(--fc-white);
+    border: 1px solid var(--fc-border);
+    border-radius: 12px;
+}
+
+.fc-stat-card {
+    min-height: 105px;
+    padding: 15px;
+}
+
+.fc-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #555;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.fc-stat-icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: #fff7dc;
+    color: #8d6900;
+    font-size: 13px;
+}
+
+.fc-stat-card > strong {
+    display: block;
+    font-size: 29px;
+    line-height: 1.1;
+    color: #17181a;
+    font-weight: 800;
+}
+
+.fc-stat-card > small {
+    display: block;
+    margin-top: 6px;
+    color: var(--fc-muted);
+    font-size: 10px;
+}
+
+.fc-fleet-panel {
+    grid-column: span 2;
+    grid-row: span 1;
+    padding: 17px;
+    min-height: 105px;
+}
+
+.fc-panel h2 {
+    margin: 0;
+    color: #202124;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.fc-fleet-row {
+    display: grid;
+    grid-template-columns: 75px 1fr 25px;
+    align-items: center;
+    gap: 10px;
+    margin-top: 13px;
+    font-size: 10px;
+}
+
+.fc-fleet-track {
+    height: 5px;
+    border-radius: 10px;
+    background: #e9e9e9;
+    overflow: hidden;
+}
+
+.fc-fleet-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: #202124;
+}
+
+.fc-fleet-row strong {
+    text-align: right;
+    font-weight: 600;
+}
+
+/* Panels */
+
+.fc-chart-panel {
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.fc-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.fc-panel-heading > span {
+    color: var(--fc-muted);
+    font-size: 10px;
+}
+
+.fc-panel-heading > a {
+    color: #242424 !important;
+    text-decoration: underline;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Monthly chart */
+
+.fc-chart {
+    display: flex;
+    height: 190px;
+    margin-top: 18px;
+    border-bottom: 1px solid var(--fc-border);
+}
+
+.fc-chart-y-axis {
+    width: 55px;
+    padding-top: 5px;
+    color: var(--fc-muted);
+    font-size: 9px;
+}
+
+.fc-chart-bars {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 35px,
+        #eeeeeb 36px
+    );
+}
+
+.fc-chart-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+}
+
+.fc-chart-column > strong {
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.fc-chart-bar-area {
+    width: 100%;
+    max-width: 48px;
+    height: 125px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.fc-chart-bar {
+    width: 100%;
+    min-height: 2px;
+    background: #191a1d;
+    border-radius: 5px 5px 0 0;
+}
+
+.fc-chart-bar.highlight {
+    background: var(--fc-yellow);
+}
+
+.fc-chart-column > span {
+    height: 22px;
+    padding-top: 7px;
+    color: var(--fc-muted);
+    font-size: 10px;
+}
+
+/* Bottom section */
+
+.fc-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.4fr .9fr;
+    gap: 12px;
+    align-items: start;
+}
+
+.fc-latest-panel,
+.fc-attention-panel {
+    padding: 17px;
+}
+
+.fc-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+.fc-bookings-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+}
+
+.fc-bookings-table th,
+.fc-bookings-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #eeeeeb;
+    text-align: left;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.fc-bookings-table th {
+    color: var(--fc-muted);
+    font-size: 9px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.fc-bookings-table td a {
+    color: #262626 !important;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.fc-status {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 4px 7px;
+    font-size: 9px;
+    background: #f0f0f0;
+    color: #555;
+}
+
+.fc-status.pending {
+    background: #fff3d2;
+    color: #916600;
+}
+
+.fc-status.confirmed {
+    background: #e1f5e8;
+    color: #237a43;
+}
+
+.fc-status.cancelled {
+    background: #ffe6e6;
+    color: #a33131;
+}
+
+.fc-status.completed {
+    background: #e8edff;
+    color: #4058a3;
+}
+
+/* Attention panel */
+
+.fc-attention-panel h2 {
+    margin-bottom: 15px;
+}
+
+.fc-attention-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eeeeeb;
+    color: #303030 !important;
+    text-decoration: none !important;
+    font-size: 10px;
+}
+
+.fc-attention-item:last-child {
+    border-bottom: 0;
+}
+
+.fc-attention-number {
+    width: 23px;
+    height: 23px;
+    min-width: 23px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fff3d2;
+    color: #866000;
+    font-weight: 700;
+}
+
+.fc-attention-item strong {
+    margin-left: auto;
+    font-size: 19px;
+}
+
+.fc-attention-item:hover {
+    color: #a87900 !important;
+}
+
+.fc-empty {
+    color: var(--fc-muted);
+    font-size: 11px;
+    padding: 15px 0;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+    .fc-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fc-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .fc-app {
+        margin: -10px -12px 0;
+    }
+
+    .fc-sidebar {
+        width: 68px;
+        min-width: 68px;
+        padding: 20px 7px;
+    }
+
+    .fc-brand {
+        justify-content: center;
+        font-size: 0;
+    }
+
+    .fc-nav-label,
+    .fc-nav-link {
+        font-size: 0;
+    }
+
+    .fc-nav-link {
+        justify-content: center;
+        padding: 10px 5px;
+    }
+
+    .fc-nav-link > span:first-child {
+        font-size: 16px;
+    }
+
+    .fc-nav-count {
+        display: none;
+    }
+
+    .fc-content {
+        padding: 8px 12px 25px;
+    }
+
+    .fc-topbar {
+        padding: 10px 12px;
+    }
+
+    .fc-search {
+        display: none;
+    }
+
+    .fc-profile strong {
+        display: none;
+    }
+
+    .fc-stat-card {
+        padding: 12px;
+    }
+
+    .fc-stat-card > strong {
+        font-size: 24px;
+    }
+
+    .fc-fleet-panel {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 420px) {
+    .fc-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* =========================================
+   DASHBOARD VISUAL CORRECTIONS
+========================================= */
+
+/* Keep the dashboard in light mode */
+body:has(.fc-app) {
+    color-scheme: light;
+    background: #f5f4ef !important;
+}
+
+.fc-app,
+.fc-app * {
+    box-sizing: border-box;
+}
+
+/* Remove unwanted default admin spacing */
+body:has(.fc-app) #content,
+body:has(.fc-app) #content-main,
+body:has(.fc-app) #main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+}
+
+/* Search field */
+body:has(.fc-app) .fc-search {
+    background: #fff !important;
+    border: 1px solid #e9e8e3 !important;
+}
+
+body:has(.fc-app) .fc-search input {
+    background: #fff !important;
+    color: #242424 !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
+
+body:has(.fc-app) .fc-search input::placeholder {
+    color: #858585 !important;
+}
+
+/* Bookings table - override Django admin defaults */
+body:has(.fc-app) .fc-bookings-table {
+    width: 100% !important;
+    background: #fff !important;
+    color: #242424 !important;
+    border-collapse: collapse !important;
+}
+
+body:has(.fc-app) .fc-bookings-table thead,
+body:has(.fc-app) .fc-bookings-table tbody,
+body:has(.fc-app) .fc-bookings-table tr {
+    background: #fff !important;
+}
+
+body:has(.fc-app) .fc-bookings-table th {
+    background: #fff !important;
+    color: #858585 !important;
+    border-bottom: 1px solid #e9e8e3 !important;
+}
+
+body:has(.fc-app) .fc-bookings-table td {
+    background: #fff !important;
+    color: #242424 !important;
+    border-bottom: 1px solid #eeeeeb !important;
+}
+
+body:has(.fc-app) .fc-bookings-table td a {
+    color: #242424 !important;
+}
+
+/* Dashboard card consistency */
+body:has(.fc-app) .fc-stat-card,
+body:has(.fc-app) .fc-panel {
+    background: #fff !important;
+    color: #242424 !important;
+}
+
+/* Keep the dashboard heading consistent */
+body:has(.fc-app) .fc-page-heading h1 {
+    color: #202124 !important;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* Keep the chart background clean */
+body:has(.fc-app) .fc-chart-bars {
+    background-color: #fff;
+}
+
+/* Prevent unwanted admin table styling */
+body:has(.fc-app) .fc-bookings-table th,
+body:has(.fc-app) .fc-bookings-table td {
+    text-transform: none;
+    box-shadow: none !important;
+}
+
+
+/* =========================================
+   DASHBOARD WIDTH AND SPACING FIX
+========================================= */
+
+/* Use the full available browser width */
+body:has(.fc-app),
+body:has(.fc-app) #container,
+body:has(.fc-app) #main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+}
+
+/* Remove negative margins that can cause clipping */
+.fc-app {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Sidebar spacing */
+.fc-sidebar {
+    flex: 0 0 250px;
+    width: 250px;
+    min-width: 250px;
+    padding: 24px 14px !important;
+    box-sizing: border-box;
+}
+
+.fc-brand {
+    margin-left: 4px;
+    padding-left: 4px;
+}
+
+.fc-nav-label {
+    margin-left: 8px;
+    padding-left: 2px;
+}
+
+.fc-nav-link {
+    padding-left: 11px;
+    padding-right: 10px;
+}
+
+/* Main workspace takes all remaining width */
+.fc-main {
+    flex: 1 1 auto;
+    width: calc(100% - 250px);
+    min-width: 0;
+    max-width: none !important;
+}
+
+/* Remove the restrictive content width */
+.fc-content {
+    width: 100%;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px 28px 35px !important;
+    box-sizing: border-box;
+}
+
+/* Ensure panels and cards use available width */
+.fc-stats-grid,
+.fc-chart-panel,
+.fc-bottom-grid {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.fc-stat-card,
+.fc-panel {
+    min-width: 0;
+}
+
+/* Smaller screen adjustment */
+@media (max-width: 700px) {
+    .fc-sidebar {
+        flex-basis: 68px;
+        width: 68px;
+        min-width: 68px;
+    }
+
+    .fc-main {
+        width: calc(100% - 68px);
+    }
+
+    .fc-content {
+        padding: 8px 12px 25px !important;
+    }
+}
+
+
+/* Figma-inspired typography */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.fc-app,
+.fc-app input,
+.fc-app button,
+.fc-app table {
+    font-family: 'Inter', sans-serif !important;
+}
+
+.fc-page-heading h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.fc-panel h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.fc-stat-card > strong {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.fc-stat-top,
+.fc-fleet-row,
+.fc-attention-item {
+    font-size: 11px;
+}
+
+.fc-nav-link {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.fc-nav-label {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    font-weight: 700;
+}
+
+
+/* Outlined Figma-style navigation icons */
+
+.fc-icon {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.fc-nav-link {
+    gap: 12px;
+}
+
+.fc-nav-link.active .fc-icon {
+    stroke-width: 2;
+}
+
+
+/* Dashboard statistic SVG icons */
+
+.fc-stat-icon {
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: #fff6d9;
+    color: #987000;
+    flex-shrink: 0;
+}
+
+.fc-card-icon {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================================
+   VIEWPORT HEIGHT AND SCROLL CORRECTION
+========================================= */
+
+html,
+body {
+    min-height: 100%;
+}
+
+body:has(.fc-app) {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+body:has(.fc-app) #container,
+body:has(.fc-app) #main,
+body:has(.fc-app) .main {
+    width: 100% !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body:has(.fc-app) #content {
+    height: 100vh !important;
+    min-height: 100vh !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.fc-app {
+    height: 100vh !important;
+    min-height: 100vh !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    align-items: stretch;
+}
+
+.fc-sidebar {
+    height: 100vh !important;
+    min-height: 100vh !important;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+.fc-main {
+    height: 100vh !important;
+    min-height: 0 !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* On desktop, no page scrolling when content fits */
+@media (min-width: 1101px) {
+    .fc-main {
+        scrollbar-width: none;
+    }
+
+    .fc-main::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* On smaller screens, allow content to scroll */
+@media (max-width: 1100px) {
+    body:has(.fc-app) {
+        overflow: auto;
+    }
+
+    body:has(.fc-app) #content,
+    .fc-app {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow: visible !important;
+    }
+
+    .fc-main {
+        height: auto !important;
+        overflow: visible !important;
+    }
+}
+
+
+/* =========================================
+   FINAL RESPONSIVE DASHBOARD LAYOUT
+========================================= */
+
+/* Use normal document width, not viewport width */
+body:has(.fc-app) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.fc-app {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Fixed-width sidebar */
+.fc-sidebar {
+    flex: 0 0 205px !important;
+    width: 205px !important;
+    min-width: 205px !important;
+    max-width: 205px !important;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Main area receives every remaining pixel */
+.fc-main {
+    flex: 1 1 0% !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Content fills the main area */
+.fc-content {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 8px 24px 30px !important;
+    box-sizing: border-box;
+}
+
+/* All dashboard sections respect available width */
+.fc-stats-grid,
+.fc-chart-panel,
+.fc-bottom-grid {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+}
+
+.fc-stat-card,
+.fc-panel {
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.fc-chart-bars,
+.fc-table-scroll {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Smaller screens */
+@media (max-width: 700px) {
+    .fc-sidebar {
+        flex: 0 0 68px !important;
+        width: 68px !important;
+        min-width: 68px !important;
+        max-width: 68px !important;
+    }
+
+    .fc-content {
+        padding: 8px 12px 25px !important;
+    }
+}
+
+
+/* =========================================
+   FINAL FIX - REMOVE DJANGO RESERVED SPACE
+========================================= */
+
+/* Django Admin reserves space for a secondary column.
+   Our custom dashboard does not use that column. */
+
+body:has(.fc-app) .colMS,
+body:has(.fc-app) .colSM,
+body:has(.fc-app) #content-main {
+    width: 100% !important;
+    max-width: none !important;
+    margin-right: 0 !important;
+    margin-left: 0 !important;
+    float: none !important;
+}
+
+/* Make every dashboard wrapper occupy the full width */
+body:has(.fc-app) #container,
+body:has(.fc-app) #main,
+body:has(.fc-app) #content,
+body:has(.fc-app) #content-main,
+body:has(.fc-app) .main {
+    width: 100% !important;
+    max-width: none !important;
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Sidebar plus the complete remaining workspace */
+.fc-app {
+    width: 100% !important;
+    max-width: none !important;
+}
+
+.fc-main {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: auto !important;
+}
+
+.fc-content {
+    width: 100% !important;
+    max-width: none !important;
+    padding-right: 24px !important;
+    box-sizing: border-box !important;
+}
+
+/* Fix Django Admin's restricted custom dashboard wrapper */
+body:has(.fc-app) #content.colM {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+
+/* =========================================
+   FAST CARS - VEHICLE BRANDS
+========================================= */
+
+.fc-brands-content {
+    padding-top: 8px;
+}
+
+.fc-brands-layout {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.65fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.fc-brand-create {
+    padding: 22px;
+}
+
+.fc-brand-create h2 {
+    margin-bottom: 22px;
+}
+
+.fc-brand-field {
+    margin-bottom: 19px;
+}
+
+.fc-brand-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #303030;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fc-brand-field input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    border: 1px solid #e2e1dc;
+    border-radius: 9px;
+    background: #fff;
+    color: #292929;
+    font-size: 13px;
+    outline: none;
+}
+
+.fc-brand-field input:focus {
+    border-color: #ffc629;
+    box-shadow: 0 0 0 2px rgba(255, 198, 41, .16);
+}
+
+.fc-brand-submit {
+    width: 100%;
+    min-height: 42px;
+    border: 0;
+    border-radius: 9px;
+    background: #ffc629;
+    color: #191919;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.fc-brand-submit:hover {
+    background: #edb71e;
+}
+
+.fc-brand-table-panel {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.fc-brand-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.fc-brand-table th,
+.fc-brand-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e9e8e3;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.fc-brand-table th {
+    background: #f7f6f2;
+    color: #777;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.fc-brand-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.fc-brand-name {
+    color: #252525;
+    font-weight: 700;
+}
+
+.fc-brand-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.fc-icon-button {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e5e4df;
+    border-radius: 8px;
+    background: #fff;
+    color: #252525;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.fc-icon-button:hover {
+    background: #f5f4ef;
+}
+
+.fc-icon-button.delete {
+    color: #b53636;
+}
+
+.fc-brand-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 17px;
+    border-top: 1px solid #e9e8e3;
+    color: #858585;
+    font-size: 11px;
+}
+
+.fc-pagination-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fc-pagination-links a,
+.fc-pagination-links span {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e8e7e2;
+    border-radius: 50%;
+    background: #fff;
+    color: #333;
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.fc-pagination-links a.current {
+    background: #17181b;
+    border-color: #17181b;
+    color: #fff;
+}
+
+.fc-pagination-links .disabled {
+    color: #bbb;
+}
+
+.fc-brand-message {
+    margin-bottom: 14px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.fc-brand-message.success {
+    background: #e5f5e9;
+    color: #247541;
+}
+
+.fc-brand-message.error {
+    background: #fbe8e8;
+    color: #a33131;
+}
+
+.fc-field-error {
+    display: block;
+    margin-top: 6px;
+    color: #b53636;
+    font-size: 11px;
+}
+
+/* Modal */
+
+.fc-brand-modal {
+    width: min(420px, calc(100% - 32px));
+    padding: 24px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    color: #202124;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+}
+
+.fc-brand-modal::backdrop {
+    background: rgba(20, 21, 23, .48);
+}
+
+.fc-modal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.fc-modal-heading h2,
+.fc-delete-modal h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.fc-modal-heading > button {
+    border: 0;
+    background: transparent;
+    color: #555;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.fc-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.fc-modal-actions .fc-brand-submit {
+    width: auto;
+    min-width: 85px;
+    padding: 0 18px;
+}
+
+.fc-modal-cancel {
+    min-height: 40px;
+    padding: 0 15px;
+    border: 0;
+    background: transparent;
+    color: #333;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.fc-delete-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 17px;
+    border-radius: 10px;
+    background: #fce8e8;
+    color: #b53636;
+    font-size: 21px;
+}
+
+.fc-delete-modal p {
+    margin: 13px 0;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.fc-delete-confirm {
+    min-height: 40px;
+    padding: 0 19px;
+    border: 0;
+    border-radius: 8px;
+    background: #b53636;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .fc-brands-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .fc-brand-table-panel {
+        overflow-x: auto;
+    }
+
+    .fc-brand-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================
+   VEHICLE BRANDS - FIGMA VISUAL CORRECTIONS
+   ========================================= */
+
+body:has(.fc-app) {
+    color-scheme: light !important;
+}
+
+body:has(.fc-app) .fc-brands-content {
+    padding: 8px 28px 35px !important;
+    max-width: none;
+}
+
+body:has(.fc-app) .fc-brands-layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.7fr);
+    gap: 16px;
+    align-items: start;
+}
+
+/* White cards */
+body:has(.fc-app) .fc-brand-create,
+body:has(.fc-app) .fc-brand-table-panel {
+    background: #ffffff !important;
+    border: 1px solid #e9e8e3 !important;
+    border-radius: 12px !important;
+    color: #202124 !important;
+    box-shadow: none !important;
+}
+
+/* Table */
+body:has(.fc-app) .fc-brand-table {
+    width: 100% !important;
+    background: #ffffff !important;
+    border-collapse: collapse !important;
+    color: #303030 !important;
+}
+
+body:has(.fc-app) .fc-brand-table thead,
+body:has(.fc-app) .fc-brand-table thead tr,
+body:has(.fc-app) .fc-brand-table thead th {
+    background: #f7f6f2 !important;
+    color: #777777 !important;
+}
+
+body:has(.fc-app) .fc-brand-table tbody,
+body:has(.fc-app) .fc-brand-table tbody tr,
+body:has(.fc-app) .fc-brand-table tbody td {
+    background: #ffffff !important;
+    color: #303030 !important;
+}
+
+body:has(.fc-app) .fc-brand-table tbody tr:nth-child(even),
+body:has(.fc-app) .fc-brand-table tbody tr:nth-child(even) td {
+    background: #faf9f6 !important;
+}
+
+body:has(.fc-app) .fc-brand-table th,
+body:has(.fc-app) .fc-brand-table td {
+    padding: 15px 12px !important;
+    border-bottom: 1px solid #e9e8e3 !important;
+    text-align: left;
+    vertical-align: middle;
+}
+
+body:has(.fc-app) .fc-brand-table th {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: .2px;
+}
+
+body:has(.fc-app) .fc-brand-table td {
+    font-size: 12px !important;
+}
+
+body:has(.fc-app) .fc-brand-table .fc-brand-name {
+    color: #252525 !important;
+    font-weight: 700 !important;
+}
+
+/* Action buttons */
+body:has(.fc-app) .fc-brand-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+body:has(.fc-app) .fc-icon-button {
+    width: 32px;
+    height: 32px;
+    background: #ffffff !important;
+    border: 1px solid #e5e4df !important;
+    border-radius: 8px;
+    color: #252525 !important;
+}
+
+body:has(.fc-app) .fc-icon-button.delete {
+    color: #b53636 !important;
+}
+
+/* Pagination */
+body:has(.fc-app) .fc-brand-pagination {
+    background: #ffffff !important;
+    color: #858585 !important;
+    border-top: 1px solid #e9e8e3 !important;
+}
+
+body:has(.fc-app) .fc-pagination-links a {
+    background: #ffffff !important;
+    color: #333333 !important;
+}
+
+body:has(.fc-app) .fc-pagination-links a.current {
+    background: #17181b !important;
+    color: #ffffff !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    body:has(.fc-app) .fc-brands-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   VEHICLE BRANDS - FINAL TABLE REFINEMENTS
+========================================= */
+
+/* Remove excess space above the table heading */
+body:has(.fc-app) .fc-brand-table-panel {
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+body:has(.fc-app) .fc-table-scroll {
+    margin-top: 0 !important;
+}
+
+/* Keep Actions as a compact final column */
+body:has(.fc-app) .fc-brand-table {
+    table-layout: auto !important;
+}
+
+body:has(.fc-app) .fc-brand-table th:last-child,
+body:has(.fc-app) .fc-brand-table td:last-child {
+    width: 1% !important;
+    white-space: nowrap !important;
+    padding-right: 18px !important;
+    padding-left: 12px !important;
+}
+
+/* Keep the action icons aligned */
+body:has(.fc-app) .fc-brand-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+body:has(.fc-app) .fc-icon-button svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Consistent table heading height */
+body:has(.fc-app) .fc-brand-table thead th {
+    height: 42px;
+    box-sizing: border-box;
+}
+
+/* Remove any unwanted top border spacing */
+body:has(.fc-app) .fc-brand-table {
+    margin-top: 0 !important;
+}
+
+
+/* =========================================================
+   VEHICLES PAGE
+   ========================================================= */
+
+.fc-vehicles-content {
+    padding: 30px 32px;
+}
+
+.fc-vehicles-content .fc-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.fc-vehicles-content .fc-page-heading h1 {
+    margin: 0 0 6px;
+}
+
+.fc-vehicles-content .fc-page-heading p {
+    margin: 0;
+    color: #7b8494;
+    font-size: 13px;
+}
+
+.fc-vehicle-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 7px;
+    background: #f4c542;
+    color: #202020;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.fc-vehicle-primary-button:hover {
+    background: #e8b92e;
+    color: #202020;
+}
+
+.fc-vehicles-panel {
+    background: #fff;
+    border: 1px solid #e9ebef;
+    border-radius: 10px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.fc-vehicle-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.fc-vehicle-search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.fc-vehicle-search input,
+.fc-vehicle-filters select {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #e1e4e9;
+    border-radius: 6px;
+    background: #fff;
+    color: #303846;
+    font-size: 13px;
+    outline: none;
+}
+
+.fc-vehicle-search input:focus,
+.fc-vehicle-filters select:focus {
+    border-color: #d8ad32;
+}
+
+.fc-vehicle-filters select {
+    width: 155px;
+    cursor: pointer;
+}
+
+.fc-vehicle-filter-button {
+    height: 40px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 6px;
+    background: #252b35;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.fc-vehicle-filter-button:hover {
+    background: #3b4350;
+}
+
+.fc-vehicles-summary {
+    margin-bottom: 12px;
+    color: #7b8494;
+    font-size: 12px;
+}
+
+.fc-vehicles-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.fc-vehicles-table thead {
+    background: #f8f9fb;
+}
+
+.fc-vehicles-table th {
+    padding: 14px 12px;
+    color: #697386;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e9ebef;
+}
+
+.fc-vehicles-table td {
+    padding: 14px 12px;
+    color: #424b5a;
+    font-size: 12px;
+    border-bottom: 1px solid #eef0f3;
+    vertical-align: middle;
+}
+
+.fc-vehicles-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.fc-vehicles-table tbody tr:hover {
+    background: #fcfcfd;
+}
+
+.fc-vehicle-identity {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 180px;
+}
+
+.fc-vehicle-identity img,
+.fc-vehicle-placeholder {
+    width: 54px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    object-fit: cover;
+    background: #f0f1f3;
+}
+
+.fc-vehicle-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9aa1ad;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fc-vehicle-identity strong {
+    display: block;
+    color: #252b35;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fc-vehicle-identity small {
+    display: block;
+    margin-top: 4px;
+    color: #8992a1;
+    font-size: 10px;
+}
+
+.fc-vehicle-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.fc-vehicle-status.available {
+    background: #e8f7ee;
+    color: #21864b;
+}
+
+.fc-vehicle-status.unavailable {
+    background: #fff0e8;
+    color: #c56a32;
+}
+
+.fc-vehicle-status.maintenance {
+    background: #fff5d9;
+    color: #9b7518;
+}
+
+.fc-vehicle-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+
+.fc-vehicle-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border: 1px solid #e7e9ed;
+    border-radius: 5px;
+    background: #fff;
+    color: #dc2626;
+    font-size: 16px;
+    cursor: pointer;
+    opacity: 1;
+    transition: all 0.2s ease;
+}
+
+.fc-vehicle-actions button:hover {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+
+.fc-vehicles-empty {
+    padding: 35px 12px !important;
+    text-align: center;
+    color: #8992a1 !important;
+}
+
+@media (max-width: 900px) {
+    .fc-vehicles-content {
+        padding: 22px 16px;
+    }
+
+    .fc-vehicles-panel {
+        padding: 14px;
+    }
+
+    .fc-vehicle-filters select {
+        flex: 1;
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 600px) {
+    .fc-vehicles-content .fc-page-heading {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .fc-vehicle-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .fc-vehicle-search,
+    .fc-vehicle-filters select {
+        width: 100%;
+    }
+}
+
+/* Vehicles table background fix */
+.fc-vehicles-table {
+    background: #ffffff !important;
+}
+
+.fc-vehicles-table thead {
+    background: #f8f9fb !important;
+}
+
+.fc-vehicles-table tbody {
+    background: #ffffff !important;
+}
+
+.fc-vehicles-table tbody tr {
+    background: #ffffff !important;
+}
+
+.fc-vehicles-table tbody tr:hover {
+    background: #fcfcfd !important;
+}
+
+.fc-vehicles-table th {
+    background: #f8f9fb !important;
+    color: #697386 !important;
+}
+
+.fc-vehicles-table td {
+    background: transparent !important;
+    color: #424b5a !important;
+}
+
+
+/* Vehicles button and dropdown refinements */
+
+.fc-vehicle-primary-button {
+    text-decoration: none !important;
+    gap: 9px;
+    padding: 11px 17px;
+}
+
+.fc-vehicle-primary-button:hover,
+.fc-vehicle-primary-button:focus {
+    text-decoration: none !important;
+}
+
+.fc-vehicle-add-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.fc-vehicle-filters select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding: 0 34px 0 12px;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23697386' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
+}
+
+
+/* =========================================================
+   POST A VEHICLE PAGE
+   ========================================================= */
+
+.fc-post-vehicle-content {
+    padding: 30px 32px;
+}
+
+.fc-post-vehicle-content .fc-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.fc-post-vehicle-content .fc-page-heading h1 {
+    margin: 0 0 6px;
+}
+
+.fc-post-vehicle-content .fc-page-heading p {
+    margin: 0;
+    color: #7b8494;
+    font-size: 13px;
+}
+
+.fc-vehicle-back-button,
+.fc-vehicle-cancel-button {
+    color: #515b6b;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fc-vehicle-back-button:hover,
+.fc-vehicle-cancel-button:hover {
+    color: #202733;
+}
+
+.fc-post-vehicle-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.fc-vehicle-form-section {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #e9ebef;
+    border-radius: 9px;
+}
+
+.fc-form-section-heading {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eef0f3;
+}
+
+.fc-form-section-heading h2 {
+    margin: 0 0 6px;
+    color: #252b35;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.fc-form-section-heading p {
+    margin: 0;
+    color: #8992a1;
+    font-size: 12px;
+}
+
+.fc-vehicle-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.fc-vehicle-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.fc-vehicle-form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.fc-vehicle-form-field label {
+    color: #424b5a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fc-vehicle-form-field input,
+.fc-vehicle-form-field select,
+.fc-vehicle-form-field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #e1e4e9;
+    border-radius: 6px;
+    background: #fff;
+    color: #303846;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.fc-vehicle-form-field input:focus,
+.fc-vehicle-form-field select:focus,
+.fc-vehicle-form-field textarea:focus {
+    border-color: #d8ad32;
+    box-shadow: 0 0 0 2px rgba(216, 173, 50, 0.1);
+}
+
+.fc-vehicle-form-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.fc-vehicle-form-field textarea[name="images"],
+.fc-vehicle-form-field textarea[name="features"] {
+    min-height: 110px;
+}
+
+.fc-vehicle-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.fc-vehicle-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #424b5a;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.fc-vehicle-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: #e9b92e;
+    cursor: pointer;
+}
+
+.fc-vehicle-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    padding: 5px 0 20px;
+}
+
+.fc-vehicle-save-button {
+    min-width: 135px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 6px;
+    background: #f4c542;
+    color: #252b35;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fc-vehicle-save-button:hover {
+    background: #e8b92e;
+}
+
+.fc-form-errors {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border: 1px solid #f0caca;
+    border-radius: 6px;
+    background: #fff2f2;
+    color: #a83232;
+    font-size: 12px;
+}
+
+.fc-form-errors p {
+    margin: 3px 0;
+}
+
+.fc-vehicle-form-field .fc-field-error {
+    color: #c0392b;
+    font-size: 11px;
+}
+
+@media (max-width: 700px) {
+    .fc-post-vehicle-content {
+        padding: 22px 16px;
+    }
+
+    .fc-vehicle-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fc-vehicle-form-field.full-width {
+        grid-column: auto;
+    }
+
+    .fc-post-vehicle-content .fc-page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .fc-vehicle-form-section {
+        padding: 18px;
+    }
+}
+
+
+/* =========================================
+   POST A VEHICLE - TWO COLUMN LAYOUT
+========================================= */
+
+.fc-post-vehicle-content {
+    padding: 28px 32px;
+}
+
+.fc-post-vehicle-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+
+.fc-post-vehicle-left,
+.fc-post-vehicle-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.fc-post-vehicle-content .fc-page-heading {
+    margin-bottom: 24px;
+}
+
+.fc-post-vehicle-content .fc-page-heading h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.fc-post-vehicle-content .fc-page-heading p {
+    margin: 0;
+    color: #7b8494;
+    font-size: 13px;
+}
+
+.fc-post-vehicle-form {
+    width: 100%;
+}
+
+.fc-post-vehicle-layout .fc-panel {
+    background: #ffffff;
+    border: 1px solid #e8ebf0;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 2px 5px rgba(20, 30, 50, 0.025);
+}
+
+.fc-post-vehicle-layout .fc-form-section-heading {
+    margin-bottom: 20px;
+}
+
+.fc-post-vehicle-layout .fc-form-section-heading h2,
+.fc-vehicle-publish-panel h2 {
+    margin: 0 0 6px;
+    color: #202938;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fc-post-vehicle-layout .fc-form-section-heading p,
+.fc-vehicle-publish-panel > p {
+    margin: 0;
+    color: #8992a1;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* FORM GRID */
+
+.fc-post-vehicle-layout .fc-vehicle-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 15px;
+}
+
+.fc-post-vehicle-layout .fc-vehicle-form-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.fc-post-vehicle-layout .fc-vehicle-form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.fc-post-vehicle-layout .fc-vehicle-form-field label {
+    margin-bottom: 8px;
+    color: #394354;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fc-post-vehicle-layout .fc-vehicle-form-field input,
+.fc-post-vehicle-layout .fc-vehicle-form-field select,
+.fc-post-vehicle-layout .fc-vehicle-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #e0e4eb;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #303b4d;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fc-post-vehicle-layout .fc-vehicle-form-field input,
+.fc-post-vehicle-layout .fc-vehicle-form-field select {
+    min-height: 42px;
+}
+
+.fc-post-vehicle-layout .fc-vehicle-form-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.fc-post-vehicle-layout .fc-vehicle-form-field input:focus,
+.fc-post-vehicle-layout .fc-vehicle-form-field select:focus,
+.fc-post-vehicle-layout .fc-vehicle-form-field textarea:focus {
+    border-color: #315de8;
+    box-shadow: 0 0 0 3px rgba(49, 93, 232, 0.08);
+}
+
+.fc-post-vehicle-layout .fc-field-error {
+    margin-top: 5px;
+    color: #d93636;
+    font-size: 11px;
+}
+
+.fc-post-vehicle-layout .fc-field-help {
+    margin-top: 8px;
+    color: #929baa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* PHOTOS */
+
+.fc-post-vehicle-right .fc-vehicle-form-field textarea {
+    min-height: 110px;
+}
+
+/* VISIBILITY */
+
+.fc-vehicle-visibility-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.fc-vehicle-visibility-option:last-of-type {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.fc-vehicle-visibility-option strong {
+    display: block;
+    color: #303b4d;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fc-vehicle-visibility-option p {
+    margin: 5px 0 0;
+    color: #929baa;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.fc-vehicle-visibility-option input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #315de8;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* PUBLISH PANEL */
+
+.fc-vehicle-publish-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.fc-vehicle-publish-panel > p {
+    margin-bottom: 5px;
+}
+
+.fc-vehicle-publish-button,
+.fc-vehicle-draft-button,
+.fc-vehicle-cancel-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 43px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.fc-vehicle-publish-button {
+    border: 1px solid #315de8;
+    background: #315de8;
+    color: #ffffff;
+}
+
+.fc-vehicle-publish-button:hover {
+    background: #244bc5;
+}
+
+.fc-vehicle-draft-button {
+    border: 1px solid #dce1e9;
+    background: #ffffff;
+    color: #394354;
+}
+
+.fc-vehicle-draft-button:hover {
+    background: #f6f8fb;
+}
+
+.fc-vehicle-cancel-button {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #7b8494;
+}
+
+.fc-vehicle-cancel-button:hover {
+    color: #303b4d;
+    background: #f7f8fa;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 1000px) {
+    .fc-post-vehicle-layout {
+        grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+        gap: 16px;
+    }
+
+    .fc-post-vehicle-layout .fc-panel {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 760px) {
+    .fc-post-vehicle-content {
+        padding: 20px 15px;
+    }
+
+    .fc-post-vehicle-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .fc-post-vehicle-layout .fc-vehicle-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fc-post-vehicle-layout .fc-vehicle-form-field.full-width {
+        grid-column: auto;
+    }
+}
+
+
+/* =========================================
+   POST A VEHICLE - ACCESSORIES
+========================================= */
+
+.fc-accessories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin-top: 8px;
+}
+
+.fc-accessory-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: #394354;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.fc-accessory-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #315de8;
+    cursor: pointer;
+}
+
+.fc-custom-accessories {
+    margin-top: 24px;
+}
+
+.fc-custom-accessories textarea {
+    width: 100%;
+    min-height: 75px;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #e0e4eb;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 12px;
+    resize: vertical;
+}
+
+.fc-custom-accessories textarea:focus {
+    border-color: #315de8;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(49, 93, 232, 0.08);
+}
+
+@media (max-width: 480px) {
+    .fc-accessories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   VEHICLE PHOTO UPLOADER
+========================================= */
+
+.fc-photo-upload-area {
+    border: 2px dashed #d5d9e2;
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    background: #fafbfc;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fc-photo-upload-area:hover,
+.fc-photo-upload-area.dragging {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.fc-photo-upload-icon {
+    font-size: 32px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.fc-photo-upload-area h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+.fc-photo-upload-area p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.fc-photo-upload-area input[type="file"] {
+    display: block;
+    max-width: 100%;
+    margin: 0 auto 12px;
+    font-size: 13px;
+}
+
+.fc-photo-upload-area .fc-field-help {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.fc-photo-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.fc-photo-preview-card {
+    position: relative;
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.fc-photo-preview-card img {
+    display: block;
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 7px;
+    margin-bottom: 9px;
+}
+
+.fc-photo-remove {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: #fff1f2;
+    color: #be123c;
+    border-radius: 6px;
+    padding: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.fc-photo-preview-card label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #475569;
+    cursor: pointer;
+}
+
+/* Vehicle publication status */
+.fc-publication-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.fc-publication-status.published {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.fc-publication-status.draft {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.fc-existing-photos {
+    margin-bottom: 20px;
+}
+
+.fc-existing-photos h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #334155;
+}
+
+.fc-existing-photos .fc-photo-preview-card img {
+    height: 125px;
+    object-fit: cover;
+}
+
+.fc-existing-photos .fc-photo-preview-card small {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+}
+
+
+/* =========================================
+   VEHICLE DETAILS PAGE
+========================================= */
+
+.fc-vehicle-details-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.fc-vehicle-details-layout .fc-panel {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.fc-vehicle-details-layout .fc-panel h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #172033;
+    margin: 0 0 20px;
+}
+
+/* Vehicle gallery */
+
+.fc-vehicle-detail-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.fc-vehicle-detail-gallery img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    display: block;
+}
+
+/* Vehicle information */
+
+.fc-vehicle-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.fc-vehicle-detail-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.fc-vehicle-detail-grid small {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.fc-vehicle-detail-grid strong {
+    font-size: 14px;
+    color: #172033;
+    font-weight: 600;
+}
+
+/* Features */
+
+.fc-vehicle-feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.fc-vehicle-feature-list span {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Empty image placeholder */
+
+.fc-vehicle-placeholder {
+    min-height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Description */
+
+.fc-vehicle-details-layout .fc-panel > p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .fc-vehicle-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .fc-vehicle-detail-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fc-vehicle-detail-gallery img {
+        height: 140px;
+    }
+
+    .fc-vehicle-details-layout .fc-panel {
+        padding: 18px;
+    }
+}
+
+
+/* Vehicle details empty image state */
+.fc-vehicle-detail-placeholder {
+    width: 100%;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Back to vehicles button */
+.fc-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    background: #ffca28;
+    color: #171717 !important;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background 0.2s ease;
+}
+
+.fc-back-link:hover {
+    background: #f0b800;
+    color: #171717 !important;
+}
+
+.fc-back-link span {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.fc-vehicle-image-placeholder {
+    width: 100px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   DELETE VEHICLE CONFIRMATION MODAL
+========================================= */
+
+.fc-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.55);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fc-modal-overlay.active {
+    display: flex;
+}
+
+.fc-confirm-modal {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: fc-modal-appear 0.2s ease-out;
+}
+
+.fc-modal-warning-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #fef2f2;
+    color: #dc2626;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.fc-confirm-modal h2 {
+    margin: 0 0 12px;
+    color: #172033;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.fc-confirm-modal p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 26px;
+}
+
+.fc-confirm-modal p strong {
+    color: #172033;
+}
+
+.fc-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.fc-modal-actions button {
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#cancelVehicleDelete {
+    background: #ffffff;
+    color: #475569;
+    border: 1px solid #dbe1e8;
+}
+
+#cancelVehicleDelete:hover {
+    background: #f1f5f9;
+}
+
+#confirmVehicleDelete {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+}
+
+#confirmVehicleDelete:hover {
+    background: #b91c1c;
+}
+
+@keyframes fc-modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================
+   BOOKINGS MANAGEMENT
+========================================= */
+
+.fc-bookings-content {
+    padding: 30px 32px;
+}
+
+.fc-bookings-content .fc-page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.fc-bookings-content .fc-page-heading h1 {
+    margin: 0 0 6px;
+}
+
+.fc-bookings-content .fc-page-heading p {
+    margin: 0;
+    color: #7b8494;
+    font-size: 13px;
+}
+
+.fc-bookings-panel {
+    background: #fff;
+    border: 1px solid #e9ebef;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Status tabs */
+
+.fc-bookings-tabs {
+    padding: 0 20px;
+    border-bottom: 1px solid #e9ebef;
+}
+
+.fc-bookings-tab-form {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+}
+
+.fc-bookings-tab {
+    position: relative;
+    padding: 17px 0;
+    border: 0;
+    background: transparent;
+    color: #7b8494;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.fc-bookings-tab span {
+    margin-left: 5px;
+    color: #9aa1ad;
+}
+
+.fc-bookings-tab.active {
+    color: #1d2430;
+    font-weight: 600;
+}
+
+.fc-bookings-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #e7b52f;
+}
+
+/* Search and date filters */
+
+.fc-bookings-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 18px 20px;
+    border-bottom: 1px solid #e9ebef;
+}
+
+.fc-bookings-search {
+    flex: 1;
+    min-width: 200px;
+}
+
+.fc-bookings-search input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #e2e5ea;
+    border-radius: 6px;
+    outline: none;
+    font-size: 12px;
+}
+
+.fc-bookings-search input:focus,
+.fc-bookings-date-filter input:focus {
+    border-color: #d9aa27;
+}
+
+.fc-bookings-date-filter {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.fc-bookings-date-filter label {
+    color: #7b8494;
+    font-size: 11px;
+}
+
+.fc-bookings-date-filter input {
+    padding: 10px;
+    border: 1px solid #e2e5ea;
+    border-radius: 6px;
+    color: #424b5a;
+    font-size: 11px;
+}
+
+.fc-bookings-filter-button {
+    padding: 11px 17px;
+    border: 0;
+    border-radius: 6px;
+    background: #e7b52f;
+    color: #202020;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.fc-bookings-filter-button:hover {
+    background: #d9a51e;
+}
+
+/* Bookings table */
+
+.fc-bookings-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.fc-bookings-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.fc-bookings-table thead {
+    background: #f8f9fb;
+}
+
+.fc-bookings-table th {
+    padding: 14px 12px;
+    color: #697386;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.35px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e9ebef;
+}
+
+.fc-bookings-table td {
+    padding: 14px 12px;
+    color: #424b5a;
+    font-size: 11px;
+    border-bottom: 1px solid #eef0f3;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.fc-bookings-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.fc-bookings-table tbody tr:hover {
+    background: #fcfcfd;
+}
+
+.fc-booking-customer,
+.fc-booking-car,
+.fc-booking-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fc-booking-customer strong,
+.fc-booking-car strong {
+    color: #303846;
+    font-size: 11px;
+}
+
+.fc-booking-customer small,
+.fc-booking-car small,
+.fc-booking-dates small {
+    color: #9299a5;
+    font-size: 10px;
+}
+
+/* Booking status badges */
+
+.fc-booking-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.fc-booking-status.pending {
+    background: #fff5dc;
+    color: #a87512;
+}
+
+.fc-booking-status.confirmed {
+    background: #e7f6ed;
+    color: #25834c;
+}
+
+.fc-booking-status.cancelled {
+    background: #fdeaea;
+    color: #c33d3d;
+}
+
+.fc-booking-status.completed {
+    background: #e9edf5;
+    color: #52627c;
+}
+
+/* View button */
+
+.fc-booking-view-button {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #e2e5ea;
+    border-radius: 5px;
+    color: #424b5a;
+    font-size: 10px;
+    text-decoration: none;
+}
+
+.fc-booking-view-button:hover {
+    border-color: #d9aa27;
+    color: #a8790d;
+}
+
+/* Empty state */
+
+.fc-bookings-empty {
+    padding: 40px !important;
+    text-align: center;
+    color: #9299a5 !important;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+    .fc-bookings-content {
+        padding: 20px 15px;
+    }
+
+    .fc-bookings-filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .fc-bookings-date-filter {
+        flex-wrap: wrap;
+    }
+
+    .fc-bookings-tab-form {
+        gap: 18px;
+    }
+}
+
+
+/* =========================================
+   BOOKING DETAILS DRAWER
+========================================= */
+
+.fc-booking-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(20, 25, 35, 0.45);
+}
+
+.fc-booking-drawer {
+    width: 480px;
+    max-width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    background: #fff;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+    animation: fc-drawer-slide-in 0.25s ease;
+}
+
+@keyframes fc-drawer-slide-in {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.fc-booking-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 25px 25px 20px;
+    border-bottom: 1px solid #e9ebef;
+}
+
+.fc-booking-reference {
+    color: #9299a5;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.fc-booking-drawer-header h2 {
+    margin: 7px 0 0;
+    color: #252b35;
+    font-size: 20px;
+}
+
+.fc-booking-drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: #f4f5f7;
+    color: #596170;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.fc-booking-drawer-close:hover {
+    background: #e9ebef;
+}
+
+.fc-booking-drawer-section {
+    padding: 19px 25px;
+    border-bottom: 1px solid #eef0f3;
+}
+
+.fc-booking-drawer-section h3 {
+    margin: 0 0 15px;
+    color: #303846;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Customer card */
+
+.fc-booking-customer-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.fc-booking-customer-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff3d3;
+    color: #9a7014;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.fc-booking-customer-card div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fc-booking-customer-card strong {
+    color: #303846;
+    font-size: 12px;
+}
+
+.fc-booking-customer-card small {
+    color: #858d9b;
+    font-size: 11px;
+}
+
+/* Vehicle card */
+
+.fc-booking-vehicle-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.fc-booking-vehicle-card img,
+.fc-booking-vehicle-placeholder {
+    width: 95px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #f3f4f6;
+}
+
+.fc-booking-vehicle-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9299a5;
+    font-size: 9px;
+    text-align: center;
+}
+
+.fc-booking-vehicle-card div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.fc-booking-vehicle-card strong {
+    color: #303846;
+    font-size: 12px;
+}
+
+.fc-booking-vehicle-card small {
+    color: #858d9b;
+    font-size: 10px;
+}
+
+/* Rental schedule */
+
+.fc-booking-schedule {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.fc-booking-schedule div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px;
+    border: 1px solid #e9ebef;
+    border-radius: 7px;
+}
+
+.fc-booking-schedule span {
+    color: #9299a5;
+    font-size: 10px;
+}
+
+.fc-booking-schedule strong {
+    color: #303846;
+    font-size: 12px;
+}
+
+.fc-booking-schedule small {
+    color: #858d9b;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Payment summary */
+
+.fc-booking-summary-row,
+.fc-booking-summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 8px 0;
+}
+
+.fc-booking-summary-row span {
+    color: #858d9b;
+    font-size: 11px;
+}
+
+.fc-booking-summary-row strong {
+    color: #424b5a;
+    font-size: 11px;
+}
+
+.fc-booking-summary-total {
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid #e9ebef;
+}
+
+.fc-booking-summary-total span {
+    color: #303846;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fc-booking-summary-total strong {
+    color: #252b35;
+    font-size: 16px;
+}
+
+/* Customer message */
+
+.fc-booking-message {
+    padding: 13px;
+    border-radius: 6px;
+    background: #f8f9fb;
+    color: #697386;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .fc-booking-drawer {
+        width: 100%;
+    }
+
+    .fc-booking-drawer-header,
+    .fc-booking-drawer-section {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+/* =========================================
+   BOOKING CANCELLATION MODAL
+========================================= */
+
+.fc-cancel-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 22, 25, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fc-confirm-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    box-sizing: border-box;
+    background: rgba(20, 22, 25, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fc-cancel-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    border: 1px solid #e9e9e5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    animation: fcModalAppear 0.2s ease-out;
+}
+
+@keyframes fcModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal Header */
+
+.fc-cancel-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 25px 26px 22px;
+    border-bottom: 1px solid #eeeeea;
+}
+
+.fc-cancel-modal-header h2 {
+    margin: 0 0 8px;
+    color: #202124;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.fc-cancel-modal-header p {
+    margin: 0;
+    color: #858585;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#fcCloseCancelModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 6px;
+    background: #f5f5f2;
+    color: #555555;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#fcCloseCancelModal:hover {
+    background: #fff0cf;
+    color: #8a6800;
+}
+
+/* Modal Body */
+
+.fc-cancel-modal-body {
+    padding: 24px 26px;
+}
+
+.fc-cancel-modal-body label {
+    display: block;
+    margin-bottom: 9px;
+    color: #303030;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Dropdown and Textarea */
+
+.fc-cancel-modal-body select,
+.fc-cancel-modal-body textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    margin: 0 0 21px;
+    border: 1px solid #deded8;
+    border-radius: 7px;
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    outline: none;
+    box-shadow: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fc-cancel-modal-body select {
+    min-height: 44px;
+    cursor: pointer;
+    color-scheme: light;
+}
+
+.fc-cancel-modal-body textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.fc-cancel-modal-body select:focus,
+.fc-cancel-modal-body textarea:focus {
+    border-color: #f5bd20;
+    box-shadow: 0 0 0 3px rgba(245, 189, 32, 0.14);
+}
+
+.fc-cancel-modal-body select option {
+    background: #ffffff;
+    color: #333333;
+}
+
+/* Notify Customer */
+
+.fc-cancel-notify {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin: 2px 0 0;
+    color: #555555 !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    cursor: pointer;
+}
+
+.fc-cancel-notify input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #f5bd20;
+    cursor: pointer;
+}
+
+/* Modal Footer */
+
+.fc-cancel-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 26px;
+    border-top: 1px solid #eeeeea;
+    background: #ffffff;
+}
+
+.fc-cancel-modal-footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#fcKeepBooking {
+    background: #ffffff;
+    border: 1px solid #deded8;
+    color: #444444;
+}
+
+#fcKeepBooking:hover {
+    background: #f5f5f2;
+    border-color: #c8c8c0;
+}
+
+.fc-confirm-cancellation {
+    background: #c83b35;
+    border: 1px solid #c83b35;
+    color: #ffffff;
+}
+
+.fc-confirm-cancellation:hover {
+    background: #a92e29;
+    border-color: #a92e29;
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+    .fc-cancel-modal-overlay {
+        padding: 14px;
+    }
+
+    .fc-cancel-modal-header,
+    .fc-cancel-modal-body {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .fc-cancel-modal-footer {
+        padding: 16px 20px;
+    }
+
+    .fc-cancel-modal-footer button {
+        flex: 1;
+        padding: 0 10px;
+    }
+}
+
+/* Booking Cancellation Information */
+
+.fc-booking-cancellation-section {
+    background: #fffafa;
+}
+
+.fc-booking-cancellation-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 16px;
+    background: #fff5f4;
+    border: 1px solid #f3d9d7;
+    border-radius: 8px;
+}
+
+.fc-booking-cancellation-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.fc-booking-cancellation-row span {
+    color: #888888;
+    font-size: 12px;
+}
+
+.fc-booking-cancellation-row strong {
+    color: #343434;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Booking Table Actions */
+.fc-booking-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.fc-booking-actions form {
+    margin: 0;
+    display: inline-flex;
+}
+
+.fc-booking-view-button,
+.fc-booking-confirm-button,
+.fc-booking-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 12px;
+    min-height: 32px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* View */
+.fc-booking-view-button {
+    background: #f5f5f2;
+    color: #333;
+    border: 1px solid #deded8;
+}
+
+.fc-booking-view-button:hover {
+    background: #eaeae4;
+    color: #222;
+}
+
+/* Confirm */
+.fc-booking-confirm-button {
+    background: #e9f5ec;
+    color: #26723b;
+    border: 1px solid #c7e5ce;
+}
+
+.fc-booking-confirm-button:hover {
+    background: #d8eddd;
+}
+
+/* Cancel */
+.fc-booking-cancel-button {
+    background: #fff0ef;
+    color: #bd3932;
+    border: 1px solid #f0cfcc;
+}
+
+.fc-booking-cancel-button:hover {
+    background: #ffe0de;
+}
+
+/* =========================================
+   BOOKING INTERNAL NOTES
+========================================= */
+
+.fc-booking-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.fc-booking-note-form textarea {
+    width: 100%;
+    min-height: 95px;
+    padding: 13px;
+    box-sizing: border-box;
+    border: 1px solid #deded8;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #333333;
+    font-family: inherit;
+    font-size: 13px;
+    resize: vertical;
+    outline: none;
+}
+
+.fc-booking-note-form textarea:focus {
+    border-color: #e6b51c;
+    box-shadow: 0 0 0 3px rgba(230, 181, 28, 0.12);
+}
+
+.fc-booking-note-submit {
+    align-self: flex-end;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #e8b51d;
+    color: #252525;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.fc-booking-note-submit:hover {
+    background: #d4a315;
+}
+
+.fc-booking-notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.fc-booking-note-item {
+    padding: 14px;
+    border: 1px solid #eaeae5;
+    border-radius: 8px;
+    background: #fafaf8;
+}
+
+.fc-booking-note-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.fc-booking-note-meta strong {
+    color: #333333;
+    font-size: 12px;
+}
+
+.fc-booking-note-meta span {
+    color: #999999;
+    font-size: 10px;
+}
+
+.fc-booking-note-item p {
+    margin: 0;
+    color: #555555;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.fc-booking-no-notes {
+    padding: 15px;
+    color: #999999;
+    background: #fafaf8;
+    border: 1px dashed #deded8;
+    border-radius: 7px;
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =========================================
+   FAST CARS - CONFIRM BOOKING MODAL
+========================================= */
+
+.fc-confirm-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 22, 25, 0.62);
+    backdrop-filter: blur(5px);
+    z-index: 2100;
+}
+
+.fc-confirm-modal-overlay .fc-cancel-modal {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border: 1px solid #e9e6dc;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+    animation: fcModalAppear 0.22s ease-out;
+}
+
+/* Header */
+
+.fc-confirm-modal-overlay .fc-cancel-modal-header {
+    padding: 26px 28px 23px;
+    align-items: flex-start;
+    border-bottom: 1px solid #efeee9;
+}
+
+.fc-confirm-modal-overlay .fc-cancel-modal-header h2 {
+    font-size: 22px;
+    font-weight: 750;
+    color: #202124;
+    letter-spacing: -0.6px;
+    margin-bottom: 9px;
+}
+
+.fc-confirm-modal-overlay .fc-cancel-modal-header p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777777;
+    max-width: 350px;
+}
+
+#fcCloseConfirmModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: #f5f4ef;
+    color: #555555;
+    font-size: 21px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#fcCloseConfirmModal:hover {
+    background: #fff0c7;
+    color: #8a6800;
+}
+
+/* Body */
+
+.fc-confirm-modal-overlay .fc-cancel-modal-body {
+    padding: 26px 28px;
+}
+
+.fc-confirm-modal-overlay .fc-cancel-modal-body label {
+    display: block;
+    margin-bottom: 11px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #292929;
+}
+
+/* Date and time input */
+
+.fc-confirm-modal-overlay input[type="datetime-local"] {
+    display: block;
+    width: 100%;
+    min-height: 49px;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border: 1px solid #dedbd0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #292929;
+    color-scheme: light;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fc-confirm-modal-overlay input[type="datetime-local"]:focus {
+    border-color: #d5a51e;
+    box-shadow: 0 0 0 3px rgba(229, 181, 44, 0.16);
+}
+
+.fc-confirm-modal-overlay .fc-cancel-modal-body > p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #858585;
+}
+
+/* Footer */
+
+.fc-confirm-modal-overlay .fc-cancel-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 11px;
+    padding: 19px 28px;
+    border-top: 1px solid #efeee9;
+    background: #fcfbf8;
+}
+
+.fc-confirm-modal-overlay .fc-cancel-modal-footer button {
+    min-height: 43px;
+    padding: 0 19px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#fcKeepPending {
+    background: #ffffff;
+    border: 1px solid #dedbd0;
+    color: #444444;
+}
+
+#fcKeepPending:hover {
+    background: #f3f1e9;
+    border-color: #c9c3b3;
+}
+
+.fc-confirm-modal-overlay .fc-confirm-cancellation {
+    background: #e5b52c;
+    border: 1px solid #e5b52c;
+    color: #252525;
+}
+
+.fc-confirm-modal-overlay .fc-confirm-cancellation:hover {
+    background: #d3a21e;
+    border-color: #d3a21e;
+    transform: translateY(-1px);
+}
+
+/* Mobile */
+
+@media (max-width: 520px) {
+    .fc-confirm-modal-overlay {
+        padding: 15px;
+    }
+
+    .fc-confirm-modal-overlay .fc-cancel-modal-header,
+    .fc-confirm-modal-overlay .fc-cancel-modal-body {
+        padding: 21px;
+    }
+
+    .fc-confirm-modal-overlay .fc-cancel-modal-footer {
+        padding: 17px 21px;
+    }
+
+    .fc-confirm-modal-overlay .fc-cancel-modal-footer button {
+        padding: 0 13px;
+        font-size: 12px;
+    }
+}
+
+
+
+/* =========================================
+   FAST CARS - BOOKING ACTIVITY TIMELINE
+========================================= */
+
+.fc-booking-timeline-section h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #292d35;
+    margin-bottom: 24px;
+}
+
+.fc-booking-timeline {
+    position: relative;
+    padding-left: 4px;
+}
+
+.fc-booking-timeline-item {
+    position: relative;
+    display: flex;
+    gap: 17px;
+    padding-bottom: 27px;
+}
+
+.fc-booking-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+/* Timeline connecting line */
+
+.fc-booking-timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 15px;
+    bottom: 0;
+    width: 2px;
+    background: #e8e4d9;
+}
+
+/* Event marker */
+
+.fc-booking-timeline-marker {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    margin-top: 2px;
+    border: 3px solid #fff3cf;
+    border-radius: 50%;
+    background: #e5b52c;
+    box-shadow: 0 0 0 1px #e5b52c;
+}
+
+/* Event content */
+
+.fc-booking-timeline-content {
+    flex: 1;
+    min-width: 0;
+    padding: 0 0 0 2px;
+}
+
+.fc-booking-timeline-content > strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #292d35;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.fc-booking-timeline-content > p {
+    margin: 0 0 12px;
+    color: #737780;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Event metadata */
+
+.fc-booking-timeline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 10px 12px;
+    background: #f8f7f3;
+    border: 1px solid #eeece5;
+    border-radius: 7px;
+}
+
+.fc-booking-timeline-meta span {
+    display: inline-flex;
+    align-items: center;
+    color: #77766f;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.fc-booking-timeline-meta span:first-child::before {
+    content: "◷";
+    margin-right: 6px;
+    color: #a17b17;
+    font-size: 14px;
+}
+
+.fc-booking-timeline-meta span:last-child::before {
+    content: "•";
+    margin-right: 6px;
+    color: #a17b17;
+}
+
+/* Empty state */
+
+.fc-booking-no-events {
+    padding: 18px;
+    background: #f8f7f3;
+    border: 1px dashed #dedbd0;
+    border-radius: 8px;
+    color: #858585;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .fc-booking-timeline-meta {
+        gap: 7px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .fc-booking-timeline-item {
+        gap: 13px;
+    }
+}
+
+/* Complete booking button */
+.fc-booking-complete-button {
+    padding: 8px 13px;
+    border: 1px solid #e5b52c;
+    border-radius: 6px;
+    background: #fff4d3;
+    color: #755600;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fc-booking-complete-button:hover {
+    background: #e5b52c;
+    border-color: #e5b52c;
+    color: #252525;
+}
+
+/* Complete Booking Modal Overlay */
+.fc-complete-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 24px;
+    align-items: center;
+    justify-content: center;
+    background: rgba(20, 22, 25, 0.62);
+    backdrop-filter: blur(5px);
+    z-index: 2200;
+}
+
+/* =========================================
+   COMPLETE BOOKING MODAL - FINAL STYLING
+========================================= */
+
+.fc-complete-modal-overlay .fc-cancel-modal {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+    animation: fcCompleteModalAppear 0.25s ease;
+}
+
+/* Modal header */
+.fc-complete-modal-overlay .fc-cancel-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 25px 28px 22px;
+    border-bottom: 1px solid #eeeeeb;
+}
+
+.fc-complete-modal-overlay .fc-cancel-modal-header h2 {
+    margin: 0 0 8px;
+    color: #191a1c;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.fc-complete-modal-overlay .fc-cancel-modal-header p {
+    margin: 0;
+    color: #777b82;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Close button */
+#fcCloseCompleteModal {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 7px;
+    background: #f4f4f1;
+    color: #333333;
+    font-size: 21px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#fcCloseCompleteModal:hover {
+    background: #e9e9e5;
+}
+
+/* Modal body */
+.fc-complete-modal-overlay .fc-cancel-modal-body {
+    padding: 25px 28px;
+}
+
+.fc-complete-modal-description {
+    margin: 0;
+    color: #4d5055;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Modal footer */
+.fc-complete-modal-overlay .fc-cancel-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding: 19px 28px 24px;
+    border-top: 1px solid #eeeeeb;
+}
+
+/* Keep booking button */
+#fcKeepBookingActive {
+    padding: 11px 18px;
+    border: 1px solid #deded9;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #343434;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#fcKeepBookingActive:hover {
+    background: #f5f5f2;
+    border-color: #bdbdb6;
+}
+
+/* Complete booking button */
+.fc-complete-modal-button {
+    padding: 11px 19px;
+    border: 1px solid #e5b52c;
+    border-radius: 7px;
+    background: #ffc928;
+    color: #202020;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fc-complete-modal-button:hover {
+    background: #e5b52c;
+    border-color: #e5b52c;
+    transform: translateY(-1px);
+}
+
+/* Opening animation */
+@keyframes fcCompleteModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+    .fc-complete-modal-overlay {
+        padding: 16px;
+    }
+
+    .fc-complete-modal-overlay .fc-cancel-modal {
+        max-width: 100%;
+    }
+
+    .fc-complete-modal-overlay .fc-cancel-modal-footer {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =====================================
+   TESTIMONIAL DETAILS MODAL
+===================================== */
+
+.fc-testimonial-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 22, 25, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fc-testimonial-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 540px;
+    border: 1px solid #e9e9e5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    animation: fcModalAppear 0.2s ease-out;
+}
+
+/* Header */
+
+.fc-testimonial-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 25px 26px 22px;
+    border-bottom: 1px solid #eeeeea;
+}
+
+.fc-testimonial-modal-header h2 {
+    margin: 0 0 8px;
+    color: #202124;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.fc-testimonial-modal-header p {
+    margin: 0;
+    color: #858585;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#fcCloseTestimonialModal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 6px;
+    background: #f5f5f2;
+    color: #555555;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+#fcCloseTestimonialModal:hover {
+    background: #fff0cf;
+    color: #8a6800;
+}
+
+/* Modal body */
+
+.fc-testimonial-modal-body {
+    padding: 24px 26px;
+}
+
+.fc-testimonial-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.fc-testimonial-detail-row span {
+    color: #858585;
+    font-size: 12px;
+}
+
+.fc-testimonial-detail-row strong {
+    color: #202124;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#fcTestimonialRating {
+    color: #d9a300;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.fc-testimonial-full-review {
+    margin-top: 24px;
+    padding: 18px;
+    background: #faf9f5;
+    border: 1px solid #eeeeea;
+    border-radius: 8px;
+}
+
+.fc-testimonial-full-review h3 {
+    margin: 0 0 12px;
+    color: #202124;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.fc-testimonial-full-review p {
+    margin: 0;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+
+.fc-testimonial-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px 26px;
+    border-top: 1px solid #eeeeea;
+}
+
+#fcCloseTestimonialModalFooter {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    background: #f5f5f2;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#fcCloseTestimonialModalFooter:hover {
+    background: #fff0cf;
+    color: #8a6800;
+}
+
+
+/* =====================================
+   TESTIMONIAL ACTION BUTTONS
+===================================== */
+
+.fc-testimonial-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fc-testimonial-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    min-width: 65px;
+    border: 1px solid #e5b21b;
+    border-radius: 6px;
+    background: #ffc928;
+    color: #202124;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fc-testimonial-view-button:hover {
+    background: #eeb719;
+    border-color: #d9a30c;
+    transform: translateY(-1px);
+}
+
+
+/* =====================================
+   TESTIMONIAL VISIBILITY TOGGLE
+===================================== */
+
+.fc-testimonial-toggle-form {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+.fc-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 23px;
+    cursor: pointer;
+}
+
+.fc-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.fc-toggle-slider {
+    position: absolute;
+    inset: 0;
+    background: #d5d5d0;
+    border-radius: 30px;
+    transition: 0.25s ease;
+}
+
+.fc-toggle-slider::before {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    left: 3px;
+    top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: 0.25s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.fc-toggle-switch input:checked + .fc-toggle-slider {
+    background: #f5bd24;
+}
+
+.fc-toggle-switch input:checked + .fc-toggle-slider::before {
+    transform: translateX(19px);
+}
+
+.fc-toggle-switch input:focus-visible + .fc-toggle-slider {
+    outline: 2px solid #202124;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   TESTIMONIAL STATUS BADGES
+===================================== */
+
+.fc-testimonial-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.fc-testimonial-status.pending {
+    background: #fff3d6;
+    color: #9a6900;
+}
+
+.fc-testimonial-status.active {
+    background: #e4f5e9;
+    color: #237a42;
+}
+
+.fc-testimonial-status.inactive {
+    background: #eeeeee;
+    color: #666666;
+}
+
+
+/* =====================================
+   TESTIMONIAL DELETE CONFIRMATION MODAL
+===================================== */
+
+.fc-testimonial-delete-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 22, 25, 0.58);
+    backdrop-filter: blur(2px);
+    z-index: 2100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.fc-testimonial-delete-modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid #e9e9e5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    animation: fcModalAppear 0.2s ease-out;
+}
+
+.fc-testimonial-delete-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 25px 26px 22px;
+    border-bottom: 1px solid #eeeeea;
+}
+
+.fc-testimonial-delete-header h2 {
+    margin: 0 0 8px;
+    color: #202124;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.fc-testimonial-delete-header p {
+    margin: 0;
+    color: #858585;
+    font-size: 13px;
+}
+
+#fcCloseDeleteModal {
+    border: none;
+    background: #f5f5f2;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#fcCloseDeleteModal:hover {
+    background: #fff0cf;
+    color: #8a6800;
+}
+
+.fc-testimonial-delete-body {
+    padding: 25px 26px;
+}
+
+.fc-testimonial-delete-body p {
+    margin: 0;
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.fc-testimonial-delete-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 26px;
+    border-top: 1px solid #eeeeea;
+}
+
+#fcKeepTestimonial {
+    padding: 10px 16px;
+    border: 1px solid #e5e5df;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#fcKeepTestimonial:hover {
+    background: #f5f5f2;
+}
+
+.fc-confirm-delete-button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #c83d3d;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.fc-confirm-delete-button:hover {
+    background: #a92e2e;
+}
+
+
+
+/* =====================================
+   TESTIMONIAL DELETE BUTTON
+===================================== */
+
+.fc-testimonial-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    padding: 8px 13px;
+    border: 1px solid #e5baba;
+    border-radius: 6px;
+    background: #fff1f1;
+    color: #b83232;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fc-testimonial-delete-button:hover {
+    background: #c83d3d;
+    border-color: #c83d3d;
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.fc-testimonial-delete-button:focus-visible {
+    outline: 2px solid #c83d3d;
+    outline-offset: 3px;
+}
+
+
+
+/* =========================================
+   FAST CARS - CONTACT QUERIES
+========================================= */
+
+.fc-contact-content {
+    padding-bottom: 25px;
+}
+
+.fc-contact-layout {
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    gap: 20px;
+    height: calc(100vh - 190px);
+    min-height: 580px;
+}
+
+/* =========================================
+   LEFT PANEL - INBOX
+========================================= */
+
+.fc-contact-inbox,
+.fc-contact-conversation {
+    background: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-radius: 12px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.fc-contact-inbox {
+    display: flex;
+    flex-direction: column;
+}
+
+.fc-contact-inbox-header {
+    padding: 20px 18px 15px;
+}
+
+.fc-contact-inbox-header h2 {
+    margin: 0 0 5px;
+    color: #20242c;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.fc-contact-inbox-header span {
+    color: #8a909b;
+    font-size: 12px;
+}
+
+/* STATUS FILTERS */
+
+.fc-contact-tabs {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 15px 15px;
+    border-bottom: 1px solid #edf0f4;
+    overflow-x: auto;
+}
+
+.fc-contact-tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: transparent;
+    color: #747b87;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.fc-contact-tabs a span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 20px;
+    background: #f0f1f4;
+    color: #777e89;
+    font-size: 10px;
+}
+
+.fc-contact-tabs a:hover {
+    background: #f7f7f8;
+    color: #252a33;
+}
+
+.fc-contact-tabs a.active {
+    background: #fff2e5;
+    color: #dc792b;
+}
+
+.fc-contact-tabs a.active span {
+    background: #f9dfc7;
+    color: #bd641f;
+}
+
+/* SEARCH */
+
+.fc-contact-search {
+    padding: 14px 16px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.fc-contact-search input {
+    display: block;
+    width: 100%;
+    height: 39px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #e2e5eb;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #303744;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.fc-contact-search input:focus {
+    border-color: #efa05b;
+    box-shadow: 0 0 0 3px rgba(239, 160, 91, 0.12);
+}
+
+/* ENQUIRY LIST */
+
+.fc-contact-query-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.fc-contact-query-item {
+    display: block;
+    padding: 16px 17px;
+    border-bottom: 1px solid #edf0f4;
+    color: inherit !important;
+    text-decoration: none !important;
+    transition: background 0.2s ease;
+}
+
+.fc-contact-query-item:hover {
+    background: #fafbfc;
+}
+
+.fc-contact-query-item.active {
+    background: #fff8f1;
+    border-left: 3px solid #f3a044;
+    padding-left: 14px;
+}
+
+.fc-contact-query-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+}
+
+.fc-contact-query-top strong {
+    color: #252b35;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fc-contact-query-top small {
+    color: #9a9faa;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.fc-contact-query-subject {
+    margin-bottom: 6px;
+    color: #424956;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fc-contact-query-preview {
+    margin-bottom: 11px;
+    color: #858c98;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.fc-contact-query-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.fc-contact-query-email {
+    min-width: 0;
+    overflow: hidden;
+    color: #9299a5;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* STATUS BADGES */
+
+.fc-contact-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fc-contact-status.open {
+    background: #fff3df;
+    color: #c47a18;
+}
+
+.fc-contact-status.in_progress {
+    background: #eaf2ff;
+    color: #3975c8;
+}
+
+.fc-contact-status.resolved {
+    background: #e6f7ed;
+    color: #24834b;
+}
+
+.fc-contact-status.closed {
+    background: #f0f1f3;
+    color: #727985;
+}
+
+/* INBOX PAGINATION */
+
+.fc-contact-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-top: 1px solid #edf0f4;
+    color: #858c98;
+    font-size: 11px;
+}
+
+.fc-contact-pagination a {
+    color: #d9792d;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fc-contact-pagination a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   RIGHT PANEL - CONVERSATION
+========================================= */
+
+.fc-contact-conversation {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+}
+
+/* CONVERSATION HEADER */
+
+.fc-conversation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.fc-conversation-header h2 {
+    margin: 0 0 6px;
+    color: #252b35;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.fc-conversation-header p {
+    margin: 0;
+    color: #9299a5;
+    font-size: 11px;
+}
+
+/* CUSTOMER INFORMATION */
+
+.fc-conversation-customer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    background: #fafbfc;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.fc-conversation-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #fff0df;
+    color: #d8792e;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.fc-conversation-customer strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #303744;
+    font-size: 12px;
+}
+
+.fc-conversation-customer small {
+    display: block;
+    margin-top: 3px;
+    color: #8c939f;
+    font-size: 10px;
+}
+
+/* =========================================
+   CHAT HISTORY
+========================================= */
+
+.fc-conversation-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+    overflow-y: auto;
+    background: #ffffff;
+}
+
+.fc-chat-message {
+    display: flex;
+    flex-direction: column;
+    max-width: 72%;
+}
+
+.fc-chat-message.customer {
+    align-self: flex-start;
+}
+
+.fc-chat-message.admin {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.fc-chat-sender {
+    margin-bottom: 7px;
+    color: #717986;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.fc-chat-bubble {
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.fc-chat-message.customer .fc-chat-bubble {
+    border-bottom-left-radius: 3px;
+    background: #f1f3f6;
+    color: #343b47;
+}
+
+.fc-chat-message.admin .fc-chat-bubble {
+    border-bottom-right-radius: 3px;
+    background: #fff0e3;
+    color: #49331f;
+}
+
+.fc-chat-time {
+    margin-top: 6px;
+    color: #a0a6af;
+    font-size: 10px;
+}
+
+/* FIRST REPLY MESSAGE */
+
+.fc-conversation-first-reply {
+    align-self: center;
+    margin: 5px 0;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background: #f7f8fa;
+    color: #9299a5;
+    font-size: 11px;
+}
+
+/* =========================================
+   MESSAGE COMPOSER
+========================================= */
+
+.fc-conversation-composer {
+    padding: 18px 24px;
+    border-top: 1px solid #edf0f4;
+    background: #ffffff;
+}
+
+.fc-query-message-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 85px;
+    padding: 13px 15px;
+    box-sizing: border-box;
+    resize: vertical;
+    outline: none;
+    border: 1px solid #e1e5eb;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #303744;
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.fc-query-message-form textarea:focus {
+    border-color: #efa05b;
+    box-shadow: 0 0 0 3px rgba(239, 160, 91, 0.12);
+}
+
+.fc-query-message-form textarea::placeholder {
+    color: #a0a6af;
+}
+
+.fc-composer-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.fc-composer-footer span {
+    color: #969da8;
+    font-size: 10px;
+}
+
+.fc-composer-footer button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #f3a52e;
+    color: #20242c;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.fc-composer-footer button:hover {
+    background: #e9951c;
+}
+
+/* =========================================
+   EMPTY STATES
+========================================= */
+
+.fc-contact-empty,
+.fc-contact-empty-conversation {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.fc-contact-empty p,
+.fc-contact-empty-conversation p {
+    margin: 0;
+    color: #969da8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.fc-contact-empty-conversation p::before {
+    content: "✉";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #fff3e7;
+    color: #df873b;
+    font-size: 22px;
+}
+
+/* =========================================
+   SCROLLBARS
+========================================= */
+
+.fc-contact-query-list::-webkit-scrollbar,
+.fc-conversation-messages::-webkit-scrollbar,
+.fc-contact-tabs::-webkit-scrollbar {
+    width: 5px;
+    height: 4px;
+}
+
+.fc-contact-query-list::-webkit-scrollbar-thumb,
+.fc-conversation-messages::-webkit-scrollbar-thumb,
+.fc-contact-tabs::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #dfe2e7;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1050px) {
+    .fc-contact-layout {
+        grid-template-columns: 300px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .fc-contact-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .fc-contact-inbox {
+        min-height: 350px;
+        max-height: 450px;
+    }
+
+    .fc-contact-conversation {
+        min-height: 600px;
+    }
+
+    .fc-chat-message {
+        max-width: 90%;
+    }
+
+    .fc-conversation-header,
+    .fc-conversation-customer,
+    .fc-conversation-messages,
+    .fc-conversation-composer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}
+
+
+/* =========================================
+   CONTACT QUERY - CHAT AND STATUS LAYOUT
+========================================= */
+
+/* Keep the conversation panel within its allocated height */
+.fc-contact-conversation {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+}
+
+/* Scrollable chat history */
+.fc-conversation-messages {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* Status section below chat */
+.fc-query-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 13px 24px;
+    border-top: 1px solid #edf0f4;
+    background: #fafbfc;
+    flex-shrink: 0;
+}
+
+.fc-query-status-current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fc-query-status-current > span {
+    color: #737b88;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.fc-query-status-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.fc-query-status-actions form {
+    margin: 0;
+}
+
+.fc-query-status-actions button {
+    padding: 8px 12px;
+    border: 1px solid #e1e5eb;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #69717e;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fc-query-status-actions button:hover:not(:disabled) {
+    border-color: #efa05b;
+    background: #fff7ef;
+    color: #d8792e;
+}
+
+.fc-query-status-actions button.active,
+.fc-query-status-actions button:disabled {
+    border-color: #f3a52e;
+    background: #fff1dc;
+    color: #bd711e;
+    cursor: default;
+}
+
+/* Keep composer at the bottom */
+.fc-conversation-composer {
+    flex-shrink: 0;
+}
+
+/* Responsive status controls */
+@media (max-width: 760px) {
+    .fc-query-status-bar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 16px;
+    }
+
+    .fc-query-status-actions {
+        width: 100%;
+    }
+
+    .fc-query-status-actions button {
+        padding: 8px 10px;
+    }
+}
+
+
+/* DISTINCT QUERY STATUS BUTTON COLOURS */
+
+.fc-query-status-actions button.status-open {
+    background: #fff4df;
+    border-color: #f3d39b;
+    color: #a9680d;
+}
+
+.fc-query-status-actions button.status-progress {
+    background: #eaf2ff;
+    border-color: #c5d8fa;
+    color: #3268b1;
+}
+
+.fc-query-status-actions button.status-resolved {
+    background: #e7f7ed;
+    border-color: #bce5ca;
+    color: #25834b;
+}
+
+.fc-query-status-actions button.status-closed {
+    background: #f0f1f3;
+    border-color: #d9dce1;
+    color: #69717e;
+}
+
+.fc-query-status-actions button.active,
+.fc-query-status-actions button:disabled {
+    font-weight: 800;
+    box-shadow: inset 0 0 0 1px currentColor;
+    opacity: 1;
+}
+
+.fc-query-status-actions button:hover:not(:disabled) {
+    filter: brightness(0.96);
+}
+
+
+/* COMMUNICATION MODE TABS */
+
+.fc-communication-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 12px 24px;
+    border-bottom: 1px solid #edf0f4;
+    background: #ffffff;
+    flex-shrink: 0;
+}
+
+.fc-communication-tabs .fc-mode-tab {
+    padding: 9px 18px !important;
+    border: 1px solid #e2e5eb !important;
+    border-radius: 7px !important;
+    background: #ffffff !important;
+    color: #737b88 !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+.fc-communication-tabs .fc-mode-tab.active {
+    border-color: #f3a52e !important;
+    background: #fff3df !important;
+    color: #a9680d !important;
+}
+
+/* MODE PANELS */
+
+.fc-communication-panel {
+    display: none;
+    flex: 1 1 0;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.fc-communication-panel.active {
+    display: flex;
+}
+
+/* DISTINCT STATUS BUTTON COLOURS */
+
+.fc-query-status-actions button.status-progress {
+    background: #eaf2ff !important;
+    border: 1px solid #b9d0f4 !important;
+    color: #2864b3 !important;
+}
+
+.fc-query-status-actions button.status-resolved {
+    background: #e5f6eb !important;
+    border: 1px solid #a9dfba !important;
+    color: #207a42 !important;
+}
+
+.fc-query-status-actions button.status-closed {
+    background: #f0f1f3 !important;
+    border: 1px solid #d4d8df !important;
+    color: #626b78 !important;
+}
+
+.fc-query-status-actions button:disabled {
+    font-weight: 800 !important;
+    opacity: 0.8;
+    cursor: default !important;
+}
+
+.fc-query-status-actions button:hover:not(:disabled) {
+    filter: brightness(0.94);
+}
+
+/* EMAIL COMPOSER */
+
+.fc-mail-composer {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.fc-mail-heading h3 {
+    margin: 0 0 6px;
+    color: #303744;
+    font-size: 16px;
+}
+
+.fc-mail-heading p {
+    margin: 0 0 24px;
+    color: #9299a5;
+    font-size: 12px;
+}
+
+.fc-mail-field {
+    margin-bottom: 18px;
+}
+
+.fc-mail-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #424956;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.fc-mail-field input,
+.fc-mail-field textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #e1e5eb;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #303744;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.fc-mail-field textarea {
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.fc-mail-field input:focus,
+.fc-mail-field textarea:focus {
+    border-color: #efa05b;
+    box-shadow: 0 0 0 3px rgba(239, 160, 91, 0.12);
+}
+
+.fc-mail-field input[readonly] {
+    background: #f7f8fa;
+    color: #7e8692;
+}
+
+.fc-mail-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.fc-mail-footer span {
+    color: #9299a5;
+    font-size: 11px;
+}
+
+.fc-mail-footer button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e5e7eb;
+    color: #8b919b;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+
+/* STATUS BAR */
+
+.fc-query-status-bar {
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   DELETE CONTACT QUERY
+========================================= */
+
+.fc-delete-query-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #f0caca !important;
+    border-radius: 7px;
+    background: #fff2f2 !important;
+    color: #c43d3d !important;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.fc-delete-query-button:hover {
+    background: #ffe5e5 !important;
+    border-color: #e7a9a9 !important;
+}
+
+.fc-delete-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 25, 35, 0.55);
+}
+
+.fc-delete-modal-overlay.show {
+    display: flex;
+}
+
+.fc-delete-modal {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    padding: 30px;
+    border-radius: 14px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+}
+
+.fc-delete-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: #8b929e;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.fc-delete-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 17px;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #d44848;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.fc-delete-modal h3 {
+    margin: 0 0 12px;
+    color: #252b35;
+    font-size: 18px;
+}
+
+.fc-delete-modal p {
+    color: #737b88;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.fc-delete-modal p strong {
+    color: #303744;
+}
+
+.fc-delete-warning {
+    padding: 11px;
+    border-radius: 8px;
+    background: #fff5f3;
+    color: #bd5750 !important;
+}
+
+.fc-delete-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.fc-delete-modal-actions button {
+    padding: 11px 16px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fc-delete-cancel {
+    border: 1px solid #e1e5eb;
+    background: #ffffff;
+    color: #596170;
+}
+
+.fc-delete-confirm {
+    border: 1px solid #c83e3e;
+    background: #d94848;
+    color: #ffffff;
+}
+
+.fc-delete-confirm:hover {
+    background: #bd3636;
+}
+
+@media (max-width: 480px) {
+    .fc-delete-modal {
+        padding: 25px 18px;
+    }
+
+    .fc-delete-modal-actions {
+        flex-direction: column;
+    }
+
+    .fc-delete-modal-actions button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   REGISTERED USERS
+========================================= */
+
+.fc-users-panel {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e5e1d9;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.fc-users-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.fc-users-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.fc-users-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 330px;
+    height: 48px;
+    padding: 0 15px;
+    background: #fff;
+    border: 1px solid #e3dfd7;
+    border-radius: 12px;
+}
+
+.fc-users-search span {
+    color: #777d85;
+    font-size: 22px;
+}
+
+.fc-users-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #25272b;
+    font-size: 14px;
+}
+
+.fc-users-date-filter {
+    height: 48px;
+    min-width: 220px;
+    padding: 0 14px;
+    border: 1px solid #e3dfd7;
+    border-radius: 12px;
+    background: #fff;
+    color: #303238;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.fc-users-search-submit {
+    height: 46px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 10px;
+    background: #17191d;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.fc-users-export-button {
+    height: 48px;
+    padding: 0 24px;
+    border: 1.5px solid #202226;
+    border-radius: 12px;
+    background: transparent;
+    color: #202226;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: not-allowed;
+    opacity: .65;
+}
+
+
+/* USERS TABLE */
+
+.fc-users-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.fc-users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.fc-users-table thead {
+    background: #f7f6f2;
+}
+
+.fc-users-table th {
+    padding: 17px 16px;
+    color: #777d85;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
+.fc-users-table td {
+    padding: 13px 16px;
+    border-top: 1px solid #e6e2da;
+    color: #41444a;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.fc-users-table tbody tr {
+    transition: background .2s ease;
+}
+
+.fc-users-table tbody tr:hover {
+    background: #fcfbf8;
+}
+
+.fc-users-table th:first-child,
+.fc-users-table td:first-child {
+    padding-left: 26px;
+}
+
+.fc-users-table th:last-child,
+.fc-users-table td:last-child {
+    padding-right: 24px;
+    text-align: center;
+}
+
+
+/* CUSTOMER PROFILE IN TABLE */
+
+.fc-user-customer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 230px;
+}
+
+.fc-user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ffc629;
+    color: #17191d;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.fc-user-customer div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.fc-user-customer strong {
+    color: #25272b;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.fc-user-customer small {
+    color: #858991;
+    font-size: 12px;
+}
+
+.fc-users-empty {
+    padding: 40px 20px !important;
+    text-align: center;
+    color: #858991 !important;
+}
+
+
+/* VIEW DETAILS BUTTON */
+
+.fc-user-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e4dfd7;
+    border-radius: 10px;
+    background: #fff;
+    color: #30343a;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.fc-user-view-button:hover {
+    background: #ffc629;
+    border-color: #ffc629;
+}
+
+
+/* PAGINATION */
+
+.fc-users-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 24px;
+    border-top: 1px solid #e6e2da;
+}
+
+.fc-users-pagination > span {
+    color: #858991;
+    font-size: 13px;
+}
+
+.fc-users-pagination-links {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.fc-users-pagination-links a,
+.fc-users-pagination-links span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e5e1d9;
+    border-radius: 50%;
+    background: #fff;
+    color: #303238;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.fc-users-pagination-links .active {
+    background: #17191d;
+    border-color: #17191d;
+    color: #fff;
+}
+
+.fc-users-pagination-links .disabled {
+    color: #b8b8b8;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   USER DETAILS SIDE DRAWER
+========================================= */
+
+.fc-user-panel-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: flex-end;
+    background: rgba(0, 0, 0, .43);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.fc-user-panel-overlay.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.fc-user-details-panel {
+    display: flex;
+    flex-direction: column;
+    width: 540px;
+    max-width: 100%;
+    height: 100%;
+    padding: 34px;
+    overflow-y: auto;
+    background: #fff;
+    transform: translateX(100%);
+    transition: transform .3s ease;
+}
+
+.fc-user-panel-overlay.active .fc-user-details-panel {
+    transform: translateX(0);
+}
+
+
+/* DRAWER HEADER */
+
+.fc-user-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.fc-user-panel-header h2 {
+    margin: 0;
+    color: #191b1f;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.fc-user-panel-close {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: #24262a;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+/* USER PROFILE */
+
+.fc-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e5e1d9;
+}
+
+.fc-user-profile-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #ffc629;
+    color: #17191d;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.fc-user-profile h3 {
+    margin: 0 0 6px;
+    color: #202226;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.fc-user-profile p {
+    margin: 0;
+    color: #858991;
+    font-size: 13px;
+}
+
+
+/* PERSONAL INFORMATION */
+
+.fc-user-information {
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e1d9;
+}
+
+.fc-user-information-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 0;
+}
+
+.fc-user-information-row span {
+    color: #858991;
+    font-size: 13px;
+}
+
+.fc-user-information-row strong {
+    max-width: 65%;
+    color: #24262a;
+    font-size: 13px;
+    font-weight: 650;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* BOOKING HISTORY */
+
+.fc-user-booking-history {
+    padding-top: 22px;
+}
+
+.fc-user-booking-history h3 {
+    margin: 0 0 18px;
+    color: #202226;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.fc-user-booking-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e5e1d9;
+}
+
+.fc-user-booking-reference {
+    color: #292c32;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.fc-user-booking-vehicle {
+    color: #555a62;
+    font-size: 12px;
+}
+
+.fc-user-booking-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 650;
+    text-align: center;
+}
+
+.fc-user-booking-status.pending {
+    background: #fff1ce;
+    color: #a36b00;
+}
+
+.fc-user-booking-status.confirmed {
+    background: #e0f3e9;
+    color: #16804a;
+}
+
+.fc-user-booking-status.cancelled {
+    background: #fde5e3;
+    color: #c32f28;
+}
+
+.fc-user-booking-status.completed {
+    background: #e7edf8;
+    color: #345b9b;
+}
+
+.fc-user-no-bookings {
+    padding: 15px 0;
+    color: #858991;
+    font-size: 13px;
+}
+
+.fc-user-view-only {
+    margin-top: 22px;
+    color: #858991;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .fc-users-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fc-users-filter-form {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .fc-users-search {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .fc-users-date-filter {
+        flex: 1;
+        min-width: 180px;
+    }
+
+    .fc-users-export-button {
+        align-self: flex-end;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .fc-user-details-panel {
+        padding: 24px 18px;
+    }
+
+    .fc-user-booking-row {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .fc-users-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fc-users-search,
+    .fc-users-date-filter {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================
+   REGISTERED USERS - STYLING CORRECTIONS
+   Scoped overrides to prevent global conflicts
+========================================= */
+
+.fc-users-panel {
+    background: #ffffff !important;
+    border: 1px solid #e8e5df !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+}
+
+.fc-users-table {
+    background: #ffffff !important;
+    color: #292929 !important;
+}
+
+.fc-users-table thead {
+    background: #f5f5f3 !important;
+}
+
+.fc-users-table thead tr {
+    background: #f5f5f3 !important;
+}
+
+.fc-users-table thead th {
+    background: #f5f5f3 !important;
+    color: #666a70 !important;
+    font-weight: 700 !important;
+    border-bottom: 1px solid #e9e6df !important;
+}
+
+.fc-users-table tbody {
+    background: #ffffff !important;
+}
+
+.fc-users-table tbody tr,
+.fc-users-table tbody tr:hover {
+    background: #ffffff !important;
+}
+
+.fc-users-table tbody td {
+    background: #ffffff !important;
+    color: #454950 !important;
+    border-top: 1px solid #eeeae3 !important;
+}
+
+.fc-users-table tbody tr:hover td {
+    background: #faf9f6 !important;
+}
+
+.fc-user-customer strong {
+    color: #202226 !important;
+}
+
+.fc-user-customer small {
+    color: #777d85 !important;
+}
+
+.fc-users-table .fc-user-avatar {
+    background: #ffc629 !important;
+    color: #17191d !important;
+}
+
+.fc-users-empty {
+    background: #ffffff !important;
+    color: #777d85 !important;
+}
+
+.fc-users-pagination {
+    background: #ffffff !important;
+    border-top: 1px solid #e9e6df !important;
+}
+
+.fc-users-pagination > span {
+    color: #777d85 !important;
+}
+
+.fc-users-pagination-links a {
+    background: #ffffff !important;
+    color: #303238 !important;
+}
+
+.fc-users-pagination-links .active {
+    background: #17191d !important;
+    color: #ffffff !important;
+}
+
+
+/* =========================================
+   REGISTERED USERS - TOOLBAR REFINEMENT
+========================================= */
+
+.fc-users-toolbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    width: 100% !important;
+    padding: 20px 24px !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #e9e6df !important;
+    box-sizing: border-box !important;
+}
+
+.fc-users-filter-form {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+
+.fc-users-search {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 320px !important;
+    height: 48px !important;
+    padding: 0 16px !important;
+    border: 1px solid #e5e2dc !important;
+    border-radius: 11px !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+}
+
+.fc-users-search:focus-within {
+    border-color: #d5a500 !important;
+    box-shadow: 0 0 0 3px rgba(255, 198, 41, .12) !important;
+}
+
+.fc-users-search span {
+    color: #858991 !important;
+    font-size: 19px !important;
+}
+
+.fc-users-search input {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    color: #292c32 !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+}
+
+.fc-users-search input::placeholder {
+    color: #858991 !important;
+}
+
+.fc-users-date-filter {
+    width: 220px !important;
+    height: 48px !important;
+    padding: 0 14px !important;
+    border: 1px solid #e5e2dc !important;
+    border-radius: 11px !important;
+    background-color: #ffffff !important;
+    color: #363940 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    box-sizing: border-box !important;
+}
+
+.fc-users-search-submit {
+    height: 48px !important;
+    min-width: 100px !important;
+    padding: 0 22px !important;
+    border: 1px solid #17191d !important;
+    border-radius: 11px !important;
+    background: #17191d !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    cursor: pointer !important;
+    transition: background .2s ease !important;
+}
+
+.fc-users-search-submit:hover {
+    background: #34363a !important;
+}
+
+.fc-users-export-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 48px !important;
+    min-width: 145px !important;
+    padding: 0 20px !important;
+    border: 1px solid #24262a !important;
+    border-radius: 11px !important;
+    background: #ffffff !important;
+    color: #24262a !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    opacity: .65 !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 900px) {
+    .fc-users-toolbar {
+        align-items: stretch !important;
+        flex-direction: column !important;
+    }
+
+    .fc-users-filter-form {
+        flex-wrap: wrap !important;
+    }
+
+    .fc-users-search {
+        flex: 1 !important;
+        min-width: 200px !important;
+    }
+
+    .fc-users-export-button {
+        align-self: flex-start !important;
+    }
+}
+
+.fc-user-view-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    padding: 0 !important;
+    border: 1px solid #e5e1d9 !important;
+    border-radius: 9px !important;
+    background: #ffffff !important;
+    color: #292c32 !important;
+    cursor: pointer !important;
+    transition: all .2s ease !important;
+}
+
+.fc-user-view-button:hover {
+    background: #ffc629 !important;
+    border-color: #ffc629 !important;
+    color: #17191d !important;
+}
+
+.fc-user-view-button svg {
+    display: block;
+}
+
+.fc-users-export-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    height: 48px !important;
+    min-width: 145px !important;
+    padding: 0 20px !important;
+    border: 1px solid #24262a !important;
+    border-radius: 11px !important;
+    background: #ffffff !important;
+    color: #24262a !important;
+    font-size: 14px !important;
+    font-weight: 650 !important;
+    text-decoration: none !important;
+    opacity: 1 !important;
+    cursor: pointer !important;
+    transition: all .2s ease !important;
+}
+
+.fc-users-export-button:hover {
+    background: #ffc629 !important;
+    border-color: #ffc629 !important;
+    color: #17191d !important;
+}
+
+
+/* =========================================
+   WEBSITE PAGES - FIGMA PAGE 15
+========================================= */
+
+.fc-pages-layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 27px;
+    align-items: start;
+    width: 100%;
+}
+
+/* PAGE SELECTOR */
+
+.fc-pages-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+}
+
+.fc-page-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 20px 18px;
+    min-height: 83px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    background: transparent;
+    color: #24262a;
+    text-decoration: none;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.fc-page-selector:hover {
+    background: #ffffff;
+    border-color: #e5e1d9;
+}
+
+.fc-page-selector.active {
+    background: #ffffff;
+    border: 1.5px solid #25272b;
+}
+
+.fc-page-selector strong {
+    color: #24262a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.fc-page-selector small {
+    color: #858991;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+
+/* EDITOR CARD */
+
+.fc-pages-editor-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 30px 35px 35px;
+    background: #ffffff;
+    border: 1px solid #e8e4dc;
+    border-radius: 19px;
+    box-sizing: border-box;
+}
+
+.fc-page-editor-form {
+    width: 100%;
+    margin: 0;
+}
+
+.fc-page-title-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.fc-page-title-field label {
+    color: #292c32;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.fc-page-title-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 56px;
+    padding: 0 17px;
+    border: 1px solid #e3dfd7;
+    border-radius: 12px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.fc-page-title-input span {
+    color: #858991;
+    font-size: 19px;
+}
+
+.fc-page-title-input input {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #292c32;
+    font-size: 15px;
+    box-shadow: none;
+}
+
+.fc-page-title-input input:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* EDITOR TOOLBAR */
+
+.fc-editor-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 22px;
+}
+
+.fc-editor-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    height: 37px;
+    padding: 0 12px;
+    border: 1px solid #e5e1d9;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #292c32;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.fc-editor-toolbar button:hover {
+    background: #fff2c8;
+    border-color: #ffc629;
+}
+
+
+/* CONTENT EDITOR */
+
+.fc-page-content-editor {
+    width: 100%;
+    min-height: 400px;
+    padding: 22px 23px;
+    border: 1px solid #e3dfd7;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #303238;
+    font-size: 15px;
+    line-height: 1.8;
+    box-sizing: border-box;
+    outline: none;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+.fc-page-content-editor:focus {
+    border-color: #d8b34b;
+    box-shadow: 0 0 0 3px rgba(255, 198, 41, .10);
+}
+
+.fc-page-content-editor h2 {
+    margin: 0 0 13px;
+    color: #202226;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.fc-page-content-editor p {
+    margin: 0 0 14px;
+}
+
+.fc-page-content-editor ul,
+.fc-page-content-editor ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+
+.fc-page-content-editor a {
+    color: #a87900;
+    text-decoration: underline;
+}
+
+
+/* EDITOR ACTION BUTTONS */
+
+.fc-page-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.fc-page-preview-button,
+.fc-page-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 105px;
+    height: 49px;
+    padding: 0 22px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.fc-page-preview-button {
+    border: 1.5px solid #24262a;
+    background: #ffffff;
+    color: #24262a;
+}
+
+.fc-page-preview-button:hover {
+    background: #f4f3ef;
+}
+
+.fc-page-save-button {
+    min-width: 145px;
+    border: 1px solid #ffc629;
+    background: #ffc629;
+    color: #17191d;
+}
+
+.fc-page-save-button:hover {
+    background: #f0b817;
+    border-color: #f0b817;
+}
+
+
+/* SUCCESS AND ERROR MESSAGES */
+
+.fc-pages-success,
+.fc-pages-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 14px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.fc-pages-success {
+    background: #eaf7ee;
+    color: #247344;
+}
+
+.fc-pages-success span {
+    font-weight: 800;
+}
+
+.fc-pages-error {
+    background: #fff0ed;
+    color: #b63a2e;
+}
+
+
+/* PREVIEW MODAL */
+
+.fc-page-preview-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(0, 0, 0, .48);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+.fc-page-preview-overlay.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.fc-page-preview-modal {
+    width: 760px;
+    max-width: 100%;
+    max-height: 85vh;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 15px 55px rgba(0, 0, 0, .15);
+}
+
+.fc-page-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 25px;
+    border-bottom: 1px solid #e8e4dc;
+}
+
+.fc-page-preview-header h2 {
+    margin: 0 0 5px;
+    color: #24262a;
+    font-size: 19px;
+}
+
+.fc-page-preview-header p {
+    margin: 0;
+    color: #858991;
+    font-size: 13px;
+}
+
+.fc-page-preview-header button {
+    border: none;
+    background: transparent;
+    color: #24262a;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.fc-page-preview-body {
+    max-height: calc(85vh - 85px);
+    padding: 28px;
+    overflow-y: auto;
+    color: #303238;
+    font-size: 15px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.fc-page-preview-body h1 {
+    margin: 0 0 22px;
+    color: #202226;
+    font-size: 28px;
+}
+
+.fc-page-preview-body h2 {
+    color: #202226;
+}
+
+.fc-page-preview-body img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .fc-pages-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .fc-pages-editor-panel {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 750px) {
+    .fc-pages-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .fc-pages-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .fc-page-content-editor {
+        min-height: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    .fc-pages-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .fc-pages-editor-panel {
+        padding: 18px;
+    }
+
+    .fc-page-editor-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fc-page-preview-button,
+    .fc-page-save-button {
+        width: 100%;
+    }
+}
+
+
+/* WEBSITE PAGES - PAGE SELECTOR FINAL REFINEMENT */
+
+.fc-pages-sidebar {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+.fc-page-selector,
+.fc-page-selector:link,
+.fc-page-selector:visited,
+.fc-page-selector:hover,
+.fc-page-selector:active {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-height: 82px !important;
+    padding: 19px 20px !important;
+    box-sizing: border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: 13px !important;
+    background: transparent !important;
+    color: #24262a !important;
+    text-decoration: none !important;
+    transition: background .2s ease, border-color .2s ease !important;
+}
+
+.fc-page-selector:hover {
+    background: #ffffff !important;
+    border-color: #e5e1d9 !important;
+}
+
+.fc-page-selector.active {
+    background: #ffffff !important;
+    border: 1.5px solid #292c32 !important;
+}
+
+.fc-page-selector strong {
+    color: #24262a !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+}
+
+.fc-page-selector small {
+    color: #858991 !important;
+    font-size: 12px !important;
+    text-decoration: none !important;
+}
+
+.fc-auto-dismiss {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+.fc-auto-dismiss.fc-toast-hide {
+    opacity: 0;
+    transform: translateY(-8px);
+    pointer-events: none;
+}
+
+

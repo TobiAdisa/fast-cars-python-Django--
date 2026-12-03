@@ -1,0 +1,1013 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content_title %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block title %}Bookings | FAST CARS{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="fc-app">
+
+    <aside class="fc-sidebar">
+        <a href="{% url 'admin-dashboard' %}" class="fc-brand">
+            <span class="fc-brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <div class="fc-nav-label">OVERVIEW</div>
+        <a class="fc-nav-link" href="{% url 'admin-dashboard' %}">
+            Dashboard
+        </a>
+
+        <div class="fc-nav-label">FLEET</div>
+        <a class="fc-nav-link" href="{% url 'admin-brands' %}">
+            Brands
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin-vehicles' %}">
+            Vehicles
+        </a>
+        <a class="fc-nav-link active" href="{% url 'admin-bookings' %}">
+            Bookings
+        </a>
+
+        <div class="fc-nav-label">CUSTOMERS</div>
+        <a class="fc-nav-link" href="{% url 'admin:core_users_changelist' %}">
+            Registered users
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_testimonial_changelist' %}">
+            Testimonials
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_contactquery_changelist' %}">
+            Contact queries
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_subscriber_changelist' %}">
+            Subscribers
+        </a>
+
+        <div class="fc-nav-label">WEBSITE</div>
+        <a class="fc-nav-link" href="{% url 'admin:core_showcase_changelist' %}">
+            Pages
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_contactinfo_changelist' %}">
+            Contact details
+        </a>
+
+        <div class="fc-nav-label">ACCOUNT</div>
+        <a class="fc-nav-link" href="{% url 'admin:password_change' %}">
+            Change password
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:logout' %}">
+            Log out
+        </a>
+    </aside>
+
+    <main class="fc-main">
+
+        <header class="fc-topbar">
+            <div class="fc-breadcrumb">Admin / Fleet / Bookings</div>
+
+            <div class="fc-topbar-right">
+                <div class="fc-search">
+                    <span>⌕</span>
+                    <input type="search" placeholder="Search...">
+                </div>
+
+                <div class="fc-notification">✉</div>
+
+                <div class="fc-profile">
+                    <span class="fc-avatar">
+                        {{ request.user.first_name|first|default:request.user.email|first|upper }}
+                    </span>
+                    <span>
+                        <strong>{{ request.user.get_full_name|default:request.user.email }}</strong>
+                        <small>Administrator</small>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <section class="fc-content fc-bookings-content">
+
+            <div class="fc-page-heading">
+                <div>
+                    <h1>Bookings</h1>
+                    <p>{{ status_counts.pending }} waiting for confirmation</p>
+                </div>
+            </div>
+
+            <div class="fc-bookings-panel">
+
+                <!-- Booking status tabs -->
+                <div class="fc-bookings-tabs">
+
+                    <form method="get" class="fc-bookings-tab-form">
+                        <input type="hidden" name="search" value="{{ search_query }}">
+                        <input type="hidden" name="start_date" value="{{ start_date }}">
+                        <input type="hidden" name="end_date" value="{{ end_date }}">
+
+                        <button type="submit" name="status" value="all"
+                                class="fc-bookings-tab {% if selected_status == 'all' %}active{% endif %}">
+                            All <span>{{ status_counts.all }}</span>
+                        </button>
+
+                        <button type="submit" name="status" value="pending"
+                                class="fc-bookings-tab {% if selected_status == 'pending' %}active{% endif %}">
+                            Pending <span>{{ status_counts.pending }}</span>
+                        </button>
+
+                        <button type="submit" name="status" value="confirmed"
+                                class="fc-bookings-tab {% if selected_status == 'confirmed' %}active{% endif %}">
+                            Confirmed <span>{{ status_counts.confirmed }}</span>
+                        </button>
+
+                        <button type="submit" name="status" value="cancelled"
+                                class="fc-bookings-tab {% if selected_status == 'cancelled' %}active{% endif %}">
+                            Cancelled <span>{{ status_counts.cancelled }}</span>
+                        </button>
+
+                        <button type="submit" name="status" value="completed"
+                                class="fc-bookings-tab {% if selected_status == 'completed' %}active{% endif %}">
+                            Completed <span>{{ status_counts.completed }}</span>
+                        </button>
+                    </form>
+
+                </div>
+
+                <!-- Search and date filters -->
+                <form method="get" class="fc-bookings-filters">
+
+                    <input type="hidden" name="status" value="{{ selected_status }}">
+
+                    <div class="fc-bookings-search">
+                        <input
+                                type="search"
+                                name="search"
+                                placeholder="Search bookings"
+                                value="{{ search_query }}"
+                        >
+                    </div>
+
+                    <div class="fc-bookings-date-filter">
+                        <label for="bookingStartDate">From</label>
+                        <input
+                                type="date"
+                                id="bookingStartDate"
+                                name="start_date"
+                                value="{{ start_date }}"
+                        >
+
+                        <label for="bookingEndDate">To</label>
+                        <input
+                                type="date"
+                                id="bookingEndDate"
+                                name="end_date"
+                                value="{{ end_date }}"
+                        >
+                    </div>
+
+                    <button type="submit" class="fc-bookings-filter-button">
+                        Apply filters
+                    </button>
+
+                </form>
+                <!-- Bookings table -->
+                <div class="fc-bookings-table-wrapper">
+
+                    <table class="fc-bookings-table">
+
+                        <thead>
+                        <tr>
+                            <th>Booking no.</th>
+                            <th>Customer</th>
+                            <th>Car</th>
+                            <th>Pickup → Return</th>
+                            <th>Days</th>
+                            <th>Total</th>
+                            <th>Booked on</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        {% for booking in bookings %}
+
+                        <tr>
+                            <td>
+                                <strong>#{{ booking.pk }}</strong>
+                            </td>
+
+                            <td>
+                                <div class="fc-booking-customer">
+                                    <strong>
+                                        {{ booking.user.first_name }}
+                                        {{ booking.user.last_name }}
+                                    </strong>
+                                    <small>{{ booking.user.email }}</small>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="fc-booking-car">
+                                    <strong>
+                                        {{ booking.vehicle.brand.name }}
+                                        {{ booking.vehicle.model }}
+                                    </strong>
+                                    <small>
+                                        {{ booking.vehicle.registration_number }}
+                                    </small>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="fc-booking-dates">
+                                    <strong>
+                                        {{ booking.pickup_datetime|date:"d M Y" }}
+                                    </strong>
+                                    <small>
+                                        {{ booking.dropoff_datetime|date:"d M Y" }}
+                                    </small>
+                                </div>
+                            </td>
+
+                            <td>{{ booking.rental_days }}</td>
+
+                            <td>
+                                <strong>
+                                    ₦{{ booking.total_amount|floatformat:2 }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ booking.created_at|date:"d M Y" }}
+                            </td>
+
+                            <td>
+                            <span class="fc-booking-status {{ booking.booking_status }}">
+                                {{ booking.get_booking_status_display }}
+                            </span>
+                            </td>
+
+                            <td>
+                                <div class="fc-booking-actions">
+                                    <a
+                                            href="?status={{ selected_status }}&search={{ search_query|urlencode }}&start_date={{ start_date }}&end_date={{ end_date }}&page={{ page_obj.number }}&booking_id={{ booking.pk }}"
+                                            class="fc-booking-view-button"
+                                    >
+                                        View
+                                    </a>
+
+                                    {% if booking.booking_status == "pending" or booking.booking_status == "confirmed" %}
+
+                                    {% if booking.booking_status == "pending" %}
+                                    <form
+                                            method="POST"
+                                            action="{% url 'admin-confirm-booking' booking.pk %}"
+                                    >
+                                        {% csrf_token %}
+                                        <button
+                                                type="button"
+                                                class="fc-booking-confirm-button"
+                                                data-booking-id="{{ booking.pk }}"
+                                                data-customer-name="{{ booking.user.first_name }} {{ booking.user.last_name }}"
+                                        >
+                                            Confirm
+                                        </button>
+                                    </form>
+                                    {% endif %}
+
+                                    <button
+                                            type="button"
+                                            class="fc-booking-cancel-button"
+                                            data-booking-id="{{ booking.pk }}"
+                                            data-customer-name="{{ booking.user.first_name }} {{ booking.user.last_name }}"
+                                    >
+                                        Cancel
+                                    </button>
+
+                                    {% if booking.booking_status == "confirmed" %}
+                                    <form method="POST"
+                                          action="{% url 'admin-complete-booking' booking.pk %}">
+                                        {% csrf_token %}
+                                        <button
+                                                type="button"
+                                                class="fc-booking-complete-button"
+                                                data-booking-id="{{ booking.pk }}"
+                                                data-customer-name="{{ booking.user.first_name }} {{ booking.user.last_name }}"
+                                        >
+                                            Completed
+                                        </button>
+                                    </form>
+                                    {% endif %}
+
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="9" class="fc-bookings-empty">
+                                No bookings found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="fc-brand-pagination">
+
+            <span>
+                Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+                of {{ page_obj.paginator.count }} bookings
+            </span>
+
+                    <div class="fc-pagination-links">
+
+                        {% if page_obj.has_previous %}
+                        <a href="?status={{ selected_status }}&search={{ search_query|urlencode }}&start_date={{ start_date }}&end_date={{ end_date }}&page={{ page_obj.previous_page_number }}">
+                            Previous
+                        </a>
+                        {% endif %}
+
+                        <span>
+                    Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                </span>
+
+                        {% if page_obj.has_next %}
+                        <a href="?status={{ selected_status }}&search={{ search_query|urlencode }}&start_date={{ start_date }}&end_date={{ end_date }}&page={{ page_obj.next_page_number }}">
+                            Next
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% if selected_booking %}
+
+            <!-- Booking details drawer overlay -->
+            <div class="fc-booking-drawer-overlay">
+
+                <div class="fc-booking-drawer">
+
+                    <!-- Drawer header -->
+                    <div class="fc-booking-drawer-header">
+                        <div>
+                    <span class="fc-booking-reference">
+                        BOOKING #{{ selected_booking.pk }}
+                    </span>
+                            <h2>Booking details</h2>
+                        </div>
+
+                        <a href="?status={{ selected_status }}&search={{ search_query|urlencode }}&start_date={{ start_date }}&end_date={{ end_date }}&page={{ page_obj.number }}"
+                           class="fc-booking-drawer-close">
+                            &times;
+                        </a>
+                    </div>
+
+                    <!-- Booking status -->
+                    <div class="fc-booking-drawer-section">
+                <span class="fc-booking-status {{ selected_booking.booking_status }}">
+                    {{ selected_booking.get_booking_status_display }}
+                </span>
+                    </div>
+
+                    <!-- Customer details -->
+                    <div class="fc-booking-drawer-section">
+                        <h3>Customer information</h3>
+
+                        <div class="fc-booking-customer-card">
+                            <div class="fc-booking-customer-avatar">
+                                {{ selected_booking.user.first_name|first|upper }}
+                            </div>
+
+                            <div>
+                                <strong>
+                                    {{ selected_booking.user.get_full_name }}
+                                </strong>
+                                <small>{{ selected_booking.user.email }}</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle details -->
+                    <div class="fc-booking-drawer-section">
+                        <h3>Vehicle information</h3>
+
+                        <div class="fc-booking-vehicle-card">
+
+                            {% if selected_booking.vehicle.images %}
+                            <img src="{{ selected_booking.vehicle.images.0 }}"
+                                 alt="{{ selected_booking.vehicle.model }}">
+                            {% else %}
+                            <div class="fc-booking-vehicle-placeholder">
+                                No image available
+                            </div>
+                            {% endif %}
+
+                            <div>
+                                <strong>
+                                    {{ selected_booking.vehicle.brand.name }}
+                                    {{ selected_booking.vehicle.model }}
+                                </strong>
+
+                                <small>
+                                    {{ selected_booking.vehicle.registration_number }}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rental schedule -->
+                    <div class="fc-booking-drawer-section">
+                        <h3>Rental schedule</h3>
+
+                        <div class="fc-booking-schedule">
+
+                            <div>
+                                <span>Pickup</span>
+                                <strong>
+                                    {{ selected_booking.pickup_datetime|date:"d M Y" }}
+                                </strong>
+                                <small>
+                                    {{ selected_booking.pickup_datetime|date:"h:i A" }}
+                                </small>
+                                <small>{{ selected_booking.pickup_location }}</small>
+                            </div>
+
+                            <div>
+                                <span>Return</span>
+                                <strong>
+                                    {{ selected_booking.dropoff_datetime|date:"d M Y" }}
+                                </strong>
+                                <small>
+                                    {{ selected_booking.dropoff_datetime|date:"h:i A" }}
+                                </small>
+                                <small>{{ selected_booking.dropoff_location }}</small>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Payment summary -->
+                    <div class="fc-booking-drawer-section">
+                        <h3>Payment summary</h3>
+
+                        <div class="fc-booking-summary-row">
+                            <span>Rental duration</span>
+                            <strong>{{ selected_booking.rental_days }} days</strong>
+                        </div>
+
+                        <div class="fc-booking-summary-row">
+                            <span>Daily rate</span>
+                            <strong>₦{{ selected_booking.daily_rate|floatformat:2 }}</strong>
+                        </div>
+
+                        <div class="fc-booking-summary-row">
+                            <span>Payment method</span>
+                            <strong>{{ selected_booking.get_payment_method_display|default:"Not specified" }}</strong>
+                        </div>
+
+                        <div class="fc-booking-summary-row">
+                            <span>Payment status</span>
+                            <strong>{{ selected_booking.get_payment_status_display }}</strong>
+                        </div>
+
+                        <div class="fc-booking-summary-total">
+                            <span>Total amount</span>
+                            <strong>₦{{ selected_booking.total_amount|floatformat:2 }}</strong>
+                        </div>
+                    </div>
+
+                    <!-- Customer message -->
+                    <div class="fc-booking-drawer-section">
+                        <h3>Customer message</h3>
+
+                        <div class="fc-booking-message">
+                            {% if selected_booking.special_requests %}
+                            {{ selected_booking.special_requests|linebreaksbr }}
+                            {% else %}
+                            No special requests provided.
+                            {% endif %}
+                        </div>
+                    </div>
+
+
+                    <!-- Booking timeline -->
+                    <div class="fc-booking-drawer-section fc-booking-timeline-section">
+
+                        <h3>Booking timeline</h3>
+
+                        <div class="fc-booking-timeline">
+
+                            {% for event in selected_booking.events.all %}
+
+                            <div class="fc-booking-timeline-item">
+
+                                <div class="fc-booking-timeline-marker"></div>
+
+                                <div class="fc-booking-timeline-content">
+
+                                    <strong>{{ event.get_event_type_display }}</strong>
+
+                                    {% if event.description %}
+                                    <p>{{ event.description }}</p>
+                                    {% endif %}
+
+                                    <div class="fc-booking-timeline-meta">
+                    <span>
+                        {{ event.created_at|date:"d M Y, h:i A" }}
+                    </span>
+
+                                        <span>
+                        {% if event.performed_by %}
+                            {{ event.performed_by.get_full_name|default:event.performed_by.username }}
+                        {% else %}
+                            Customer
+                        {% endif %}
+                    </span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            {% empty %}
+
+                            <p class="fc-booking-no-events">
+                                No timeline events have been recorded yet.
+                            </p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Internal admin notes -->
+                    <div class="fc-booking-drawer-section">
+                        <h3>Internal notes</h3>
+
+                        <form
+                                method="POST"
+                                action="{% url 'admin-add-booking-note' selected_booking.pk %}"
+                                class="fc-booking-note-form"
+                        >
+                            {% csrf_token %}
+
+                            <textarea
+                                    name="note"
+                                    rows="3"
+                                    placeholder="Add a note for the team..."
+                                    required
+                            ></textarea>
+
+                            <button type="submit" class="fc-booking-note-submit">
+                                Add note
+                            </button>
+                        </form>
+
+                        <div class="fc-booking-notes-list">
+                            {% for note in selected_booking.admin_notes.all %}
+                            <div class="fc-booking-note-item">
+                                <div class="fc-booking-note-meta">
+                                    <strong>
+                                        {{ note.admin.get_full_name|default:note.admin.username|default:"Administrator" }}
+                                    </strong>
+
+                                    <span>
+                        {{ note.created_at|date:"d M Y, h:i A" }}
+                    </span>
+                                </div>
+
+                                <p>{{ note.note|linebreaksbr }}</p>
+                            </div>
+                            {% empty %}
+                            <p class="fc-booking-no-notes">
+                                No internal notes have been added yet.
+                            </p>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Cancellation information -->
+                    {% if selected_booking.booking_status == "cancelled" %}
+                    <div class="fc-booking-drawer-section fc-booking-cancellation-section">
+                        <h3>Cancellation information</h3>
+
+                        <div class="fc-booking-cancellation-details">
+
+                            <div class="fc-booking-cancellation-row">
+                                <span>Cancellation reason</span>
+                                <strong>
+                                    {{ selected_booking.get_cancellation_reason_display|default:"Not specified" }}
+                                </strong>
+                            </div>
+
+                            {% if selected_booking.cancellation_note %}
+                            <div class="fc-booking-cancellation-row">
+                                <span>Additional note</span>
+                                <strong>{{ selected_booking.cancellation_note|linebreaksbr }}</strong>
+                            </div>
+                            {% endif %}
+
+                            <div class="fc-booking-cancellation-row">
+                                <span>Cancelled by</span>
+                                <strong>
+                                    {{ selected_booking.get_cancelled_by_display|default:"Not specified" }}
+                                </strong>
+                            </div>
+
+                            <div class="fc-booking-cancellation-row">
+                                <span>Cancelled on</span>
+                                <strong>
+                                    {% if selected_booking.cancelled_at %}
+                                    {{ selected_booking.cancelled_at|date:"d M Y, h:i A" }}
+                                    {% else %}
+                                    Not recorded
+                                    {% endif %}
+                                </strong>
+                            </div>
+
+                        </div>
+                    </div>
+                    {% endif %}
+
+                </div>
+            </div>
+
+            {% endif %}
+
+            <div class="fc-cancel-modal-overlay" id="fcCancelModal">
+                <div class="fc-cancel-modal">
+
+                    <div class="fc-cancel-modal-header">
+                        <div>
+                            <h2>Cancel booking</h2>
+                            <p id="fcCancelModalMessage">
+                                Are you sure you want to cancel this booking?
+                            </p>
+                        </div>
+
+                        <button type="button" id="fcCloseCancelModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form method="POST" id="fcCancelBookingForm">
+                        {% csrf_token %}
+
+                        <div class="fc-cancel-modal-body">
+
+                            <label for="cancellation_reason">
+                                Cancellation reason
+                            </label>
+
+                            <select
+                                    name="cancellation_reason"
+                                    id="cancellation_reason"
+                                    required
+                            >
+                                <option value="">Select a reason</option>
+                                <option value="vehicle_unavailable">Vehicle unavailable for selected dates</option>
+                                <option value="vehicle_maintenance">Vehicle requires maintenance or repair</option>
+                                <option value="scheduling_conflict">Scheduling or booking conflict</option>
+                                <option value="customer_request">Customer requested cancellation</option>
+                                <option value="payment_deadline_missed">Payment deadline missed</option>
+                                <option value="payment_failed">Payment could not be completed</option>
+                                <option value="pricing_disagreement">Pricing or payment disagreement</option>
+                                <option value="duplicate_booking">Duplicate booking</option>
+                                <option value="other">Other</option>
+                            </select>
+
+                            <label for="cancellation_note">
+                                Additional note
+                            </label>
+
+                            <textarea
+                                    name="cancellation_note"
+                                    id="cancellation_note"
+                                    rows="3"
+                                    placeholder="Provide additional details if necessary..."
+                            ></textarea>
+
+                            <label class="fc-cancel-notify">
+                                <input
+                                        type="checkbox"
+                                        name="notify_customer"
+                                        checked
+                                >
+                                Notify customer by email
+                            </label>
+
+                        </div>
+
+                        <div class="fc-cancel-modal-footer">
+                            <button type="button" id="fcKeepBooking">
+                                Keep booking
+                            </button>
+
+                            <button type="submit" class="fc-confirm-cancellation">
+                                Cancel booking
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+                <div class="fc-confirm-modal-overlay" id="fcConfirmModal">
+                    <div class="fc-cancel-modal">
+
+                    <div class="fc-cancel-modal-header">
+                        <div>
+                            <h2>Confirm booking</h2>
+                            <p id="fcConfirmModalMessage">
+                                Confirm this booking and set a payment deadline.
+                            </p>
+                        </div>
+
+                        <button type="button" id="fcCloseConfirmModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form method="POST" id="fcConfirmBookingForm">
+
+                        {% csrf_token %}
+
+                        <div class="fc-cancel-modal-body">
+
+                            <label for="payment_due_at">
+                                Payment deadline
+                            </label>
+
+                            <input
+                                    type="datetime-local"
+                                    name="payment_due_at"
+                                    id="payment_due_at"
+                                    required
+                            >
+
+                            <p>
+                                The customer will be required to complete payment before this deadline.
+                            </p>
+
+                        </div>
+
+                        <div class="fc-cancel-modal-footer">
+
+                            <button type="button" id="fcKeepPending">
+                                Keep pending
+                            </button>
+
+                            <button type="submit" class="fc-confirm-cancellation">
+                                Confirm booking
+                            </button>
+
+                        </div>
+
+                    </form>
+                    </div>
+                </div>
+
+            <!-- Complete booking modal -->
+            <div class="fc-complete-modal-overlay" id="fcCompleteModal">
+
+                <div class="fc-cancel-modal">
+
+                    <div class="fc-cancel-modal-header">
+                        <div>
+                            <h2>Complete booking</h2>
+                            <p id="fcCompleteModalMessage">
+                                Are you sure you want to complete this booking?
+                            </p>
+                        </div>
+
+                        <button type="button" id="fcCloseCompleteModal">
+                            &times;
+                        </button>
+                    </div>
+
+                    <form method="POST" id="fcCompleteBookingForm">
+
+                        {% csrf_token %}
+
+                        <div class="fc-cancel-modal-body">
+
+                            <p class="fc-complete-modal-description">
+                                Please confirm that the vehicle has been returned
+                                and the rental is finished. This action will
+                                finalize the booking.
+                            </p>
+
+                        </div>
+
+                        <div class="fc-cancel-modal-footer">
+
+                            <button type="button" id="fcKeepBookingActive">
+                                Keep booking
+                            </button>
+
+                            <button type="submit" class="fc-complete-modal-button">
+                                Complete booking
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+
+                // ==============================
+                // CANCELLATION MODAL
+                // ==============================
+
+                const modal = document.getElementById("fcCancelModal");
+                const cancelButtons = document.querySelectorAll(
+                    ".fc-booking-cancel-button"
+                );
+                const closeButton = document.getElementById("fcCloseCancelModal");
+                const keepButton = document.getElementById("fcKeepBooking");
+                const cancelForm = document.getElementById("fcCancelBookingForm");
+                const modalMessage = document.getElementById("fcCancelModalMessage");
+
+                function closeModal() {
+                    modal.style.display = "none";
+                    cancelForm.reset();
+                }
+
+                cancelButtons.forEach(function (button) {
+                    button.addEventListener("click", function () {
+                        const bookingId = this.dataset.bookingId;
+                        const customerName = this.dataset.customerName;
+
+                        modalMessage.textContent =
+                            `Cancel booking #${bookingId} for ${customerName}?`;
+
+                        cancelForm.action =
+                            `/admin/bookings/${bookingId}/cancel/`;
+
+                        modal.style.display = "flex";
+                    });
+                });
+
+                closeButton.addEventListener("click", closeModal);
+                keepButton.addEventListener("click", closeModal);
+
+                modal.addEventListener("click", function (event) {
+                    if (event.target === modal) {
+                        closeModal();
+                    }
+                });
+
+
+                // ==============================
+                // CONFIRMATION MODAL
+                // ==============================
+
+                const confirmModal = document.getElementById("fcConfirmModal");
+                const confirmButtons = document.querySelectorAll(
+                    ".fc-booking-confirm-button"
+                );
+                const closeConfirmButton = document.getElementById(
+                    "fcCloseConfirmModal"
+                );
+                const keepPendingButton = document.getElementById("fcKeepPending");
+                const confirmForm = document.getElementById("fcConfirmBookingForm");
+                const confirmMessage = document.getElementById(
+                    "fcConfirmModalMessage"
+                );
+
+                function closeConfirmModal() {
+                    confirmModal.style.display = "none";
+                    confirmForm.reset();
+                }
+
+                confirmButtons.forEach(function (button) {
+                    button.addEventListener("click", function () {
+                        const bookingId = this.dataset.bookingId;
+                        const customerName = this.dataset.customerName;
+
+                        confirmMessage.textContent =
+                            `Confirm booking #${bookingId} for ${customerName}? Please set a payment deadline.`;
+
+                        confirmForm.action =
+                            `/admin/bookings/${bookingId}/confirm/`;
+
+                        confirmModal.style.display = "flex";
+                    });
+                });
+
+                closeConfirmButton.addEventListener(
+                    "click",
+                    closeConfirmModal
+                );
+
+                keepPendingButton.addEventListener(
+                    "click",
+                    closeConfirmModal
+                );
+
+                confirmModal.addEventListener("click", function (event) {
+                    if (event.target === confirmModal) {
+                        closeConfirmModal();
+                    }
+                });
+
+
+        // ==============================
+        // COMPLETE BOOKING MODAL
+        // ==============================
+
+        const completeModal = document.getElementById("fcCompleteModal");
+
+        const completeButtons = document.querySelectorAll(
+            ".fc-booking-complete-button"
+        );
+
+        const closeCompleteButton = document.getElementById(
+            "fcCloseCompleteModal"
+        );
+
+        const keepBookingActiveButton = document.getElementById(
+            "fcKeepBookingActive"
+        );
+
+        const completeForm = document.getElementById(
+            "fcCompleteBookingForm"
+        );
+
+        const completeMessage = document.getElementById(
+            "fcCompleteModalMessage"
+        );
+
+        function closeCompleteModal() {
+            completeModal.style.display = "none";
+            completeForm.reset();
+        }
+
+        completeButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+
+                const bookingId = this.dataset.bookingId;
+                const customerName = this.dataset.customerName;
+
+                completeMessage.textContent =
+                    `Are you sure you want to complete booking #${bookingId} for ${customerName}?`;
+
+                completeForm.action =
+                    `/admin/bookings/${bookingId}/complete/`;
+
+                completeModal.style.display = "flex";
+            });
+        });
+
+        closeCompleteButton.addEventListener(
+            "click",
+            closeCompleteModal
+        );
+
+        keepBookingActiveButton.addEventListener(
+            "click",
+            closeCompleteModal
+        );
+
+        completeModal.addEventListener("click", function (event) {
+            if (event.target === completeModal) {
+                closeCompleteModal();
+            }
+        });
+
+
+            });
+        </script>
+
+
+    </main>
+</div>
+{% endblock %}

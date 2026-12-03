@@ -1,0 +1,357 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content_title %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block title %}Vehicle Brands | FAST CARS{% endblock %}
+
+{% block content %}
+<div class="fc-app">
+
+    <aside class="fc-sidebar">
+        <a href="{% url 'admin-dashboard' %}" class="fc-brand">
+            <span class="fc-brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <div class="fc-nav-label">OVERVIEW</div>
+        <a class="fc-nav-link" href="{% url 'admin-dashboard' %}">
+            Dashboard
+        </a>
+
+        <div class="fc-nav-label">FLEET</div>
+        <a class="fc-nav-link active" href="{% url 'admin-brands' %}">
+            Brands
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_vehicle_changelist' %}">
+            Vehicles
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_booking_changelist' %}">
+            Bookings
+        </a>
+
+        <div class="fc-nav-label">CUSTOMERS</div>
+        <a class="fc-nav-link" href="{% url 'admin:core_users_changelist' %}">
+            Registered users
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_testimonial_changelist' %}">
+            Testimonials
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_contactquery_changelist' %}">
+            Contact queries
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_subscriber_changelist' %}">
+            Subscribers
+        </a>
+
+        <div class="fc-nav-label">WEBSITE</div>
+        <a class="fc-nav-link" href="{% url 'admin:core_showcase_changelist' %}">
+            Pages
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:core_contactinfo_changelist' %}">
+            Contact details
+        </a>
+
+        <div class="fc-nav-label">ACCOUNT</div>
+        <a class="fc-nav-link" href="{% url 'admin:password_change' %}">
+            Change password
+        </a>
+        <a class="fc-nav-link" href="{% url 'admin:logout' %}">
+            Log out
+        </a>
+    </aside>
+
+    <main class="fc-main">
+
+        <header class="fc-topbar">
+            <div class="fc-breadcrumb">Admin / Fleet / Brands</div>
+
+            <div class="fc-topbar-right">
+                <div class="fc-search">
+                    <span>⌕</span>
+                    <input type="search" placeholder="Search..." id="brandSearch">
+                </div>
+
+                <div class="fc-notification">✉</div>
+
+                <div class="fc-profile">
+                    <span class="fc-avatar">
+                        {{ request.user.first_name|first|default:request.user.email|first|upper }}
+                    </span>
+                    <span>
+                        <strong>{{ request.user.get_full_name|default:request.user.email }}</strong>
+                        <small>Administrator</small>
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <section class="fc-content fc-brands-content">
+
+            <div class="fc-page-heading">
+                <h1>Vehicle brands</h1>
+                <p>{{ total_brands }} brands</p>
+            </div>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="fc-brand-message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <div class="fc-brands-layout">
+
+                <!-- Create brand panel -->
+                <section class="fc-panel fc-brand-create">
+                    <h2>Create brand</h2>
+
+                    <form method="post" action="{% url 'admin-brands' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="create">
+
+                        <div class="fc-brand-field">
+                            <label for="{{ form.name.id_for_label }}">Brand name</label>
+                            {{ form.name }}
+                            {% for error in form.name.errors %}
+                            <small class="fc-field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="fc-brand-field">
+                            <label for="{{ form.country.id_for_label }}">Country of origin</label>
+                            {{ form.country }}
+                            {% for error in form.country.errors %}
+                            <small class="fc-field-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <button type="submit" class="fc-brand-submit">
+                            Create brand
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Brands table -->
+                <section class="fc-panel fc-brand-table-panel">
+
+                    <div class="fc-table-scroll">
+                        <table class="fc-brand-table" id="brandsTable">
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Brand</th>
+                                <th>Country</th>
+                                <th>Vehicles</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            {% for brand in brands %}
+                            <tr>
+                                <td>{{ forloop.counter0|add:page_obj.start_index }}</td>
+                                <td class="fc-brand-name">{{ brand.name }}</td>
+                                <td>{{ brand.country|default:"—" }}</td>
+                                <td>{{ brand.vehicle_count }}</td>
+                                <td>{{ brand.created_at|date:"d M Y" }}</td>
+
+                                <td>
+                                    <div class="fc-brand-actions">
+                                        <button
+                                                type="button"
+                                                class="fc-icon-button"
+                                                title="Edit brand"
+                                                onclick="openEditModal(
+                                                    '{{ brand.id }}',
+                                                    '{{ brand.name|escapejs }}',
+                                                    '{{ brand.country|escapejs }}'
+                                                )">
+                                            <svg viewBox="0 0 24 24" width="17" height="17"
+                                                 fill="none" stroke="currentColor"
+                                                 stroke-width="1.8" stroke-linecap="round"
+                                                 stroke-linejoin="round">
+                                                <path d="M12 20h9"/>
+                                                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+                                            </svg>
+                                        </button>
+
+                                        <button
+                                                type="button"
+                                                class="fc-icon-button delete"
+                                                title="Delete brand"
+                                                onclick="openDeleteModal(
+                                                    '{{ brand.id }}',
+                                                    '{{ brand.name|escapejs }}',
+                                                    '{{ brand.vehicle_count }}'
+                                                )">
+                                            <svg viewBox="0 0 24 24" width="17" height="17"
+                                                 fill="none" stroke="currentColor"
+                                                 stroke-width="1.8" stroke-linecap="round"
+                                                 stroke-linejoin="round">
+                                                <path d="M3 6h18"/>
+                                                <path d="M8 6V4h8v2"/>
+                                                <path d="m19 6-1 14H6L5 6"/>
+                                                <path d="M10 11v5M14 11v5"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="fc-empty">
+                                    No vehicle brands have been created yet.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="fc-brand-pagination">
+                        <span>
+                            {% if page_obj.paginator.count %}
+                                Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+                                of {{ page_obj.paginator.count }}
+                            {% else %}
+                                Showing 0 brands
+                            {% endif %}
+                        </span>
+
+                        <div class="fc-pagination-links">
+                            {% if page_obj.has_previous %}
+                            <a href="?page={{ page_obj.previous_page_number }}">‹</a>
+                            {% else %}
+                            <span class="disabled">‹</span>
+                            {% endif %}
+
+                            {% for number in page_obj.paginator.page_range %}
+                            <a href="?page={{ number }}"
+                               class="{% if page_obj.number == number %}current{% endif %}">
+                                {{ number }}
+                            </a>
+                            {% endfor %}
+
+                            {% if page_obj.has_next %}
+                            <a href="?page={{ page_obj.next_page_number }}">›</a>
+                            {% else %}
+                            <span class="disabled">›</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Edit brand modal -->
+<dialog class="fc-brand-modal" id="editBrandModal">
+    <form method="post" action="{% url 'admin-brands' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="edit">
+        <input type="hidden" name="brand_id" id="editBrandId">
+
+        <div class="fc-modal-heading">
+            <h2>Edit brand</h2>
+            <button type="button" onclick="closeModal('editBrandModal')">×</button>
+        </div>
+
+        <div class="fc-brand-field">
+            <label for="editBrandName">Brand name</label>
+            <input type="text" name="name" id="editBrandName" required>
+        </div>
+
+        <div class="fc-brand-field">
+            <label for="editBrandCountry">Country of origin</label>
+            <input type="text" name="country" id="editBrandCountry">
+        </div>
+
+        <div class="fc-modal-actions">
+            <button type="button" class="fc-modal-cancel"
+                    onclick="closeModal('editBrandModal')">Cancel</button>
+            <button type="submit" class="fc-brand-submit">Save</button>
+        </div>
+    </form>
+</dialog>
+
+<!-- Delete confirmation modal -->
+<dialog class="fc-brand-modal fc-delete-modal" id="deleteBrandModal">
+    <form method="post" action="{% url 'admin-brands' %}">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="brand_id" id="deleteBrandId">
+
+        <div class="fc-delete-icon">♧</div>
+        <h2 id="deleteBrandTitle">Delete brand?</h2>
+        <p id="deleteBrandDescription"></p>
+
+        <div class="fc-modal-actions">
+            <button type="button" class="fc-modal-cancel"
+                    onclick="closeModal('deleteBrandModal')">Cancel</button>
+            <button type="submit" class="fc-delete-confirm">Delete</button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+
+    // Automatically dismiss toast messages after 4 seconds
+document.addEventListener("DOMContentLoaded", function () {
+    const messages = document.querySelectorAll(".fc-brand-message");
+
+    messages.forEach(function (message) {
+        setTimeout(function () {
+            message.style.transition = "opacity 0.5s ease, transform 0.5s ease";
+            message.style.opacity = "0";
+            message.style.transform = "translateY(-8px)";
+
+            setTimeout(function () {
+                message.remove();
+            }, 500);
+
+        }, 4000);
+    });
+});
+    function openEditModal(id, name, country) {
+        document.getElementById("editBrandId").value = id;
+        document.getElementById("editBrandName").value = name;
+        document.getElementById("editBrandCountry").value = country;
+        document.getElementById("editBrandModal").showModal();
+    }
+
+    function openDeleteModal(id, name, vehicleCount) {
+        document.getElementById("deleteBrandId").value = id;
+        document.getElementById("deleteBrandTitle").textContent =
+            "Delete " + name + "?";
+
+        const description = vehicleCount > 0
+            ? "This brand has " + vehicleCount +
+              " vehicle(s). Move or delete the vehicle(s) first."
+            : "Are you sure you want to delete this brand? This action cannot be undone.";
+
+        document.getElementById("deleteBrandDescription").textContent = description;
+        document.getElementById("deleteBrandModal").showModal();
+    }
+
+    function closeModal(id) {
+        document.getElementById(id).close();
+    }
+
+    document.getElementById("brandSearch").addEventListener("input", function () {
+        const query = this.value.toLowerCase();
+
+        document.querySelectorAll("#brandsTable tbody tr").forEach(row => {
+            row.style.display = row.textContent.toLowerCase().includes(query)
+                ? ""
+                : "none";
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,602 @@
+
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content_title %}{% endblock %}
+{% block content_subtitle %}{% endblock %}
+{% block title %}Registered Users | FAST CARS{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="fc-app">
+
+    <!-- SIDEBAR -->
+    <aside class="fc-sidebar">
+
+        <a href="{% url 'admin-dashboard' %}" class="fc-brand">
+            <span class="fc-brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <div class="fc-nav-label">OVERVIEW</div>
+        <a class="fc-nav-link" href="{% url 'admin-dashboard' %}">
+            Dashboard
+        </a>
+
+        <div class="fc-nav-label">FLEET</div>
+        <a class="fc-nav-link" href="{% url 'admin-brands' %}">Brands</a>
+        <a class="fc-nav-link" href="{% url 'admin-vehicles' %}">Vehicles</a>
+        <a class="fc-nav-link" href="{% url 'admin-bookings' %}">Bookings</a>
+
+        <div class="fc-nav-label">CUSTOMERS</div>
+        <a class="fc-nav-link active" href="{% url 'admin-registered-users' %}">
+            Registered users
+        </a>
+
+        <a class="fc-nav-link" href="{% url 'admin-testimonials' %}">
+            Testimonials
+        </a>
+
+        <a class="fc-nav-link" href="{% url 'admin-contact-queries' %}">
+            Contact queries
+        </a>
+
+        <a class="fc-nav-link" href="{% url 'admin:core_subscriber_changelist' %}">
+            Subscribers
+        </a>
+
+        <div class="fc-nav-label">WEBSITE</div>
+        <a class="fc-nav-link" href="{% url 'admin:core_showcase_changelist' %}">
+            Pages
+        </a>
+
+        <a class="fc-nav-link" href="{% url 'admin:core_contactinfo_changelist' %}">
+            Contact details
+        </a>
+
+        <div class="fc-nav-label">ACCOUNT</div>
+        <a class="fc-nav-link" href="{% url 'admin:password_change' %}">
+            Change password
+        </a>
+
+        <a class="fc-nav-link" href="{% url 'admin:logout' %}">
+            Log out
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="fc-main">
+
+        <!-- TOPBAR -->
+        <header class="fc-topbar">
+
+            <div class="fc-breadcrumb">
+                Admin / Customers / Registered users
+            </div>
+
+            <div class="fc-topbar-right">
+
+                <div class="fc-search">
+                    <span>⌕</span>
+                    <input type="search" placeholder="Search...">
+                </div>
+
+                <div class="fc-notification">✉</div>
+
+                <div class="fc-profile">
+
+                    <span class="fc-avatar">
+                        {{ request.user.first_name|first|default:request.user.email|first|upper }}
+                    </span>
+
+                    <span>
+                        <strong>
+                            {{ request.user.get_full_name|default:request.user.email }}
+                        </strong>
+                        <small>Administrator</small>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="fc-content">
+
+            <!-- PAGE HEADING -->
+            <div class="fc-page-heading">
+
+                <div>
+                    <h1>Registered users</h1>
+                    <p>{{ total_users|default:0 }} users</p>
+                </div>
+
+            </div>
+
+
+            <!-- USERS PANEL -->
+            <div class="fc-users-panel">
+
+                <!-- FILTERS -->
+                <div class="fc-users-toolbar">
+
+                    <form method="get" class="fc-users-filter-form">
+
+                        <div class="fc-users-search">
+
+                            <span>⌕</span>
+
+                            <input
+                                    type="search"
+                                    name="search"
+                                    placeholder="Search users"
+                                    value="{{ search_query }}"
+                            >
+
+                        </div>
+
+
+                        <select
+                                name="date_filter"
+                                class="fc-users-date-filter"
+                                onchange="this.form.submit()"
+                        >
+
+                            <option value="all"
+                                    {% if date_filter == "all" %}selected{% endif %}>
+                            Joined: All time
+                            </option>
+
+                            <option value="today"
+                                    {% if date_filter == "today" %}selected{% endif %}>
+                            Joined: Today
+                            </option>
+
+                            <option value="last_7_days"
+                                    {% if date_filter == "last_7_days" %}selected{% endif %}>
+                            Joined: Last 7 days
+                            </option>
+
+                            <option value="last_30_days"
+                                    {% if date_filter == "last_30_days" %}selected{% endif %}>
+                            Joined: Last 30 days
+                            </option>
+
+                            <option value="this_year"
+                                    {% if date_filter == "this_year" %}selected{% endif %}>
+                            Joined: This year
+                            </option>
+
+                        </select>
+
+                        <button type="submit" class="fc-users-search-submit">
+                            Search
+                        </button>
+
+                    </form>
+
+
+                    <!-- CSV EXPORT WILL BE CONNECTED IN A LATER STEP -->
+                    <a
+                            href="{% url 'admin-export-registered-users' %}?search={{ search_query|urlencode }}&date_filter={{ date_filter|urlencode }}"
+                            class="fc-users-export-button"
+                            title="Export registered users to CSV"
+                    >
+                        <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="17"
+                                height="17"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                        >
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Export CSV
+                    </a>
+
+                </div>
+
+
+                <!-- USERS TABLE -->
+                <div class="fc-users-table-wrapper">
+
+                    <table class="fc-users-table">
+
+                        <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Phone</th>
+                            <th>City</th>
+                            <th>Licence no.</th>
+                            <th>Bookings</th>
+                            <th>Joined</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+
+
+                        <tbody>
+
+                        {% for user in users %}
+
+                        <tr>
+
+                            <!-- CUSTOMER -->
+                            <td>
+                                <div class="fc-user-customer">
+
+                                        <span class="fc-user-avatar">
+                                            {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+                                        </span>
+
+                                    <div>
+                                        <strong>
+                                            {{ user.get_full_name|default:user.email }}
+                                        </strong>
+
+                                        <small>{{ user.email }}</small>
+                                    </div>
+
+                                </div>
+                            </td>
+
+
+                            <!-- PHONE -->
+                            <td>
+                                {{ user.phone|default:"—" }}
+                            </td>
+
+
+                            <!-- CITY -->
+                            <td>—</td>
+
+
+                            <!-- DRIVER'S LICENCE -->
+                            <td>—</td>
+
+
+                            <!-- BOOKINGS -->
+                            <td>
+                                {{ user.booking_count }}
+                            </td>
+
+
+                            <!-- JOINED -->
+                            <td>
+                                {{ user.date_joined|date:"M Y" }}
+                            </td>
+
+
+                            <!-- VIEW USER -->
+                            <td>
+
+                                <button
+                                        type="button"
+                                        class="fc-user-view-button"
+                                        data-user-panel="fcUserPanel{{ user.pk }}"
+                                        title="View user details"
+                                        aria-label="View {{ user.get_full_name|default:user.email }}"
+                                >
+                                    <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="19"
+                                            height="19"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                    >
+                                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                                        <circle cx="12" cy="12" r="3"/>
+                                    </svg>
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7" class="fc-users-empty">
+                                No registered users found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+
+                    <!-- PAGINATION -->
+                    <div class="fc-users-pagination">
+
+                        <span>
+                            {% if page_obj.paginator.count %}
+                                Showing {{ page_obj.start_index }}–{{ page_obj.end_index }}
+                                of {{ page_obj.paginator.count }}
+                            {% else %}
+                                Showing 0 users
+                            {% endif %}
+                        </span>
+
+
+                        <div class="fc-users-pagination-links">
+
+                            {% if page_obj.has_previous %}
+
+                            <a href="?date_filter={{ date_filter }}&search={{ search_query|urlencode }}&page={{ page_obj.previous_page_number }}">
+                                &lsaquo;
+                            </a>
+
+                            {% else %}
+
+                            <span class="disabled">&lsaquo;</span>
+
+                            {% endif %}
+
+
+                            {% for page_number in page_obj.paginator.page_range %}
+
+                            {% if page_number == page_obj.number %}
+
+                            <span class="active">
+                                        {{ page_number }}
+                                    </span>
+
+                            {% elif page_number >= page_obj.number|add:"-2" and page_number <= page_obj.number|add:"2" %}
+
+                            <a href="?date_filter={{ date_filter }}&search={{ search_query|urlencode }}&page={{ page_number }}">
+                                {{ page_number }}
+                            </a>
+
+                            {% endif %}
+
+                            {% endfor %}
+
+
+                            {% if page_obj.has_next %}
+
+                            <a href="?date_filter={{ date_filter }}&search={{ search_query|urlencode }}&page={{ page_obj.next_page_number }}">
+                                &rsaquo;
+                            </a>
+
+                            {% else %}
+
+                            <span class="disabled">&rsaquo;</span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- USER DETAILS DRAWERS -->
+{% for user in users %}
+
+<div class="fc-user-panel-overlay" id="fcUserPanel{{ user.pk }}">
+
+    <aside class="fc-user-details-panel">
+
+        <!-- PANEL HEADER -->
+        <div class="fc-user-panel-header">
+
+            <h2>User details</h2>
+
+            <button
+                    type="button"
+                    class="fc-user-panel-close"
+                    aria-label="Close user details"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- USER PROFILE -->
+        <div class="fc-user-profile">
+
+            <span class="fc-user-profile-avatar">
+
+                {% if user.first_name or user.last_name %}
+                    {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+                {% else %}
+                    {{ user.email|first|upper }}
+                {% endif %}
+
+            </span>
+
+            <div>
+
+                <h3>
+                    {{ user.get_full_name|default:user.email }}
+                </h3>
+
+                <p>
+                    Member since {{ user.date_joined|date:"F Y" }}
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERSONAL INFORMATION -->
+        <div class="fc-user-information">
+
+            <div class="fc-user-information-row">
+                <span>Email</span>
+                <strong>{{ user.email }}</strong>
+            </div>
+
+            <div class="fc-user-information-row">
+                <span>Phone</span>
+                <strong>{{ user.phone|default:"—" }}</strong>
+            </div>
+
+            <div class="fc-user-information-row">
+                <span>Address</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="fc-user-information-row">
+                <span>Date of birth</span>
+                <strong>—</strong>
+            </div>
+
+            <div class="fc-user-information-row">
+                <span>Driver's licence</span>
+                <strong>—</strong>
+            </div>
+
+        </div>
+
+
+        <!-- BOOKING HISTORY -->
+        <div class="fc-user-booking-history">
+
+            <h3>Booking history</h3>
+
+            {% for booking in user.bookings.all %}
+
+            <div class="fc-user-booking-row">
+
+                <strong class="fc-user-booking-reference">
+                    #{{ booking.pk }}
+                </strong>
+
+                <span class="fc-user-booking-vehicle">
+                        {{ booking.vehicle }}
+                    </span>
+
+                <span class="fc-user-booking-status {{ booking.booking_status }}">
+                        {{ booking.get_booking_status_display }}
+                    </span>
+
+            </div>
+
+            {% empty %}
+
+            <p class="fc-user-no-bookings">
+                This customer has no booking history.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <p class="fc-user-view-only">
+            View only. Customers update their own details.
+        </p>
+
+    </aside>
+
+</div>
+
+{% endfor %}
+
+
+<!-- DRAWER INTERACTIONS -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const viewButtons = document.querySelectorAll(
+            ".fc-user-view-button"
+        );
+
+        const overlays = document.querySelectorAll(
+            ".fc-user-panel-overlay"
+        );
+
+
+        function closeAllPanels() {
+            overlays.forEach(function (overlay) {
+                overlay.classList.remove("active");
+            });
+
+            document.body.style.overflow = "";
+        }
+
+
+        viewButtons.forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                closeAllPanels();
+
+                const panelId = this.dataset.userPanel;
+                const panel = document.getElementById(panelId);
+
+                if (panel) {
+                    panel.classList.add("active");
+                    document.body.style.overflow = "hidden";
+                }
+
+            });
+
+        });
+
+
+        overlays.forEach(function (overlay) {
+
+            const closeButton = overlay.querySelector(
+                ".fc-user-panel-close"
+            );
+
+            closeButton.addEventListener("click", closeAllPanels);
+
+            overlay.addEventListener("click", function (event) {
+
+                if (event.target === overlay) {
+                    closeAllPanels();
+                }
+
+            });
+
+        });
+
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeAllPanels();
+            }
+
+        });
+
+    });
+</script>
+
+{% endblock %}

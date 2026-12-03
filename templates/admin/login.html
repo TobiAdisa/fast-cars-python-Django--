@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAST CARS | Admin Sign In</title>
+    <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+
+<body class="fc-login-page">
+
+    <main class="fc-login-card">
+
+        <div class="fc-logo">
+            <span class="fc-logo-icon">F</span>
+            <span class="fc-logo-text">FAST CARS</span>
+        </div>
+
+        <h1>Admin sign in</h1>
+        <p class="fc-login-subtitle">
+            Staff only. All activity is logged.
+        </p>
+
+        {% if form.errors %}
+            <div class="fc-login-error">
+                <span>×</span>
+                Wrong email or password. Please try again.
+            </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'admin:login' %}">
+            {% csrf_token %}
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <div class="fc-form-group">
+                <label for="id_username">Username or email</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    value="{{ form.username.value|default_if_none:'' }}"
+                    placeholder="Enter your email"
+                    autocomplete="username"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="fc-form-group">
+                <label for="id_password">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="id_password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="fc-login-button">
+                Sign in
+            </button>
+        </form>
+
+        <a href="/" class="fc-back-link">
+            ← Back to website
+        </a>
+
+    </main>
+
+</body>
+</html>
