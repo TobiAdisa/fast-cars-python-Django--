@@ -1,0 +1,213 @@
+
+/* =========================================
+   FAST CARS - WRONG TURN / 404 PAGE
+========================================= */
+
+.not-found-page {
+    background: var(--paper-100);
+}
+
+
+/* =========================================
+   MAIN ERROR SECTION
+========================================= */
+
+.not-found-stage {
+    position: relative;
+
+    min-height: 405px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   ROAD ILLUSTRATION
+========================================= */
+
+.road-markings {
+    position: absolute;
+
+    top: 57%;
+    left: 0;
+
+    width: 100%;
+    height: 5px;
+
+    background: repeating-linear-gradient(
+        to right,
+        var(--ink-300) 0,
+        var(--ink-300) 19px,
+        transparent 19px,
+        transparent 33px
+    );
+
+    opacity: 0.9;
+}
+
+
+/* =========================================
+   ERROR CONTENT
+========================================= */
+
+.not-found-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    padding: 55px 20px;
+
+    text-align: center;
+}
+
+
+/* Error label */
+
+.error-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-bottom: 4px;
+
+    color: var(--ink-500);
+
+    font-family: var(--mono-font);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+
+.error-label span {
+    color: var(--ink-300);
+}
+
+
+/* Main heading */
+
+.not-found-content h1 {
+    color: var(--ink-900);
+
+    font-family: var(--heading-font);
+    font-size: clamp(62px, 8vw, 88px);
+    font-weight: 800;
+
+    letter-spacing: -1.5px;
+    line-height: 1;
+
+    margin-bottom: 8px;
+}
+
+
+/* Description */
+
+.not-found-content > p {
+    color: var(--ink-700);
+    font-size: 12px;
+    line-height: 1.5;
+
+    margin-bottom: 17px;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.not-found-actions {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    padding: 0 13px;
+
+    background: var(--paper-100);
+}
+
+
+.not-found-actions .btn {
+    min-height: 39px;
+    padding: 9px 15px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+.not-found-actions .btn-primary i {
+    font-size: 10px;
+
+    transition: transform 0.2s ease;
+}
+
+
+.not-found-actions .btn-primary:hover i {
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .not-found-stage {
+        min-height: 370px;
+    }
+
+    .road-markings {
+        top: 57%;
+    }
+
+    .not-found-content h1 {
+        font-size: 65px;
+    }
+
+    .not-found-content > p {
+        font-size: 12px;
+    }
+
+    .not-found-actions {
+        gap: 8px;
+    }
+
+    .not-found-actions .btn {
+        padding: 9px 11px;
+        font-size: 10px;
+    }
+
+}
+
+
+@media (max-width: 350px) {
+
+    .not-found-content h1 {
+        font-size: 56px;
+    }
+
+    .not-found-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .not-found-actions .btn {
+        width: 160px;
+    }
+
+}

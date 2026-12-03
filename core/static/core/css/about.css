@@ -1,0 +1,297 @@
+
+/* =========================================
+   FAST CARS - ABOUT PAGE
+========================================= */
+
+.about-page {
+    background: var(--paper-100);
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.about-intro {
+    padding-top: 37px;
+    padding-bottom: 52px;
+}
+
+.about-intro .breadcrumb {
+    margin-bottom: 11px;
+}
+
+.about-intro h1 {
+    font-size: clamp(36px, 4vw, 46px);
+    letter-spacing: -0.7px;
+    margin-bottom: 7px;
+}
+
+.about-subtitle {
+    color: var(--ink-700);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   COMPANY STORY
+========================================= */
+
+.about-story {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    align-items: start;
+    gap: 45px;
+
+    margin-top: 25px;
+}
+
+
+.story-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.story-content p {
+    color: var(--ink-700);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+
+.story-image {
+    width: 100%;
+    height: 296px;
+    overflow: hidden;
+
+    border-radius: 17px;
+    background: var(--line-200);
+}
+
+
+.story-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+
+    margin-top: 52px;
+}
+
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-height: 109px;
+    padding: 17px 19px;
+
+    background: var(--paper-0);
+    border: 1px solid var(--line-200);
+    border-radius: 14px;
+}
+
+
+.stat-card strong {
+    display: block;
+
+    color: var(--ink-900);
+
+    font-family: var(--heading-font);
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.05;
+
+    margin-bottom: 4px;
+}
+
+
+.stat-card span {
+    color: var(--ink-500);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   WHAT WE PROMISE
+========================================= */
+
+.promises-section {
+    background: var(--ink-900);
+    color: var(--paper-0);
+
+    padding: 58px 0 72px;
+}
+
+
+.promises-section h2 {
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+
+.promises-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 45px;
+}
+
+
+.promise-card {
+    min-width: 0;
+}
+
+
+.promise-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+
+    margin-bottom: 13px;
+
+    background: var(--signal-500);
+    color: var(--ink-900);
+
+    border-radius: 11px;
+
+    font-size: 15px;
+}
+
+
+.promise-card h3 {
+    color: var(--paper-0);
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+
+.promise-card p {
+    max-width: 345px;
+
+    color: var(--ink-300);
+
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .about-story {
+        gap: 25px;
+    }
+
+    .about-stats {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card strong {
+        font-size: 36px;
+    }
+
+    .promises-grid {
+        gap: 25px;
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .about-intro {
+        padding-top: 28px;
+        padding-bottom: 42px;
+    }
+
+    .about-story {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+
+    .story-image {
+        height: 320px;
+    }
+
+    .about-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 30px;
+    }
+
+    .promises-grid {
+        grid-template-columns: 1fr;
+        gap: 27px;
+    }
+
+    .promises-section {
+        padding: 45px 0 50px;
+    }
+
+    .promises-section h2 {
+        margin-bottom: 25px;
+    }
+
+    .promise-card p {
+        max-width: 500px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .about-intro h1 {
+        font-size: 36px;
+    }
+
+    .about-subtitle,
+    .story-content p {
+        font-size: 13px;
+    }
+
+    .story-image {
+        height: 240px;
+    }
+
+    .about-stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        min-height: 95px;
+        padding: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 32px;
+    }
+
+    .stat-card span {
+        font-size: 10px;
+    }
+
+}

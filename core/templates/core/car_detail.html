@@ -1,0 +1,621 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="{{ car.display_name }} rental details at FAST CARS.">
+
+    <title>{{ car.display_name }} | FAST CARS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/car_detail.css' %}">
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="site-header">
+
+    <div class="nav-container">
+
+        <a href="/" class="brand">
+            <span class="brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="/">Home</a>
+            <a href="{% url 'car_list' %}" class="active">Our cars</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="{% url 'testimonials' %}">Testimonials</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="/login/" class="login-link">Log in</a>
+            <a href="/register/" class="btn btn-primary register-btn">
+                Register
+            </a>
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="detail-page">
+
+    <!-- VEHICLE HEADING -->
+
+    <section class="detail-heading section-container">
+
+        <div class="breadcrumb">
+
+            <a href="/">Home</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <a href="{% url 'car_list' %}">Our cars</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <span>{{ car.display_name }}</span>
+
+        </div>
+
+
+        <div class="detail-title-row">
+
+            <h1 id="carName">{{ car.display_name }}</h1>
+
+            <span class="detail-category">
+                {{ car.category.name }}
+            </span>
+
+            <span class="detail-plate">
+                {{ car.registration_number }}
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- VEHICLE CONTENT -->
+
+    <section class="detail-layout section-container">
+
+
+        <!-- LEFT COLUMN -->
+
+        <div class="detail-main">
+
+
+            <!-- IMAGE GALLERY -->
+
+            <section class="vehicle-gallery">
+
+                <div class="main-image-container">
+
+                    {% if gallery_images %}
+
+                    <img
+                            src="{{ gallery_images.0 }}"
+                            alt="{{ car.display_name }}"
+                            id="mainCarImage">
+
+                    {% else %}
+
+                    <div class="car-image-placeholder">
+                        <i class="fa-solid fa-car-side"></i>
+                        <span>No vehicle image available</span>
+                    </div>
+
+                    {% endif %}
+
+
+                    <span class="image-counter" id="imageCounter">
+
+                        {% if gallery_images %}
+                            1 / {{ gallery_images|length }}
+                        {% else %}
+                            0 / 0
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+
+                <div class="thumbnail-gallery" id="thumbnailGallery">
+
+                    {% for image in gallery_images %}
+
+                    <button
+                            type="button"
+                            class="thumbnail {% if forloop.first %}active{% endif %}"
+                            data-image="{{ image }}"
+                            aria-label="View vehicle image {{ forloop.counter }}">
+
+                        <img
+                                src="{{ image }}"
+                                alt="{{ car.display_name }} image {{ forloop.counter }}">
+
+                    </button>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- OVERVIEW -->
+
+            <section class="detail-information">
+
+                <h2>Overview</h2>
+
+                <p id="carOverview">
+
+                    {% if car.description %}
+                    {{ car.description }}
+                    {% else %}
+                    No vehicle description has been added yet.
+                    {% endif %}
+
+                </p>
+
+            </section>
+
+
+            <!-- SPECIFICATIONS -->
+
+            <section class="detail-information specifications-section">
+
+                <h2>Specifications</h2>
+
+                <div class="specifications-grid">
+
+
+                    <div class="specification-item">
+
+                        <div class="specification-icon">
+                            <i class="fa-solid fa-tag"></i>
+                        </div>
+
+                        <div>
+                            <span>Brand</span>
+                            <strong>{{ car.brand.name }}</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="specification-item">
+
+                        <div class="specification-icon">
+                            <i class="fa-regular fa-calendar"></i>
+                        </div>
+
+                        <div>
+                            <span>Model year</span>
+                            <strong>{{ car.year }}</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="specification-item">
+
+                        <div class="specification-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <div>
+                            <span>Seats</span>
+                            <strong>{{ car.seats }} people</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="specification-item">
+
+                        <div class="specification-icon">
+                            <i class="fa-solid fa-gas-pump"></i>
+                        </div>
+
+                        <div>
+                            <span>Fuel</span>
+                            <strong>{{ car.fuel_type|title }}</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="specification-item">
+
+                        <div class="specification-icon">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+
+                        <div>
+                            <span>Transmission</span>
+                            <strong>{{ car.transmission|title }}</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="specification-item">
+
+                        <div class="specification-icon">
+                            <i class="fa-solid fa-car"></i>
+                        </div>
+
+                        <div>
+                            <span>Category</span>
+                            <strong>{{ car.category.name }}</strong>
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- FEATURES / ACCESSORIES -->
+
+            <section class="detail-information accessories-section">
+
+                <h2>Features</h2>
+
+                <div class="accessories-grid" id="carAccessories">
+
+                    {% for feature in car_features %}
+
+                    <div class="accessory-item">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        {{ feature }}
+
+                    </div>
+
+                    {% empty %}
+
+                    <p>
+                        No additional vehicle features have been listed.
+                    </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- RIGHT COLUMN: BOOKING PANEL -->
+
+        <aside class="booking-panel"
+               data-daily-rate="{{ car.daily_rate }}"
+               data-chauffeur-rate="{{ car.chauffeur_daily_rate|default_if_none:0 }}"
+               data-car-id="{{ car.id }}"
+               data-availability="{{ car.availability_status }}">
+
+            <div class="booking-price">
+
+                <strong id="dailyPrice">
+                    ₦{{ car.daily_rate|floatformat:0 }}
+                </strong>
+
+                <span>per day</span>
+
+            </div>
+
+
+            <!-- VEHICLE STATUS -->
+
+            <div class="availability-message" id="availabilityMessage">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <span>
+                    Status: {{ car.availability_status|title }}
+                </span>
+
+            </div>
+
+
+            <!-- RENTAL ESTIMATE FORM -->
+
+            <form id="detailBookingForm">
+
+                <div class="booking-dates">
+
+                    <div class="booking-field">
+
+                        <label for="pickupDate">From date</label>
+
+                        <div class="booking-input">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            <input
+                                    type="date"
+                                    id="pickupDate"
+                                    name="pickup_date"
+                                    required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="booking-field">
+
+                        <label for="returnDate">To date</label>
+
+                        <div class="booking-input">
+
+                            <i class="fa-regular fa-calendar"></i>
+
+                            <input
+                                    type="date"
+                                    id="returnDate"
+                                    name="return_date"
+                                    required>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PICKUP LOCATION -->
+
+                <div class="booking-field full-field">
+
+                    <label for="pickupLocation">
+                        Pickup location
+                    </label>
+
+                    <div class="booking-input">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <input
+                                type="text"
+                                id="pickupLocation"
+                                name="pickup_location"
+                                placeholder="Enter pickup location"
+                                required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CHAUFFEUR OPTION -->
+
+                {% if car.chauffeur_daily_rate %}
+
+                <label class="chauffeur-option">
+
+                    <input
+                            type="checkbox"
+                            id="includeChauffeur"
+                            name="include_chauffeur">
+
+                    <span>
+                            Add a chauffeur
+                            <small>
+                                +₦{{ car.chauffeur_daily_rate|floatformat:0 }} per day
+                            </small>
+                        </span>
+
+                </label>
+
+                {% endif %}
+
+
+                <!-- MESSAGE -->
+
+                <div class="booking-field full-field">
+
+                    <label for="bookingMessage">
+                        Message <span>(optional)</span>
+                    </label>
+
+                    <textarea
+                            id="bookingMessage"
+                            name="message"
+                            rows="3"
+                            placeholder="Any special requests?"></textarea>
+
+                </div>
+
+
+                <!-- BOOKING SUMMARY -->
+
+                <div class="booking-summary">
+
+
+                    <div class="summary-row">
+
+                        <span id="rentalCalculation">
+                            ₦{{ car.daily_rate|floatformat:0 }} × 0 days
+                        </span>
+
+                        <strong id="rentalSubtotal">₦0</strong>
+
+                    </div>
+
+
+                    <div class="summary-row" id="chauffeurSummary" hidden>
+
+                        <span>Chauffeur</span>
+
+                        <strong id="chauffeurSubtotal">₦0</strong>
+
+                    </div>
+
+
+                    <div class="summary-divider"></div>
+
+
+                    <div class="summary-row total-row">
+
+                        <span>Total estimate</span>
+
+                        <strong id="rentalTotal">₦0</strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- BOOKING BUTTON -->
+
+                <button type="submit"
+                        class="btn btn-primary booking-submit">
+
+                    Request this car
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+                <p class="booking-note">
+                    This is a rental estimate, not a confirmed booking.
+                    Availability and your booking request must still
+                    be confirmed by FAST CARS.
+                </p>
+
+            </form>
+
+        </aside>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <a href="/" class="brand footer-logo">
+                <span class="brand-mark">F</span>
+                <span>FAST CARS</span>
+            </a>
+
+            <p>
+                Self-drive and chauffeur-led car rental across
+                Lagos and Ibadan. Book online in minutes.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+            <h4>Company</h4>
+            <a href="{% url 'about' %}">About us</a>
+            <a href="{% url 'terms' %}">Terms of use</a>
+            <a href="{% url 'contact' %}">Contact us</a>
+        </div>
+
+
+        <div class="footer-column">
+            <h4>Rent</h4>
+            <a href="{% url 'car_list' %}">Our cars</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="{% url 'testimonials' %}">Testimonials</a>
+            <a href="/login/">My bookings</a>
+        </div>
+
+
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <span>14 Admiralty Way, Lekki, Lagos</span>
+            <a href="tel:+2348035550142">+234 803 555 0142</a>
+            <a href="mailto:hello@fastcars.ng">hello@fastcars.ng</a>
+            <span>Mon - Sat, 7am - 9pm</span>
+        </div>
+
+
+        <div class="footer-newsletter">
+
+            <h4>Get weekend deals</h4>
+
+            <p>One email a week. Unsubscribe any time.</p>
+
+            <form class="newsletter-form" id="newsletterForm">
+
+                <input
+                        type="email"
+                        id="newsletterEmail"
+                        placeholder="you@email.com"
+                        aria-label="Your email address"
+                        required>
+
+                <button type="submit" class="btn btn-primary">
+                    Subscribe
+                </button>
+
+            </form>
+
+            <p class="newsletter-message"
+               id="newsletterMessage"
+               aria-live="polite"></p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+        <span>© 2026 FAST CARS Ltd. All rights reserved.</span>
+        <a href="/admin/">Admin login</a>
+    </div>
+
+</footer>
+
+
+<script src="{% static 'core/js/car_detail.js' %}"></script>
+
+</body>
+</html>
