@@ -41,6 +41,11 @@ from core.admin_views import (
     registered_users,
     export_registered_users,
     website_pages,
+    contact_details,
+    admin_change_password,
+    admin_subscribers,
+    export_subscribers,
+    delete_subscriber,
 )
 
 urlpatterns = [
@@ -184,6 +189,40 @@ urlpatterns = [
         admin.site.admin_view(dashboard),
         name = "admin-dashboard",
     ),
+
+    path(
+        'admin/contact-details/',
+        admin.site.admin_view(contact_details),
+        name='admin-contact-info'
+    ),
+
+    path(
+        "admin/change-password/",
+        admin_change_password,
+        name="admin-change-password",
+    ),
+
+
+    path(
+        "admin/subscribers/",
+        admin_subscribers,
+        name="admin-subscribers",
+    ),
+
+
+    path(
+        "admin/subscribers/export/",
+        export_subscribers,
+        name="admin-export-subscribers",
+    ),
+
+    path(
+        "admin/subscribers/<int:subscriber_id>/delete/",
+        delete_subscriber,
+        name="admin-delete-subscriber",
+    ),
+
+
     path("admin/", admin.site.urls),
 ]
 

@@ -16,6 +16,9 @@ from django.db import models
 from django.db.models import Q
 from django.views.decorators.http import require_POST
 from django.http import HttpResponse
+from django.contrib.auth.forms import PasswordChangeForm
+from django.urls import reverse_lazy
+from django.contrib.auth import update_session_auth_hash
 
 from core.models import (
     Users,
@@ -1338,74 +1341,35 @@ def website_pages(request):
         context
     )
 
+
 @staff_member_required
 def contact_details(request):
-
     contact_info = ContactInfo.objects.first()
 
     if request.method == "POST":
-
-        business_name = request.POST.get("business_name", "").strip()
+        address = request.POST.get("address", "").strip()
         email = request.POST.get("email", "").strip()
         phone = request.POST.get("phone", "").strip()
-        alternative_phone = request.POST.get("alternative_phone", "").strip()
+        opening_hours = request.POST.get("opening_hours", "").strip()
 
-        address = request.POST.get("address", "").strip()
-        city = request.POST.get("city", "").strip()
-        state = request.POST.get("state", "").strip()
-        country = request.POST.get("country", "").strip()
-
-        google_maps_url = request.POST.get("google_maps_url", "").strip()
-
-        facebook_url = request.POST.get("facebook_url", "").strip()
-        instagram_url = request.POST.get("instagram_url", "").strip()
-        twitter_url = request.POST.get("twitter_url", "").strip()
-
-        opening_hours = {
-            "monday": request.POST.get("monday", "").strip(),
-            "tuesday": request.POST.get("tuesday", "").strip(),
-            "wednesday": request.POST.get("wednesday", "").strip(),
-            "thursday": request.POST.get("thursday", "").strip(),
-            "friday": request.POST.get("friday", "").strip(),
-            "saturday": request.POST.get("saturday", "").strip(),
-            "sunday": request.POST.get("sunday", "").strip(),
-        }
-
-        if not all([business_name, email, phone, address, country]):
+        if not all([address, email, phone, opening_hours]):
             return redirect("/admin/contact-details/?error=required")
 
         if contact_info:
-            contact_info.business_name = business_name
+            contact_info.address = address
             contact_info.email = email
             contact_info.phone = phone
-            contact_info.alternative_phone = alternative_phone
-            contact_info.address = address
-            contact_info.city = city
-            contact_info.state = state
-            contact_info.country = country
-            contact_info.opening_hours = opening_hours
-            contact_info.google_maps_url = google_maps_url
-            contact_info.facebook_url = facebook_url
-            contact_info.instagram_url = instagram_url
-            contact_info.twitter_url = twitter_url
-
+            contact_info.opening_hours = {
+                "display": opening_hours
+            }
             contact_info.save()
-
         else:
-            contact_info = ContactInfo.objects.create(
-                business_name=business_name,
+            ContactInfo.objects.create(
+                business_name="FAST CARS",
+                address=address,
                 email=email,
                 phone=phone,
-                alternative_phone=alternative_phone,
-                address=address,
-                city=city,
-                state=state,
-                country=country,
-                opening_hours=opening_hours,
-                google_maps_url=google_maps_url,
-                facebook_url=facebook_url,
-                instagram_url=instagram_url,
-                twitter_url=twitter_url,
+                opening_hours={"display": opening_hours}
             )
 
         return redirect("/admin/contact-details/?saved=1")
@@ -1414,12 +1378,127 @@ def contact_details(request):
         **admin.site.each_context(request),
         "title": "Contact Details",
         "contact_info": contact_info,
-        "saved": request.GET.get("saved") == "1",
+        "opening_hours": (
+            contact_info.opening_hours.get("display", "")
+            if contact_info and isinstance(contact_info.opening_hours, dict)
+            else ""
+        ),
+        "saved": request.GET.get("saved"),
         "error": request.GET.get("error"),
     }
 
-    return render(
-        request,
-        "admin/contact_details.html",
-        context
+    return render(request, "admin/contact_details.html", context)
+
+@staff_member_required
+def admin_change_password(request):
+
+    if request.method == "POST":
+        form = PasswordChangeForm(request.user, request.POST)
+
+        if form.is_valid():
+            form.save()
+            update_session_auth_hash(request, request.user)
+
+            return redirect("/admin/change-password/?saved=1")
+
+    else:
+        form = PasswordChangeForm(request.user)
+
+    context = {
+        **admin.site.each_context(request),
+        "title": "Change Password",
+        "form": form,
+        "saved": request.GET.get("saved") == "1",
+    }
+
+    return render(request, "admin/change_password.html", context)
+
+@staff_member_required
+def admin_subscribers(request):
+    subscribers = Subscriber.objects.all()
+
+    search_query = request.GET.get("search", "").strip()
+
+    if search_query:
+        subscribers = subscribers.filter(
+            email__icontains=search_query
+        )
+
+    today = timezone.localdate()
+
+    total_subscribers = Subscriber.objects.count()
+
+    this_month_subscribers = Subscriber.objects.filter(
+        subscribed_at__year=today.year,
+        subscribed_at__month=today.month,
+    ).count()
+
+    unsubscribed_subscribers = Subscriber.objects.filter(
+        is_active=False
+    ).count()
+
+    paginator = Paginator(subscribers, 8)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    context = {
+        **admin.site.each_context(request),
+        "title": "Subscribers",
+        "subscribers": page_obj,
+        "page_obj": page_obj,
+        "total_subscribers": total_subscribers,
+        "this_month_subscribers": this_month_subscribers,
+        "unsubscribed_subscribers": unsubscribed_subscribers,
+        "search_query": search_query,
+    }
+
+    return render(request, "admin/subscribers.html", context)
+
+
+@staff_member_required
+def export_subscribers(request):
+    subscribers = Subscriber.objects.all()
+
+    search_query = request.GET.get("search", "").strip()
+
+    if search_query:
+        subscribers = subscribers.filter(
+            email__icontains=search_query
+        )
+
+    response = HttpResponse(content_type="text/csv")
+    response["Content-Disposition"] = (
+        'attachment; filename="fast_cars_subscribers.csv"'
     )
+
+    writer = csv.writer(response)
+
+    writer.writerow([
+        "Email",
+        "Subscription Status",
+        "Subscribed At",
+        "Unsubscribed At",
+    ])
+
+    for subscriber in subscribers:
+        writer.writerow([
+            subscriber.email,
+            "Active" if subscriber.is_active else "Unsubscribed",
+            subscriber.subscribed_at.strftime("%d %b %Y"),
+            subscriber.unsubscribed_at.strftime("%d %b %Y")
+            if subscriber.unsubscribed_at else "",
+        ])
+
+    return response
+
+
+@staff_member_required
+@require_POST
+def delete_subscriber(request, subscriber_id):
+    subscriber = get_object_or_404(
+        Subscriber,
+        pk=subscriber_id
+    )
+
+    subscriber.delete()
+
+    return redirect("admin-subscribers")
