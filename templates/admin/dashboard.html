@@ -28,48 +28,48 @@
             <svg class="fc-icon" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5L3 10Z"/><path d="M7 10l2-5h6l2 5M8 15h.01M16 15h.01"/></svg>
             Brands
         </a>
-        <a class="fc-nav-link" href="{% url 'admin:core_vehicle_changelist' %}">
+        <a class="fc-nav-link" href="{% url 'admin-vehicles' %}">
             <svg class="fc-icon" viewBox="0 0 24 24"><path d="M3 14l2-6h14l2 6v5H3v-5Z"/><path d="M5 14h14M7 19v2M17 19v2M7 11h.01M17 11h.01"/></svg>
             Vehicles
         </a>
-        <a class="fc-nav-link" href="{% url 'admin:core_booking_changelist' %}">
+        <a class="fc-nav-link" href="{% url 'admin-bookings' %}">
             <svg class="fc-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M4 9h16M8 13h3M8 17h3"/></svg>
             Bookings
             <span class="fc-nav-count">{{ attention.pending_bookings }}</span>
         </a>
 
         <div class="fc-nav-label">CUSTOMERS</div>
-        <a class="fc-nav-link" href="{% url 'admin:core_users_changelist' %}">
+        <a class="fc-nav-link" href="{% url 'admin-registered-users' %}">
             <svg class="fc-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
             Registered users
         </a>
-        <a class="fc-nav-link" href="{% url 'admin:core_testimonial_changelist' %}">
+        <a class="fc-nav-link" href="{% url 'admin-testimonials' %}">
             <svg class="fc-icon" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
             Testimonials
             <span class="fc-nav-count">{{ attention.pending_testimonials }}</span>
         </a>
-        <a class="fc-nav-link" href="{% url 'admin:core_contactquery_changelist' %}">
+        <a class="fc-nav-link" href="{% url 'admin-contact-queries' %}">
             <svg class="fc-icon" viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4V5Z"/><path d="M8 9h8M8 13h5"/></svg>
             Contact queries
             <span class="fc-nav-count">{{ attention.new_queries }}</span>
         </a>
-        <a class="fc-nav-link" href="{% url 'admin:core_subscriber_changelist' %}">
+        <a class="fc-nav-link" href="{% url 'admin-subscribers' %}">
             <svg class="fc-icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg>
             Subscribers
         </a>
 
         <div class="fc-nav-label">WEBSITE</div>
-        <a class="fc-nav-link" href="{% url 'admin:core_showcase_changelist' %}">
+        <a class="fc-nav-link" href="{% url 'admin-website-pages' %}">
             <svg class="fc-icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 4v16M4 9h16M12 9v11M8 14h4"/></svg>
             Pages
         </a>
-        <a class="fc-nav-link" href="{% url 'admin:core_contactinfo_changelist' %}">
+        <a class="fc-nav-link" href="{% url 'admin-contact-info' %}">
             <svg class="fc-icon" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
             Contact details
         </a>
 
         <div class="fc-nav-label">ACCOUNT</div>
-        <a class="fc-nav-link" href="{% url 'admin:password_change' %}">
+        <a class="fc-nav-link" href="{% url 'admin-change-password' %}">
             <svg class="fc-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.3l-.1.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.8-.3l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.3-1.8l-.1-.1v-3.4l.2-.1a1.7 1.7 0 0 0 .3-1.8l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.3l.1-.1h3.4l.1.2a1.7 1.7 0 0 0 1.8.3l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .3 1.8l.1.1V15Z"/></svg>
             Change password
         </a>

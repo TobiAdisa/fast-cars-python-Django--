@@ -739,7 +739,6 @@ class ContactInfo(models.Model):
     opening_hours = models.JSONField(default=dict, blank=True)
 
     google_maps_url = models.URLField(max_length=500, blank=True)
-
     facebook_url = models.URLField(max_length=500, blank=True)
     instagram_url = models.URLField(max_length=500, blank=True)
     twitter_url = models.URLField(max_length=500, blank=True)
