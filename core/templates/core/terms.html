@@ -28,7 +28,6 @@
 
 <body>
 
-<!-- ================= NAVIGATION ================= -->
 
 <header class="site-header">
 
@@ -76,7 +75,6 @@
 
 <main class="terms-page">
 
-    <!-- ================= PAGE INTRO ================= -->
 
     <section class="terms-intro section-container">
 
@@ -99,12 +97,10 @@
     </section>
 
 
-    <!-- ================= TERMS CONTENT ================= -->
 
     <section class="terms-layout section-container">
 
 
-        <!-- LEFT: PAGE NAVIGATION -->
 
         <aside class="terms-sidebar">
 
@@ -141,17 +137,14 @@
         </aside>
 
 
-        <!-- RIGHT: MAIN CONTENT -->
 
         <div class="terms-main">
 
 
-            <!-- TERMS CARD -->
 
             <article class="terms-card">
 
 
-                <!-- 1. WHO CAN RENT -->
 
                 <section class="terms-section" id="who-can-rent">
 
@@ -167,7 +160,6 @@
                 </section>
 
 
-                <!-- 2. DOCUMENTS -->
 
                 <section class="terms-section" id="documents">
 
@@ -183,7 +175,6 @@
                 </section>
 
 
-                <!-- 3. PAYMENT -->
 
                 <section class="terms-section" id="payment">
 
@@ -200,7 +191,6 @@
                 </section>
 
 
-                <!-- 4. CANCELLATIONS -->
 
                 <section class="terms-section" id="cancellations">
 
@@ -427,9 +417,11 @@
 
             <form class="newsletter-form" id="newsletterForm">
 
+                {% csrf_token %}
+
                 <input
                         type="email"
-                        id="newsletterEmail"
+                        id="newsletterEmail" name="email"
                         placeholder="you@email.com"
                         aria-label="Your email address"
                         required>
@@ -461,6 +453,7 @@
 </footer>
 
 
+<script src="{% static 'core/js/newsletter.js' %}"></script>
 <script src="{% static 'core/js/terms.js' %}"></script>
 
 </body>

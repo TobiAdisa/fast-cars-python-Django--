@@ -1,5 +1,5 @@
-
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,7 +25,6 @@
 
 <body>
 
-<!-- ================= NAVIGATION ================= -->
 
 <header class="site-header">
     <div class="nav-container">
@@ -64,7 +63,6 @@
 
 <main class="contact-page">
 
-    <!-- ================= PAGE INTRO ================= -->
 
     <section class="contact-intro section-container">
 
@@ -85,22 +83,18 @@
     </section>
 
 
-    <!-- ================= CONTACT CONTENT ================= -->
 
     <section class="contact-layout section-container">
 
 
-        <!-- LEFT COLUMN -->
 
         <div class="contact-information">
 
 
-            <!-- CONTACT INFORMATION CARDS -->
 
             <div class="contact-cards">
 
 
-                <!-- VISIT US -->
 
                 <article class="contact-card">
 
@@ -117,7 +111,6 @@
                 </article>
 
 
-                <!-- CALL US -->
 
                 <article class="contact-card">
 
@@ -141,7 +134,6 @@
                 </article>
 
 
-                <!-- EMAIL US -->
 
                 <article class="contact-card">
 
@@ -165,7 +157,6 @@
                 </article>
 
 
-                <!-- OPENING HOURS -->
 
                 <article class="contact-card">
 
@@ -187,7 +178,6 @@
             </div>
 
 
-            <!-- LOCATION ILLUSTRATION -->
 
             <div class="location-map">
 
@@ -226,169 +216,223 @@
         </div>
 
 
-        <!-- RIGHT COLUMN: ENQUIRY FORM -->
 
         <div class="contact-form-panel">
 
-            <h2>Send an enquiry</h2>
+            <div id="enquiryFormView">
 
-            <p class="form-introduction">
-                Fill in the details below and our team will get back
-                to you within one working day.
-            </p>
+                <h2>Send an enquiry</h2>
 
-
-            <form id="contactForm" class="contact-form">
-
-                {% csrf_token %}
-
-
-                <!-- FULL NAME -->
-
-                <div class="form-field">
-
-                    <label for="fullName">Full name</label>
-
-                    <div class="contact-input">
-
-                        <i class="fa-solid fa-user"></i>
-
-                        <input
-                                type="text"
-                                id="fullName"
-                                name="full_name"
-                                placeholder="Your name"
-                                autocomplete="name"
-                                minlength="2"
-                                maxlength="150"
-                                required>
-
-                    </div>
-
-                </div>
-
-
-                <!-- EMAIL AND PHONE -->
-
-                <div class="form-row">
-
-
-                    <div class="form-field">
-
-                        <label for="contactEmail">Email</label>
-
-                        <div class="contact-input">
-
-                            <i class="fa-regular fa-envelope"></i>
-
-                            <input
-                                    type="email"
-                                    id="contactEmail"
-                                    name="email"
-                                    placeholder="you@email.com"
-                                    autocomplete="email"
-                                    maxlength="254"
-                                    required>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-field">
-
-                        <label for="contactPhone">Phone</label>
-
-                        <div class="contact-input">
-
-                            <i class="fa-solid fa-phone"></i>
-
-                            <input
-                                    type="tel"
-                                    id="contactPhone"
-                                    name="phone"
-                                    placeholder="0803 000 0000"
-                                    autocomplete="tel"
-                                    maxlength="20"
-                                    required>
-
-                        </div>
-
-                    </div>
-
-
-                </div>
-
-
-                <!-- SUBJECT -->
-
-                <div class="form-field">
-
-                    <label for="contactSubject">Subject</label>
-
-                    <div class="contact-input">
-
-                        <i class="fa-solid fa-heading"></i>
-
-                        <input
-                                type="text"
-                                id="contactSubject"
-                                name="subject"
-                                placeholder="What is your enquiry about?"
-                                maxlength="255">
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- MESSAGE -->
-
-                <div class="form-field">
-
-                    <label for="contactMessage">Message</label>
-
-                    <textarea
-                            id="contactMessage"
-                            name="message"
-                            rows="5"
-                            minlength="10"
-                            placeholder="How can we help?"
-                            required></textarea>
-
-                </div>
-
-
-                <!-- FORM STATUS -->
-
-                <div id="contactFormMessage"
-                     class="contact-form-message"
-                     role="status"
-                     aria-live="polite"
-                     hidden>
-
-                </div>
-
-
-                <!-- SUBMIT -->
-
-                <button type="submit"
-                        class="btn btn-primary contact-submit">
-
-                    Send message
-
-                    <i class="fa-solid fa-arrow-right"></i>
-
-                </button>
-
-
-                <p class="form-privacy-note">
-                    Your contact details will only be used to respond
-                    to your enquiry.
+                <p class="form-introduction">
+                    Fill in the details below and our team will get back
+                    to you within one working day.
                 </p>
 
-            </form>
+
+                <form id="contactForm" class="contact-form">
+
+                    {% csrf_token %}
+
+
+
+                    <div class="form-field">
+
+                        <label for="fullName">Full name</label>
+
+                        <div class="contact-input">
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <input
+                                    type="text"
+                                    id="fullName"
+                                    name="full_name"
+                                    placeholder="Your name"
+                                    autocomplete="name"
+                                    minlength="2"
+                                    maxlength="150"
+                                    required>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-row">
+
+
+                        <div class="form-field">
+
+                            <label for="contactEmail">Email</label>
+
+                            <div class="contact-input">
+
+                                <i class="fa-regular fa-envelope"></i>
+
+                                <input
+                                        type="email"
+                                        id="contactEmail"
+                                        name="email"
+                                        placeholder="you@email.com"
+                                        autocomplete="email"
+                                        maxlength="254"
+                                        required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-field">
+
+                            <label for="contactPhone">Phone</label>
+
+                            <div class="contact-input">
+
+                                <i class="fa-solid fa-phone"></i>
+
+                                <input
+                                        type="tel"
+                                        id="contactPhone"
+                                        name="phone"
+                                        placeholder="0803 000 0000"
+                                        autocomplete="tel"
+                                        maxlength="20"
+                                        required>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <div class="form-field">
+
+                        <label for="contactSubject">Subject</label>
+
+                        <div class="contact-input">
+
+                            <i class="fa-solid fa-heading"></i>
+
+                            <input
+                                    type="text"
+                                    id="contactSubject"
+                                    name="subject"
+                                    placeholder="What is your enquiry about?"
+                                    maxlength="255">
+
+                        </div>
+
+                    </div>
+
+
+
+
+                    <div class="form-field">
+
+                        <label for="contactMessage">Message</label>
+
+                        <textarea
+                                id="contactMessage"
+                                name="message"
+                                rows="5"
+                                minlength="10"
+                                placeholder="How can we help?"
+                                required></textarea>
+
+                    </div>
+
+
+
+                    <div id="contactFormMessage"
+                         class="contact-form-message"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                    </div>
+
+
+
+                    <button type="submit"
+                            class="btn btn-primary contact-submit">
+
+                        Send message
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+
+                    <p class="form-privacy-note">
+                        Your contact details will only be used to respond
+                        to your enquiry.
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <div id="chatView" class="chat-view" hidden>
+
+                <div class="chat-header">
+
+                    <div class="chat-header-text">
+                        <h2>Your conversation</h2>
+                        <p id="chatSubject" class="chat-subject"></p>
+                    </div>
+
+                    <span id="chatStatus" class="chat-status"></span>
+
+                </div>
+
+                <div class="chat-toolbar">
+
+                    <select id="chatSelect"
+                            class="chat-select"
+                            aria-label="Choose a conversation"
+                            hidden></select>
+
+                    <button type="button"
+                            id="newEnquiryBtn"
+                            class="chat-new-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        New enquiry
+                    </button>
+
+                </div>
+
+                <div id="chatMessages"
+                     class="chat-messages"
+                     role="log"
+                     aria-live="polite"></div>
+
+                <form id="chatForm" class="chat-composer" autocomplete="off">
+
+                    <textarea id="chatInput"
+                              rows="2"
+                              maxlength="2000"
+                              placeholder="Type your message..."
+                              aria-label="Type your message"
+                              required></textarea>
+
+                    <button type="submit"
+                            class="btn btn-primary chat-send"
+                            id="chatSend">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Send
+                    </button>
+
+                </form>
+
+                <p id="chatNote" class="chat-note"></p>
+
+            </div>
 
         </div>
 
@@ -397,8 +441,6 @@
 
 </main>
 
-
-<!-- ================= FOOTER ================= -->
 
 <footer class="site-footer">
 
@@ -469,9 +511,12 @@
 
             <form class="newsletter-form" id="newsletterForm">
 
+                {% csrf_token %}
+
                 <input
                         type="email"
                         id="newsletterEmail"
+                        name="email"
                         placeholder="you@email.com"
                         aria-label="Your email address"
                         required>
@@ -501,6 +546,7 @@
 </footer>
 
 
+<script src="{% static 'core/js/newsletter.js' %}"></script>
 <script src="{% static 'core/js/contact.js' %}"></script>
 
 </body>

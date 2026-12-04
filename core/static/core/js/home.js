@@ -1,9 +1,7 @@
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // MOBILE NAVIGATION
-    // =====================================
 
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
@@ -35,9 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // =====================================
-    // CAR CATEGORY FILTERS
-    // =====================================
 
     const filterButtons = document.querySelectorAll(".filter-chip");
     const carCards = document.querySelectorAll("[data-car-card]");
@@ -47,12 +42,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         button.addEventListener("click", function () {
 
-            // Remove active state from all buttons
             filterButtons.forEach(function (filter) {
                 filter.classList.remove("active");
             });
 
-            // Activate clicked button
             button.classList.add("active");
 
             const selectedCategory = button.dataset.filter;
@@ -84,9 +77,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // =====================================
-    // BOOKING DATE VALIDATION
-    // =====================================
 
     const pickupDate = document.getElementById("pickupDate");
     const returnDate = document.getElementById("returnDate");
@@ -156,38 +146,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 returnDate.focus();
 
             }
-
-        });
-
-    }
-
-
-    // =====================================
-    // NEWSLETTER FORM
-    // =====================================
-
-    const newsletterForm = document.getElementById("newsletterForm");
-
-    const newsletterEmail = document.getElementById("newsletterEmail");
-
-    const newsletterMessage = document.getElementById("newsletterMessage");
-
-    if (newsletterForm) {
-
-        newsletterForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            const email = newsletterEmail.value.trim();
-
-            if (!email) {
-                return;
-            }
-
-            newsletterMessage.textContent =
-                "The sign-up interface is ready. Email delivery will be connected during EmailJS integration.";
-
-            newsletterForm.reset();
 
         });
 

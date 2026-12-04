@@ -6,12 +6,15 @@ from django.views.decorators.http import require_POST
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 
+from django.utils import timezone
+
 from .models import (
     Vehicle,
     VehicleBrand,
     VehicleCategory,
     Testimonial,
     ContactQuery,
+    QueryMessage,
     Subscriber,
 )
 
@@ -132,17 +135,43 @@ def home(request):
         is_active=True
     ).order_by('name')
 
+    # Testimonials shown on the homepage come from the database:
+    # only approved (active) ones, newest first, limited to three.
+    approved = Testimonial.objects.filter(
+        status=TESTIMONIAL_VISIBLE_STATUS
+    )
+
+    home_testimonials = list(
+        approved.select_related('user')[:3]
+    )
+
+    for review in home_testimonials:
+        review.author_name = (
+                                 f"{review.user.first_name or ''} "
+                                 f"{review.user.last_name or ''}"
+                             ).strip() or 'Customer'
+
+    stats = approved.aggregate(
+        average=Avg('rating'),
+        total=Count('id')
+    )
+
+    review_total = stats['total'] or 0
+
     return render(request, 'core/home.html', {
         'featured_cars': featured,
         'featured_categories': featured_categories,
         'car_categories': car_categories,
+        'home_testimonials': home_testimonials,
+        'review_total': review_total,
+        'review_average': (
+            round(stats['average'], 1) if review_total else None
+        ),
     })
 
 
 def car_list(request):
 
-    # Only active and published vehicles with active
-    # categories should appear in the public catalogue.
     all_cars = Vehicle.objects.filter(
         is_active=True,
         is_published=True,
@@ -162,8 +191,6 @@ def car_list(request):
         )
 
     # CATEGORY FILTER
-    # Category IDs are used by both the homepage search
-    # and the category checkboxes on the cars page.
     selected_categories = request.GET.getlist('category')
 
     selected_categories = [
@@ -340,9 +367,6 @@ def car_detail(request, car_id):
 
 
 def contact(request):
-    # Business contact information remains hardcoded in contact.html.
-    # If a business contact table is connected in the future,
-    # its values can be retrieved here and passed to the template.
 
     return render(request, 'core/contact.html')
 
@@ -408,17 +432,189 @@ def contact_submit(request):
         }, status=400)
 
     # Save enquiry
-    ContactQuery.objects.create(
+    query = ContactQuery.objects.create(
         user=request.user if request.user.is_authenticated else None,
         name=name,
         email=email,
         phone=phone,
-        subject=subject,
+        subject=subject or 'General enquiry',
         initial_message=message,
-        status='new',
+        status=ContactQuery.QueryStatus.OPEN,
     )
 
-    return JsonResponse({'ok': True})
+    # Remember this conversation for the visitor so they can come back
+    # to the chat (works for guests as well as logged-in users).
+    _remember_query(request, query)
+
+    return JsonResponse({
+        'ok': True,
+        'query_id': query.id,
+        'thread': _serialize_thread(query),
+    })
+
+
+# ------------------------------------------------------------------
+# CONTACT CHAT (customer side)
+# ------------------------------------------------------------------
+
+SESSION_QUERY_KEY = 'contact_query_ids'
+
+
+def _remember_query(request, query):
+    ids = list(request.session.get(SESSION_QUERY_KEY, []))
+
+    if query.id not in ids:
+        ids.append(query.id)
+
+    request.session[SESSION_QUERY_KEY] = ids
+
+
+def _visitor_queries(request):
+    """
+    Enquiries this visitor is allowed to see: those started in this
+    browser session, plus those linked to their account if logged in.
+    """
+
+    condition = Q(id__in=request.session.get(SESSION_QUERY_KEY, []))
+
+    if request.user.is_authenticated:
+        condition |= Q(user=request.user)
+
+    return ContactQuery.objects.filter(condition)
+
+
+def _serialize_message(query, *, pk, sender_type, text, created_at):
+    return {
+        'id': pk,
+        'sender_type': sender_type,
+        'sender_name': (
+            'FAST CARS Support' if sender_type == 'admin' else 'You'
+        ),
+        'message': text,
+        'created_at': timezone.localtime(created_at).strftime(
+            '%d %b %Y, %I:%M %p'
+        ),
+    }
+
+
+def _serialize_thread(query, after_id=0):
+    """
+    The thread is the customer's first message (stored on the query
+    itself, id 0) followed by every QueryMessage.
+    """
+
+    items = []
+
+    if after_id < 1:
+        items.append(_serialize_message(
+            query,
+            pk=0,
+            sender_type='customer',
+            text=query.initial_message,
+            created_at=query.created_at,
+        ))
+
+    for msg in query.messages.filter(id__gt=after_id).order_by('id'):
+        items.append(_serialize_message(
+            query,
+            pk=msg.id,
+            sender_type=msg.sender_type,
+            text=msg.message,
+            created_at=msg.created_at,
+        ))
+
+    return {
+        'id': query.id,
+        'subject': query.subject,
+        'status': query.status,
+        'status_label': query.get_status_display(),
+        'messages': items,
+    }
+
+
+def contact_conversations(request):
+    """List this visitor's enquiries."""
+
+    conversations = [
+        {
+            'id': q.id,
+            'subject': q.subject,
+            'status': q.status,
+            'status_label': q.get_status_display(),
+            'created_at': timezone.localtime(q.created_at).strftime(
+                '%d %b %Y'
+            ),
+        }
+        for q in _visitor_queries(request).order_by('-created_at')
+    ]
+
+    return JsonResponse({'ok': True, 'conversations': conversations})
+
+
+def contact_thread(request, query_id):
+    """Messages of one enquiry; ?after=<id> returns only newer ones."""
+
+    query = get_object_or_404(_visitor_queries(request), pk=query_id)
+
+    try:
+        after_id = int(request.GET.get('after', 0))
+    except ValueError:
+        after_id = 0
+
+    return JsonResponse({
+        'ok': True,
+        'thread': _serialize_thread(query, after_id),
+    })
+
+
+@require_POST
+def contact_reply(request, query_id):
+    """The customer sends a follow-up message in the chat."""
+
+    query = get_object_or_404(_visitor_queries(request), pk=query_id)
+
+    text = request.POST.get('message', '').strip()
+
+    if not text:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Please type a message.'
+        }, status=400)
+
+    if len(text) > 2000:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Messages cannot exceed 2000 characters.'
+        }, status=400)
+
+    if query.status == ContactQuery.QueryStatus.CLOSED:
+        return JsonResponse({
+            'ok': False,
+            'error': 'This enquiry has been closed. '
+                     'Please start a new enquiry.'
+        }, status=400)
+
+    message = QueryMessage.objects.create(
+        contact_query=query,
+        sender=request.user if request.user.is_authenticated else None,
+        sender_type=QueryMessage.SenderType.CUSTOMER,
+        message=text,
+    )
+
+    # A customer replying to a resolved enquiry re-opens it for the admin.
+    query.status = ContactQuery.QueryStatus.OPEN
+    query.save(update_fields=['status', 'updated_at'])
+
+    return JsonResponse({
+        'ok': True,
+        'message': _serialize_message(
+            query,
+            pk=message.id,
+            sender_type='customer',
+            text=message.message,
+            created_at=message.created_at,
+        ),
+    })
 
 
 def about(request):
@@ -511,7 +707,8 @@ def subscribe(request):
 
     if not created and not subscriber.is_active:
         subscriber.is_active = True
-        subscriber.save(update_fields=['is_active'])
+        subscriber.unsubscribed_at = None
+        subscriber.save(update_fields=['is_active', 'unsubscribed_at'])
 
     return JsonResponse({
         'ok': True,
@@ -691,8 +888,6 @@ def signup_page(request):
 
     return render(request, 'core/signup.html')
 
-
-# FORGOT PASSWORD - VERIFY ACCOUNT
 
 def forgot_verify_page(request):
 
