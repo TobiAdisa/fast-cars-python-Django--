@@ -1,9 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // MOBILE NAVIGATION
-    // =====================================
 
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
@@ -39,10 +36,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
-    // =====================================
-    // PRICE RANGE SLIDERS
-    // =====================================
 
     const minPrice = document.getElementById("minPrice");
     const maxPrice = document.getElementById("maxPrice");
@@ -130,10 +123,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // =====================================
-    // SORTING
-    // =====================================
-
     const sortCars = document.getElementById("sortCars");
 
     if (sortCars) {
@@ -146,34 +135,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             window.location.href =
                 window.location.pathname + "?" + params.toString();
-
-        });
-
-    }
-
-
-    // =====================================
-    // NEWSLETTER INTERFACE
-    // =====================================
-
-    const newsletterForm =
-        document.getElementById("newsletterForm");
-
-    const newsletterMessage =
-        document.getElementById("newsletterMessage");
-
-    if (newsletterForm && newsletterMessage) {
-
-        newsletterForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            if (!newsletterForm.reportValidity()) {
-                return;
-            }
-
-            newsletterMessage.textContent =
-                "Newsletter delivery will be connected during email integration.";
 
         });
 

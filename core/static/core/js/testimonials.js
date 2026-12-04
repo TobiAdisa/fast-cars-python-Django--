@@ -1,9 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // MOBILE NAVIGATION
-    // =====================================
 
     const menuToggle =
         document.getElementById("menuToggle");
@@ -45,32 +42,5 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // =====================================
-    // NEWSLETTER FORM
-    // =====================================
-
-    const newsletterForm =
-        document.getElementById("newsletterForm");
-
-    const newsletterMessage =
-        document.getElementById("newsletterMessage");
-
-
-    if (newsletterForm && newsletterMessage) {
-
-        newsletterForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            if (!newsletterForm.reportValidity()) {
-                return;
-            }
-
-            newsletterMessage.textContent =
-                "Newsletter delivery will be connected during email integration.";
-
-        });
-
-    }
 
 });
