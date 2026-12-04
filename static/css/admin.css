@@ -8289,24 +8289,27 @@ body:has(.fc-app) .fc-brand-table {
     text-align: left;
 }
 
-.fc-subscriber-table th:first-child,
-.fc-subscriber-table td:first-child {
-    width: 5%;
+/* SUBSCRIBERS TABLE COLUMN WIDTHS */
+
+.fc-subscribers-app .fc-subscriber-table th:first-child,
+.fc-subscribers-app .fc-subscriber-table td:first-child {
+    width: 5% !important;
 }
 
-.fc-subscriber-table th:nth-child(2),
-.fc-subscriber-table td:nth-child(2) {
-    width: 49%;
+.fc-subscribers-app .fc-subscriber-table th:nth-child(2),
+.fc-subscribers-app .fc-subscriber-table td:nth-child(2) {
+    width: 41
+    % !important;
 }
 
-.fc-subscriber-table th:nth-child(3),
-.fc-subscriber-table td:nth-child(3) {
-    width: 26%;
+.fc-subscribers-app .fc-subscriber-table th:nth-child(3),
+.fc-subscribers-app .fc-subscriber-table td:nth-child(3) {
+    width: 29% !important;
 }
 
-.fc-subscriber-table th:nth-child(4),
-.fc-subscriber-table td:nth-child(4) {
-    width: 20%;
+.fc-subscribers-app .fc-subscriber-table th:nth-child(4),
+.fc-subscribers-app .fc-subscriber-table td:nth-child(4) {
+    width: 25% !important;
 }
 
 .fc-subscriber-table td {
@@ -8841,23 +8844,13 @@ body:has(.fc-app) .fc-brand-table {
     line-height: 1.2 !important;
 }
 
-/* Fine-tune column heading positions */
+/* Subscribers table heading alignment */
 
-.fc-subscribers-app .fc-subscriber-table thead th:nth-child(1) {
+.fc-subscribers-app .fc-subscriber-table thead th {
+    height: 44px !important;
+    padding: 0 24px !important;
     vertical-align: middle !important;
-}
-
-.fc-subscribers-app .fc-subscriber-table thead th:nth-child(2) {
-    vertical-align: middle !important;
-}
-
-.fc-subscribers-app .fc-subscriber-table thead th:nth-child(3) {
-    padding-left: 16px !important;
-    vertical-align: middle !important;
-}
-
-.fc-subscribers-app .fc-subscriber-table thead th:nth-child(4) {
-    vertical-align: middle !important;
+    line-height: 1.2 !important;
 }
 
 
@@ -8876,5 +8869,143 @@ body:has(.fc-app) .fc-brand-table {
     background: #17191f !important;
     border-color: #17191f !important;
     text-decoration: none;
+}
+
+
+/* =========================================
+   FAST CARS - LOGOUT CONFIRMATION MODAL
+========================================= */
+
+/* Logout sidebar button */
+
+.fc-logout-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.fc-logout-trigger:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Modal overlay */
+
+.fc-logout-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 22, 26, 0.48);
+}
+
+.fc-logout-overlay.active {
+    display: flex;
+}
+
+/* Modal container */
+
+.fc-logout-modal {
+    width: 100%;
+    max-width: 382px;
+    box-sizing: border-box;
+    padding: 28px 30px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.12);
+    animation: fcLogoutModalIn 0.18s ease-out;
+}
+
+@keyframes fcLogoutModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal heading */
+
+.fc-logout-modal h2 {
+    margin: 0 0 12px;
+    color: #17191f;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Modal description */
+
+.fc-logout-modal p {
+    margin: 0;
+    color: #414650;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Modal buttons */
+
+.fc-logout-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.fc-logout-actions form {
+    margin: 0;
+}
+
+.fc-logout-actions button {
+    min-width: 80px;
+    height: 37px;
+    padding: 0 17px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Cancel */
+
+.fc-logout-cancel {
+    background: transparent;
+    color: #17191f;
+}
+
+.fc-logout-cancel:hover {
+    background: #f3f3f3;
+}
+
+/* Confirm logout */
+
+.fc-logout-confirm {
+    background: #17191f;
+    color: #ffffff;
+}
+
+.fc-logout-confirm:hover {
+    background: #30333b;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .fc-logout-modal {
+        padding: 25px 22px;
+    }
 }
 
