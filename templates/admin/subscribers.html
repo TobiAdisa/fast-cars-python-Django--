@@ -78,10 +78,16 @@
       <svg class="fc-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.3l-.1.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.8-.3l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.3-1.8l-.1-.1v-3.4l.2-.1a1.7 1.7 0 0 0 .3-1.8l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.3l.1-.1h3.4l.1.2a1.7 1.7 0 0 0 1.8.3l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .3 1.8l.1.1V15Z"/></svg>
       Change password
     </a>
-    <a class="fc-nav-link" href="{% url 'admin:logout' %}">
-      <svg class="fc-icon" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M21 3v18"/></svg>
+    <button
+            type="button"
+            class="fc-nav-link fc-logout-trigger"
+            id="fcOpenLogoutModal"
+    >
+      <svg class="fc-icon" viewBox="0 0 24 24">
+        <path d="M10 17l5-5-5-5M15 12H3M21 3v18"/>
+      </svg>
       Log out
-    </a>
+    </button>
 
   </aside>
 
@@ -426,6 +432,82 @@
 
       document.addEventListener("keydown", function (event) {
           if (event.key === "Escape") {
+              closeModal();
+          }
+      });
+
+  });
+</script>
+
+
+<!-- LOGOUT CONFIRMATION MODAL -->
+<div class="fc-logout-overlay" id="fcLogoutModal">
+
+  <div class="fc-logout-modal"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="fcLogoutTitle">
+
+    <h2 id="fcLogoutTitle">Log out of the admin panel?</h2>
+
+    <p>
+      You will need your email and password to sign in again.
+    </p>
+
+    <div class="fc-logout-actions">
+
+      <button
+              type="button"
+              class="fc-logout-cancel"
+              id="fcCancelLogout"
+      >
+        Cancel
+      </button>
+
+      <form method="post" action="{% url 'admin:logout' %}">
+        {% csrf_token %}
+
+        <button type="submit" class="fc-logout-confirm">
+          Log out
+        </button>
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+      const modal = document.getElementById("fcLogoutModal");
+      const openButton = document.getElementById("fcOpenLogoutModal");
+      const cancelButton = document.getElementById("fcCancelLogout");
+
+      function openModal() {
+          modal.classList.add("active");
+          document.body.style.overflow = "hidden";
+          cancelButton.focus();
+      }
+
+      function closeModal() {
+          modal.classList.remove("active");
+          document.body.style.overflow = "";
+          openButton.focus();
+      }
+
+      openButton.addEventListener("click", openModal);
+      cancelButton.addEventListener("click", closeModal);
+
+      modal.addEventListener("click", function (event) {
+          if (event.target === modal) {
+              closeModal();
+          }
+      });
+
+      document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && modal.classList.contains("active")) {
               closeModal();
           }
       });
