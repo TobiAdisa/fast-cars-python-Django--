@@ -1,0 +1,364 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Read customer reviews and experiences with FAST CARS car rental services.">
+
+    <title>Testimonials | FAST CARS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared styles -->
+    <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+
+    <!-- Testimonials styles -->
+    <link rel="stylesheet" href="{% static 'core/css/testimonials.css' %}">
+</head>
+
+<body>
+
+
+<header class="site-header">
+
+    <div class="nav-container">
+
+        <a href="/" class="brand">
+            <span class="brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+
+            <a href="/">Home</a>
+
+            <a href="/cars/">Our cars</a>
+
+            <a href="/#how-it-works">How it works</a>
+
+            <a href="/testimonials/" class="active">Testimonials</a>
+
+            <a href="/about/">About</a>
+
+            <a href="/contact/">Contact</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <a href="/login/" class="login-link">Log in</a>
+
+            <a href="/register/" class="btn btn-primary register-btn">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="testimonials-page">
+
+
+    <section class="testimonials-intro section-container">
+
+        <div class="breadcrumb">
+
+            <a href="/">Home</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <span>Testimonials</span>
+
+        </div>
+
+
+        <h1>What customers say</h1>
+
+
+        <p>
+            {% if total_reviews %}{{ total_reviews }} review{{ total_reviews|pluralize }} from people who rented with us.
+            Average rating {{ average_rating }} out of 5.{% else %}No reviews yet. Be the first to share your experience.{% endif %}
+        </p>
+
+    </section>
+
+
+
+    <section class="reviews-layout section-container">
+
+
+
+        <aside class="rating-summary">
+
+
+            <div class="overall-rating">
+
+                <strong class="rating-number">{{ average_rating|default:"–" }}</strong>
+
+                <div class="rating-overview">
+
+                    <div class="rating-stars" aria-label="5 out of 5 stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+                    <span>Based on {{ total_reviews }} review{{ total_reviews|pluralize }}</span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="rating-breakdown">
+
+
+                {% for row in breakdown %}
+                <div class="rating-row">
+
+                    <span class="rating-label">{{ row.star }}</span>
+
+                    <i class="fa-solid fa-star rating-small-star"></i>
+
+                    <div class="rating-bar">
+                        <div class="rating-bar-fill" style="width: {{ row.percent }}%;"></div>
+                    </div>
+
+                    <span class="rating-count">{{ row.count }}</span>
+
+                </div>
+                {% endfor %}
+            </div>
+
+
+
+            <a href="/login/?next=/testimonials/"
+               class="btn btn-dark write-review-btn">
+
+                Write a review
+
+            </a>
+
+
+        </aside>
+
+
+
+        <div class="reviews-content">
+
+
+            <div class="reviews-grid">
+
+
+                {% for review in reviews %}
+                <article class="review-card">
+
+                    <div class="review-stars" aria-label="{{ review.rating }} out of 5 stars">
+                        {% for i in "12345" %}<i class="fa-solid fa-star"{% if forloop.counter > review.rating %} style="opacity:.25"{% endif %}></i>{% endfor %}
+                    </div>
+
+                    <p class="review-quote">“{{ review.comment }}”</p>
+
+                    <div class="review-footer">
+                        <div class="review-author">
+                            <strong>{{ review.author_name }}</strong>
+                            <span>{{ review.created_at|date:"j M Y" }}</span>
+                        </div>
+                    </div>
+
+                </article>
+                {% empty %}
+                <p>No reviews yet.</p>
+                {% endfor %}
+            </div>
+
+
+
+            <nav class="reviews-pagination"
+                 aria-label="Testimonials pagination">
+
+                <button type="button" class="pagination-button" disabled>
+                    <i class="fa-solid fa-chevron-left"></i>
+                    Prev
+                </button>
+
+
+                <button type="button"
+                        class="pagination-number active"
+                        aria-current="page">
+                    1
+                </button>
+
+
+                <button type="button"
+                        class="pagination-number"
+                        disabled>
+                    2
+                </button>
+
+
+                <button type="button"
+                        class="pagination-number"
+                        disabled>
+                    3
+                </button>
+
+
+                <button type="button"
+                        class="pagination-button"
+                        disabled>
+                    Next
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </nav>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+
+        <div class="footer-brand">
+
+            <a href="/" class="brand footer-logo">
+                <span class="brand-mark">F</span>
+                <span>FAST CARS</span>
+            </a>
+
+            <p>
+                Self-drive and chauffeur-led car rental across
+                Lagos and Ibadan. Book online in minutes.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Company</h4>
+
+            <a href="/about/">About us</a>
+
+            <a href="/terms/">Terms of use</a>
+
+            <a href="/privacy/">Privacy policy</a>
+
+            <a href="/faqs/">FAQs</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Rent</h4>
+
+            <a href="/cars/">Our cars</a>
+
+            <a href="/#how-it-works">How it works</a>
+
+            <a href="/testimonials/">Testimonials</a>
+
+            <a href="/login/">My bookings</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Contact</h4>
+
+            <span>14 Admiralty Way, Lekki, Lagos</span>
+
+            <a href="tel:+2348035550142">
+                +234 803 555 0142
+            </a>
+
+            <a href="mailto:hello@fastcars.ng">
+                hello@fastcars.ng
+            </a>
+
+            <span>Mon - Sat, 7am - 9pm</span>
+
+        </div>
+
+
+        <div class="footer-newsletter">
+
+            <h4>Get weekend deals</h4>
+
+            <p>One email a week. Unsubscribe any time.</p>
+
+            <form class="newsletter-form" id="newsletterForm">
+
+                {% csrf_token %}
+
+                <input
+                        type="email"
+                        id="newsletterEmail" name="email"
+                        placeholder="you@email.com"
+                        aria-label="Your email address"
+                        required>
+
+                <button type="submit" class="btn btn-primary">
+                    Subscribe
+                </button>
+
+            </form>
+
+            <p class="newsletter-message"
+               id="newsletterMessage"
+               aria-live="polite"></p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>© 2026 FAST CARS Ltd. All rights reserved.</span>
+
+        <a href="/admin/">Admin login</a>
+
+    </div>
+
+</footer>
+
+
+<script src="{% static 'core/js/newsletter.js' %}"></script>
+<script src="{% static 'core/js/testimonials.js' %}"></script>
+
+</body>
+</html>

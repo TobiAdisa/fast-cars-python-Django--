@@ -1,0 +1,460 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Read FAST CARS rental terms, payment conditions, cancellation policies and vehicle requirements.">
+
+    <title>Terms of Use | FAST CARS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Shared site styling -->
+    <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+
+    <!-- Terms page styling -->
+    <link rel="stylesheet" href="{% static 'core/css/terms.css' %}">
+</head>
+
+<body>
+
+
+<header class="site-header">
+
+    <div class="nav-container">
+
+        <a href="/" class="brand">
+            <span class="brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+
+            <a href="/">Home</a>
+            <a href="/cars/">Our cars</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="/testimonials/">Testimonials</a>
+            <a href="/about/">About</a>
+            <a href="/contact/">Contact</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <a href="/login/" class="login-link">Log in</a>
+
+            <a href="/register/" class="btn btn-primary register-btn">
+                Register
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<main class="terms-page">
+
+
+    <section class="terms-intro section-container">
+
+        <div class="breadcrumb">
+
+            <a href="/">Home</a>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+            <span>Terms of use</span>
+
+        </div>
+
+        <h1>Terms of use</h1>
+
+        <p class="last-updated">
+            Last updated 12 Nov 2026
+        </p>
+
+    </section>
+
+
+
+    <section class="terms-layout section-container">
+
+
+
+        <aside class="terms-sidebar">
+
+            <p class="sidebar-heading">On this page</p>
+
+            <nav class="terms-navigation" aria-label="Terms sections">
+
+                <a href="#who-can-rent" class="terms-nav-link active">
+                    Who can rent
+                </a>
+
+                <a href="#documents" class="terms-nav-link">
+                    Documents you need
+                </a>
+
+                <a href="#payment" class="terms-nav-link">
+                    Payment and deposit
+                </a>
+
+                <a href="#cancellations" class="terms-nav-link">
+                    Cancellations
+                </a>
+
+                <a href="#fuel" class="terms-nav-link">
+                    Fuel and mileage
+                </a>
+
+                <a href="#damage" class="terms-nav-link">
+                    Damage and insurance
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+
+        <div class="terms-main">
+
+
+
+            <article class="terms-card">
+
+
+
+                <section class="terms-section" id="who-can-rent">
+
+                    <h2>1. Who can rent</h2>
+
+                    <p>
+                        You must be at least 23 years old and have held
+                        a full driving licence for two years or more.
+                        Drivers under 25 pay a young driver fee of
+                        ₦5,000 per day.
+                    </p>
+
+                </section>
+
+
+
+                <section class="terms-section" id="documents">
+
+                    <h2>2. Documents you need</h2>
+
+                    <p>
+                        Bring a valid Nigerian or international driving
+                        licence, a government ID (NIN slip, passport or
+                        voter’s card) and a recent utility bill showing
+                        your address.
+                    </p>
+
+                </section>
+
+
+
+                <section class="terms-section" id="payment">
+
+                    <h2>3. Payment and deposit</h2>
+
+                    <p>
+                        You pay at pickup by card or bank transfer.
+                        We hold a refundable deposit of ₦100,000 for
+                        small and premium cars and ₦200,000 for large
+                        cars. It is released within 3 working days
+                        of return.
+                    </p>
+
+                </section>
+
+
+
+                <section class="terms-section" id="cancellations">
+
+                    <h2>4. Cancellations</h2>
+
+                    <p>
+                        Cancel for free up to 24 hours before pickup.
+                        Later cancellations are charged one day’s rental.
+                        You can cancel any pending booking from
+                        My bookings.
+                    </p>
+
+                </section>
+
+
+                <!-- 5. FUEL AND MILEAGE -->
+
+                <section class="terms-section" id="fuel">
+
+                    <h2>5. Fuel and mileage</h2>
+
+                    <p>
+                        Cars are given with a full tank and must be
+                        returned full. Each day includes 250 km;
+                        extra distance costs ₦150 per km.
+                    </p>
+
+                </section>
+
+
+                <!-- 6. DAMAGE AND INSURANCE -->
+
+                <section class="terms-section" id="damage">
+
+                    <h2>6. Damage and insurance</h2>
+
+                    <p>
+                        Every rental includes third-party and
+                        comprehensive cover. You pay the first
+                        ₦150,000 of any damage claim unless you
+                        add the damage waiver at pickup.
+                    </p>
+
+                </section>
+
+
+            </article>
+
+
+            <!-- ================= FAQ ================= -->
+
+            <section class="terms-faq">
+
+                <h2>Frequently asked questions</h2>
+
+
+                <div class="faq-list">
+
+
+                    <!-- FAQ 1 -->
+
+                    <details class="faq-item" open>
+
+                        <summary>
+                            <span>Can I pick up in Ibadan and return in Lagos?</span>
+
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+
+                        <div class="faq-answer">
+
+                            <p>
+                                Yes. One-way rentals between our Ibadan
+                                and Lekki branches cost an extra ₦25,000.
+                                Choose both locations when you book.
+                            </p>
+
+                        </div>
+
+                    </details>
+
+
+                    <!-- FAQ 2 -->
+
+                    <details class="faq-item">
+
+                        <summary>
+                            <span>Can someone else drive the car?</span>
+
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+
+                        <div class="faq-answer">
+                            <!-- Answer not provided in the reference PDF. -->
+                        </div>
+
+                    </details>
+
+
+                    <!-- FAQ 3 -->
+
+                    <details class="faq-item">
+
+                        <summary>
+                            <span>Do you offer chauffeur service?</span>
+
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+
+                        <div class="faq-answer">
+                            <!-- Answer not provided in the reference PDF. -->
+                        </div>
+
+                    </details>
+
+
+                    <!-- FAQ 4 -->
+
+                    <details class="faq-item">
+
+                        <summary>
+                            <span>What happens if the car breaks down?</span>
+
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </summary>
+
+                        <div class="faq-answer">
+                            <!-- Answer not provided in the reference PDF. -->
+                        </div>
+
+                    </details>
+
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+
+        <div class="footer-brand">
+
+            <a href="/" class="brand footer-logo">
+
+                <span class="brand-mark">F</span>
+
+                <span>FAST CARS</span>
+
+            </a>
+
+            <p>
+                Self-drive and chauffeured car rental across
+                Lagos and Ibadan. Book online in minutes.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Company</h4>
+
+            <a href="/about/">About us</a>
+
+            <a href="/terms/">Terms of use</a>
+
+            <a href="/privacy/">Privacy policy</a>
+
+            <a href="/faqs/">FAQs</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Rent</h4>
+
+            <a href="/cars/">Our cars</a>
+
+            <a href="/#how-it-works">How it works</a>
+
+            <a href="/testimonials/">Testimonials</a>
+
+            <a href="/login/">My bookings</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Contact</h4>
+
+            <span>14 Admiralty Way, Lekki, Lagos</span>
+
+            <a href="tel:+2348035550142">
+                +234 803 555 0142
+            </a>
+
+            <a href="mailto:hello@fastcars.ng">
+                hello@fastcars.ng
+            </a>
+
+            <span>Mon–Sat, 7am–9pm</span>
+
+        </div>
+
+
+        <div class="footer-newsletter">
+
+            <h4>Get weekend deals</h4>
+
+            <p>One email a week. Unsubscribe any time.</p>
+
+            <form class="newsletter-form" id="newsletterForm">
+
+                {% csrf_token %}
+
+                <input
+                        type="email"
+                        id="newsletterEmail" name="email"
+                        placeholder="you@email.com"
+                        aria-label="Your email address"
+                        required>
+
+                <button type="submit" class="btn btn-primary">
+                    Subscribe
+                </button>
+
+            </form>
+
+            <p class="newsletter-message"
+               id="newsletterMessage"
+               aria-live="polite"></p>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>© 2026 FAST CARS Ltd. All rights reserved.</span>
+
+        <a href="/admin/">Admin login</a>
+
+    </div>
+
+</footer>
+
+
+<script src="{% static 'core/js/newsletter.js' %}"></script>
+<script src="{% static 'core/js/terms.js' %}"></script>
+
+</body>
+</html>

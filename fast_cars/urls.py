@@ -14,7 +14,6 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
 from django.urls import path
 from django.contrib import admin
 from django.urls import path, include
@@ -42,9 +41,15 @@ from core.admin_views import (
     registered_users,
     export_registered_users,
     website_pages,
+    contact_details,
+    admin_change_password,
+    admin_subscribers,
+    export_subscribers,
+    delete_subscriber,
 )
 
 urlpatterns = [
+    path('', include('core.urls')),
     path(
         'admin/brands/',
         admin.site.admin_view(vehicle_brands),
@@ -184,5 +189,41 @@ urlpatterns = [
         admin.site.admin_view(dashboard),
         name = "admin-dashboard",
     ),
+
+    path(
+        'admin/contact-details/',
+        admin.site.admin_view(contact_details),
+        name='admin-contact-info'
+    ),
+
+    path(
+        "admin/change-password/",
+        admin_change_password,
+        name="admin-change-password",
+    ),
+
+
+    path(
+        "admin/subscribers/",
+        admin_subscribers,
+        name="admin-subscribers",
+    ),
+
+
+    path(
+        "admin/subscribers/export/",
+        export_subscribers,
+        name="admin-export-subscribers",
+    ),
+
+    path(
+        "admin/subscribers/<int:subscriber_id>/delete/",
+        delete_subscriber,
+        name="admin-delete-subscriber",
+    ),
+
+
     path("admin/", admin.site.urls),
 ]
+
+handler404 = 'core.views.custom_404'

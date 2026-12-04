@@ -1,0 +1,548 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Browse available FAST CARS rental vehicles.">
+
+    <title>Our Cars | FAST CARS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/cars.css' %}">
+</head>
+
+<body>
+
+
+<header class="site-header">
+    <div class="nav-container">
+
+        <a href="/" class="brand">
+            <span class="brand-mark">F</span>
+            <span>FAST CARS</span>
+        </a>
+
+        <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="main-nav" id="mainNav">
+            <a href="/">Home</a>
+            <a href="{% url 'car_list' %}" class="active">Our cars</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="{% url 'testimonials' %}">Testimonials</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="/login/" class="login-link">Log in</a>
+            <a href="/register/" class="btn btn-primary register-btn">Register</a>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="cars-page">
+
+
+    <section class="cars-intro section-container">
+
+        <div class="breadcrumb">
+            <a href="/">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>Our cars</span>
+        </div>
+
+        <h1>Our cars</h1>
+
+        <p>
+            Browse our available vehicles and find the right car
+            for your journey.
+        </p>
+
+    </section>
+
+
+
+    <section class="cars-layout section-container">
+
+
+
+        <aside class="filters-panel">
+
+            <form method="GET"
+                  action="{% url 'car_list' %}"
+                  id="carFilterForm">
+
+                <div class="filters-heading">
+
+                    <h2>Filters</h2>
+
+                    <a href="{% url 'car_list' %}" class="reset-btn">
+                        Reset
+                    </a>
+
+                </div>
+
+
+
+                <div class="filter-section search-filter">
+
+                    <label for="carSearch">Search</label>
+
+                    <div class="filter-search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                                type="search"
+                                id="carSearch"
+                                name="q"
+                                value="{{ search_query }}"
+                                placeholder="Make, model or plate">
+
+                    </div>
+
+                </div>
+
+
+
+                <fieldset class="filter-section">
+
+                    <legend>Category</legend>
+
+                    {% for category in categories %}
+
+                    <label class="filter-option">
+
+                        <input
+                                type="checkbox"
+                                name="category"
+                                value="{{ category.id }}"
+                                {% if category.id|stringformat:"s" in selected_categories %}checked{% endif %}>
+
+                        <span class="custom-checkbox"></span>
+
+                        <span class="option-name">
+                                {{ category.name }}
+                            </span>
+
+                    </label>
+
+                    {% empty %}
+
+                    <p class="filter-empty">
+                        No categories available.
+                    </p>
+
+                    {% endfor %}
+
+                </fieldset>
+
+
+
+                <fieldset class="filter-section">
+
+                    <legend>Brand</legend>
+
+                    {% for brand in brands %}
+
+                    <label class="filter-option">
+
+                        <input
+                                type="checkbox"
+                                name="brand"
+                                value="{{ brand.id }}"
+                                {% if brand.id|stringformat:"s" in selected_brands %}checked{% endif %}>
+
+                        <span class="custom-checkbox"></span>
+
+                        <span class="option-name">
+                                {{ brand.name }}
+                            </span>
+
+                    </label>
+
+                    {% empty %}
+
+                    <p class="filter-empty">
+                        No brands available.
+                    </p>
+
+                    {% endfor %}
+
+                </fieldset>
+
+
+
+                <fieldset class="filter-section">
+
+                    <legend>Fuel</legend>
+
+                    {% for fuel in fuel_types %}
+
+                    <label class="filter-option">
+
+                        <input
+                                type="checkbox"
+                                name="fuel"
+                                value="{{ fuel }}"
+                                {% if fuel in selected_fuels %}checked{% endif %}>
+
+                        <span class="custom-checkbox"></span>
+
+                        <span class="option-name">
+                                {{ fuel|title }}
+                            </span>
+
+                    </label>
+
+                    {% empty %}
+
+                    <p class="filter-empty">
+                        No fuel options available.
+                    </p>
+
+                    {% endfor %}
+
+                </fieldset>
+
+
+
+                <div class="filter-section price-filter">
+
+                    <h3>Price per day</h3>
+
+                    <div class="range-slider" id="priceRange">
+
+                        <div class="range-track"></div>
+
+                        <input
+                                type="range"
+                                id="minPrice"
+                                name="min_price"
+                                min="{{ price_floor }}"
+                                max="{{ price_ceiling }}"
+                                step="1000"
+                                value="{{ slider_min }}"
+                                aria-label="Minimum price">
+
+                        <input
+                                type="range"
+                                id="maxPrice"
+                                name="max_price"
+                                min="{{ price_floor }}"
+                                max="{{ price_ceiling }}"
+                                step="1000"
+                                value="{{ slider_max }}"
+                                aria-label="Maximum price">
+
+                    </div>
+
+                    <div class="price-range-values">
+
+                        <span id="minPriceLabel">
+                            ₦{{ slider_min|floatformat:0 }}
+                        </span>
+
+                        <span id="maxPriceLabel">
+                            ₦{{ slider_max|floatformat:0 }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <input type="hidden" name="sort" value="{{ sort }}">
+
+                <button type="submit"
+                        class="btn btn-dark apply-filters-btn">
+                    Apply filters
+                </button>
+
+            </form>
+
+        </aside>
+
+
+
+        <div class="cars-content">
+
+
+            <div class="results-toolbar">
+
+                <div class="results-left">
+
+                    <p id="resultsCount">
+                        Showing {{ total_cars }} cars
+                    </p>
+
+                </div>
+
+
+                <div class="sort-wrapper">
+
+                    <label for="sortCars">Sort:</label>
+
+                    <select id="sortCars">
+
+                        <option value="price-low"
+                                {% if sort == 'price-low' %}selected{% endif %}>
+                        Price: low to high
+                        </option>
+
+                        <option value="price-high"
+                                {% if sort == 'price-high' %}selected{% endif %}>
+                        Price: high to low
+                        </option>
+
+                        <option value="name"
+                                {% if sort == 'name' %}selected{% endif %}>
+                        Name: A to Z
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+
+            {% if cars %}
+
+            <div class="cars-grid catalogue-grid" id="carsGrid">
+
+                {% for car in cars %}
+
+                <article class="car-card catalogue-card">
+
+                    <div class="car-image-container">
+
+                        {% if car.display_image %}
+
+                        <img
+                                src="{{ car.display_image }}"
+                                alt="{{ car.display_name }}"
+                                loading="lazy">
+
+                        {% else %}
+
+                        <div class="car-image-placeholder">
+                            <i class="fa-solid fa-car-side"></i>
+                        </div>
+
+                        {% endif %}
+
+
+                        <span class="car-category">
+                                    {{ car.category.name }}
+                                </span>
+
+
+                        <span class="car-plate">
+                                    {{ car.registration_number }}
+                                </span>
+
+                    </div>
+
+
+                    <div class="car-information">
+
+                        <div class="car-title">
+
+                            <h3>{{ car.display_name }}</h3>
+
+                            <p>
+                                {{ car.year }} · {{ car.brand.name }}
+                            </p>
+
+                        </div>
+
+
+                        <div class="car-specifications">
+
+                                    <span>
+                                        <i class="fa-solid fa-users"></i>
+                                        {{ car.seats }} seats
+                                    </span>
+
+                            <span>
+                                        <i class="fa-solid fa-gas-pump"></i>
+                                        {{ car.fuel_type|title }}
+                                    </span>
+
+                            <span>
+                                        <i class="fa-solid fa-gears"></i>
+                                        {{ car.transmission|title }}
+                                    </span>
+
+                        </div>
+
+
+                        <div class="car-card-footer">
+
+                            <div class="car-price">
+
+                                <strong>
+                                    ₦{{ car.daily_rate|floatformat:0 }}
+                                </strong>
+
+                                <span>/ day</span>
+
+                            </div>
+
+
+                            <a href="{% url 'car_detail' car.id %}"
+                               class="btn btn-dark">
+
+                                View details
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="no-results">
+
+                <i class="fa-solid fa-car-side"></i>
+
+                <h3>No cars found</h3>
+
+                <p>
+                    There are currently no active vehicles matching
+                    your search and filters.
+                </p>
+
+                <a href="{% url 'car_list' %}" class="btn btn-dark">
+                    Clear filters
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+
+            <a href="/" class="brand footer-logo">
+                <span class="brand-mark">F</span>
+                <span>FAST CARS</span>
+            </a>
+
+            <p>
+                Self-drive and chauffeur-led car rental across
+                Lagos and Ibadan. Book online in minutes.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+            <h4>Company</h4>
+            <a href="{% url 'about' %}">About us</a>
+            <a href="{% url 'terms' %}">Terms of use</a>
+            <a href="{% url 'contact' %}">Contact us</a>
+        </div>
+
+
+        <div class="footer-column">
+            <h4>Rent</h4>
+            <a href="{% url 'car_list' %}">Our cars</a>
+            <a href="/#how-it-works">How it works</a>
+            <a href="{% url 'testimonials' %}">Testimonials</a>
+            <a href="/login/">My bookings</a>
+        </div>
+
+
+        <div class="footer-column">
+            <h4>Contact</h4>
+            <span>14 Admiralty Way, Lekki, Lagos</span>
+            <a href="tel:+2348035550142">+234 803 555 0142</a>
+            <a href="mailto:hello@fastcars.ng">hello@fastcars.ng</a>
+            <span>Mon - Sat, 7am - 9pm</span>
+        </div>
+
+
+        <div class="footer-newsletter">
+
+            <h4>Get weekend deals</h4>
+
+            <p>One email a week. Unsubscribe any time.</p>
+
+            <form class="newsletter-form" id="newsletterForm">
+
+                {% csrf_token %}
+
+                <input
+                        type="email"
+                        id="newsletterEmail" name="email"
+                        placeholder="you@email.com"
+                        aria-label="Your email address"
+                        required>
+
+                <button type="submit" class="btn btn-primary">
+                    Subscribe
+                </button>
+
+            </form>
+
+            <p class="newsletter-message"
+               id="newsletterMessage"
+               aria-live="polite"></p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+        <span>© 2026 FAST CARS Ltd. All rights reserved.</span>
+        <a href="/admin/">Admin login</a>
+    </div>
+
+</footer>
+
+
+<script src="{% static 'core/js/newsletter.js' %}"></script>
+<script src="{% static 'core/js/cars.js' %}"></script>
+
+</body>
+</html>

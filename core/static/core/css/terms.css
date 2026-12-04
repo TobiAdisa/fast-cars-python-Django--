@@ -1,0 +1,365 @@
+
+/* =========================================
+   FAST CARS - TERMS OF USE
+========================================= */
+
+.terms-page {
+    min-height: 75vh;
+    padding: 29px 0 70px;
+}
+
+
+/* =========================================
+   PAGE INTRODUCTION
+========================================= */
+
+.terms-intro {
+    margin-bottom: 25px;
+}
+
+.terms-intro .breadcrumb {
+    margin-bottom: 9px;
+}
+
+.terms-intro h1 {
+    font-size: 42px;
+    letter-spacing: -0.7px;
+    margin-bottom: 5px;
+}
+
+.last-updated {
+    color: var(--ink-500);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   MAIN TWO COLUMN LAYOUT
+========================================= */
+
+.terms-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+}
+
+
+/* =========================================
+   LEFT SIDEBAR
+========================================= */
+
+.terms-sidebar {
+    position: sticky;
+    top: 25px;
+    padding-top: 8px;
+}
+
+
+.sidebar-heading {
+    color: var(--ink-500);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+
+.terms-navigation {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1px;
+}
+
+
+.terms-nav-link {
+    position: relative;
+
+    display: block;
+
+    padding: 7px 10px;
+
+    color: var(--ink-700);
+
+    border-left: 3px solid transparent;
+
+    font-size: 11px;
+    line-height: 1.4;
+
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+
+.terms-nav-link:hover {
+    color: var(--ink-900);
+}
+
+
+.terms-nav-link.active {
+    color: var(--ink-900);
+    border-left-color: var(--signal-500);
+    font-weight: 700;
+}
+
+
+/* =========================================
+   TERMS CARD
+========================================= */
+
+.terms-main {
+    min-width: 0;
+    max-width: 760px;
+}
+
+
+.terms-card {
+    padding: 34px 34px 36px;
+
+    background: var(--paper-0);
+
+    border: 1px solid var(--line-200);
+    border-radius: 14px;
+}
+
+
+/* Individual sections */
+
+.terms-section {
+    scroll-margin-top: 25px;
+    margin-bottom: 24px;
+}
+
+
+.terms-section:last-child {
+    margin-bottom: 0;
+}
+
+
+.terms-section h2 {
+    color: var(--ink-900);
+    font-size: 21px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+
+.terms-section p {
+    color: var(--ink-700);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+
+/* =========================================
+   FREQUENTLY ASKED QUESTIONS
+========================================= */
+
+.terms-faq {
+    margin-top: 34px;
+}
+
+
+.terms-faq > h2 {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+
+/* FAQ item */
+
+.faq-item {
+    overflow: hidden;
+
+    background: var(--paper-0);
+    border: 1px solid var(--line-200);
+    border-radius: 11px;
+
+    transition: border-color 0.2s ease;
+}
+
+
+.faq-item[open] {
+    border-color: var(--ink-900);
+}
+
+
+/* Question */
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    min-height: 44px;
+    padding: 12px 15px;
+
+    color: var(--ink-900);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    list-style: none;
+    cursor: pointer;
+}
+
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+
+.faq-item summary::marker {
+    display: none;
+    content: "";
+}
+
+
+.faq-item summary i {
+    flex-shrink: 0;
+
+    color: var(--ink-700);
+    font-size: 10px;
+
+    transition: transform 0.2s ease;
+}
+
+
+.faq-item[open] summary i {
+    transform: rotate(180deg);
+}
+
+
+.faq-item summary:hover {
+    background: rgba(245, 243, 238, 0.5);
+}
+
+
+/* Answer */
+
+.faq-answer {
+    padding: 0 15px 13px;
+}
+
+
+.faq-answer p {
+    color: var(--ink-700);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+
+    .terms-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .terms-card {
+        padding: 27px 23px;
+    }
+
+    .terms-section h2 {
+        font-size: 20px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .terms-page {
+        padding-top: 22px;
+    }
+
+    .terms-intro h1 {
+        font-size: 36px;
+    }
+
+    .terms-layout {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .terms-sidebar {
+        position: static;
+        padding: 13px;
+
+        background: var(--paper-0);
+        border: 1px solid var(--line-200);
+        border-radius: 10px;
+    }
+
+    .terms-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .terms-nav-link {
+        padding: 6px 9px;
+        border: 1px solid var(--line-200);
+        border-radius: 20px;
+        font-size: 10px;
+    }
+
+    .terms-nav-link.active {
+        background: var(--signal-100);
+        border-color: var(--signal-500);
+    }
+
+    .terms-card {
+        padding: 23px 18px;
+    }
+
+    .terms-section {
+        margin-bottom: 22px;
+    }
+
+    .terms-section h2 {
+        font-size: 19px;
+    }
+
+    .terms-section p {
+        font-size: 12px;
+    }
+
+    .terms-faq {
+        margin-top: 25px;
+    }
+
+}
+
+
+@media (max-width: 380px) {
+
+    .terms-navigation {
+        gap: 6px;
+    }
+
+    .terms-nav-link {
+        font-size: 9px;
+        padding: 6px 7px;
+    }
+
+    .terms-card {
+        padding: 20px 14px;
+    }
+
+    .faq-item summary {
+        padding: 11px;
+        font-size: 10px;
+    }
+
+}

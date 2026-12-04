@@ -1,3 +1,723 @@
+from decimal import Decimal, InvalidOperation
+from django.shortcuts import render, get_object_or_404
+from django.db.models import Avg, Count, Q, Min, Max
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+
+from django.utils import timezone
+
+from .models import (
+    Vehicle,
+    VehicleBrand,
+    VehicleCategory,
+    Testimonial,
+    ContactQuery,
+    QueryMessage,
+    Subscriber,
+)
+
+
+def get_image_urls(images):
+    """
+    Converts the vehicle's JSON images column into
+    a list of image URLs.
+
+    Supports a list of URL strings or image dictionaries.
+    """
+
+    if not images:
+        return []
+
+    if isinstance(images, dict):
+        images = images.get(
+            'images',
+            images.get('gallery', [images])
+        )
+
+    if isinstance(images, str):
+        images = [images]
+
+    if not isinstance(images, list):
+        return []
+
+    image_urls = []
+
+    for image in images:
+
+        if isinstance(image, str) and image.strip():
+            image_urls.append(image)
+
+        elif isinstance(image, dict):
+
+            image_url = (
+                    image.get('url')
+                    or image.get('image_url')
+                    or image.get('image')
+                    or image.get('src')
+            )
+
+            if isinstance(image_url, str) and image_url.strip():
+                image_urls.append(image_url)
+
+    return image_urls
+
+
+def get_feature_list(features):
+    """
+    Normalises the JSON features column for display.
+    """
+
+    if not features:
+        return []
+
+    if isinstance(features, str):
+        return [features]
+
+    if isinstance(features, dict):
+        return [
+            str(value)
+            for value in features.values()
+            if value
+        ]
+
+    if isinstance(features, list):
+        result = []
+
+        for feature in features:
+
+            if isinstance(feature, str):
+                result.append(feature)
+
+            elif isinstance(feature, dict):
+                name = (
+                        feature.get('name')
+                        or feature.get('title')
+                        or feature.get('label')
+                )
+
+                if name:
+                    result.append(str(name))
+
+        return result
+
+    return []
+
+
+def home(request):
+
+    featured = list(
+        Vehicle.objects.filter(
+            is_active=True,
+            is_published=True,
+            is_featured=True,
+            category__is_active=True,
+        )
+        .select_related('brand', 'category')[:3]
+    )
+
+    for car in featured:
+        car.display_image = (
+                get_image_urls(car.images) or [None]
+        )[0]
+
+    featured_category_ids = {
+        car.category_id for car in featured
+    }
+
+    featured_categories = VehicleCategory.objects.filter(
+        id__in=featured_category_ids,
+        is_active=True
+    ).order_by('name')
+
+    car_categories = VehicleCategory.objects.filter(
+        is_active=True
+    ).order_by('name')
+
+    # Testimonials shown on the homepage come from the database:
+    # only approved (active) ones, newest first, limited to three.
+    approved = Testimonial.objects.filter(
+        status=TESTIMONIAL_VISIBLE_STATUS
+    )
+
+    home_testimonials = list(
+        approved.select_related('user')[:3]
+    )
+
+    for review in home_testimonials:
+        review.author_name = (
+                                 f"{review.user.first_name or ''} "
+                                 f"{review.user.last_name or ''}"
+                             ).strip() or 'Customer'
+
+    stats = approved.aggregate(
+        average=Avg('rating'),
+        total=Count('id')
+    )
+
+    review_total = stats['total'] or 0
+
+    return render(request, 'core/home.html', {
+        'featured_cars': featured,
+        'featured_categories': featured_categories,
+        'car_categories': car_categories,
+        'home_testimonials': home_testimonials,
+        'review_total': review_total,
+        'review_average': (
+            round(stats['average'], 1) if review_total else None
+        ),
+    })
+
+
+def car_list(request):
+
+    all_cars = Vehicle.objects.filter(
+        is_active=True,
+        is_published=True,
+        category__is_active=True,
+    ).select_related('brand', 'category')
+
+    cars = all_cars
+
+    # SEARCH
+    search_query = request.GET.get('q', '').strip()
+
+    if search_query:
+        cars = cars.filter(
+            Q(model_name__icontains=search_query)
+            | Q(brand__name__icontains=search_query)
+            | Q(registration_number__icontains=search_query)
+        )
+
+    # CATEGORY FILTER
+    selected_categories = request.GET.getlist('category')
+
+    selected_categories = [
+        value for value in selected_categories
+        if value.isdigit()
+    ]
+
+    if selected_categories:
+        cars = cars.filter(
+            category_id__in=selected_categories
+        )
+
+    # BRAND FILTER
+    selected_brands = request.GET.getlist('brand')
+
+    selected_brands = [
+        value for value in selected_brands
+        if value.isdigit()
+    ]
+
+    if selected_brands:
+        cars = cars.filter(
+            brand_id__in=selected_brands
+        )
+
+    # FUEL FILTER
+    selected_fuels = request.GET.getlist('fuel')
+
+    if selected_fuels:
+        cars = cars.filter(
+            fuel_type__in=selected_fuels
+        )
+
+    # PRICE RANGE
+    price_data = all_cars.aggregate(
+        minimum=Min('daily_rate'),
+        maximum=Max('daily_rate')
+    )
+
+    price_floor = int(price_data['minimum'] or 0)
+    price_ceiling = int(price_data['maximum'] or 500000)
+
+    if price_ceiling <= price_floor:
+        price_ceiling = price_floor + 1000
+
+    min_price_value = request.GET.get('min_price', '')
+    max_price_value = request.GET.get('max_price', '')
+
+    min_price = None
+    max_price = None
+
+    try:
+        if min_price_value:
+            min_price = Decimal(min_price_value)
+
+            if min_price >= 0:
+                cars = cars.filter(daily_rate__gte=min_price)
+            else:
+                min_price = None
+
+    except (InvalidOperation, ValueError):
+        min_price = None
+
+    try:
+        if max_price_value:
+            max_price = Decimal(max_price_value)
+
+            if max_price >= 0:
+                cars = cars.filter(daily_rate__lte=max_price)
+            else:
+                max_price = None
+
+    except (InvalidOperation, ValueError):
+        max_price = None
+
+    slider_min = (
+        int(min_price) if min_price is not None else price_floor
+    )
+
+    slider_max = (
+        int(max_price) if max_price is not None else price_ceiling
+    )
+
+    # SORTING
+    sort = request.GET.get('sort', 'price-low')
+
+    if sort == 'price-high':
+        cars = cars.order_by('-daily_rate')
+
+    elif sort == 'name':
+        cars = cars.order_by('brand__name', 'model_name')
+
+    else:
+        sort = 'price-low'
+        cars = cars.order_by('daily_rate')
+
+    # LOAD VEHICLES AND PREPARE THEIR IMAGES
+    cars = list(cars)
+
+    for car in cars:
+        car.display_image = (
+                get_image_urls(car.images) or [None]
+        )[0]
+
+    # ACTIVE BRANDS AND CATEGORIES
+    brands = VehicleBrand.objects.filter(
+        is_active=True
+    ).order_by('name')
+
+    categories = VehicleCategory.objects.filter(
+        is_active=True
+    ).order_by('name')
+
+    # AVAILABLE FUEL TYPES
+    fuel_types = (
+        all_cars
+        .values_list('fuel_type', flat=True)
+        .distinct()
+        .order_by('fuel_type')
+    )
+
+    context = {
+        'cars': cars,
+        'brands': brands,
+        'categories': categories,
+        'fuel_types': fuel_types,
+
+        'search_query': search_query,
+        'selected_categories': selected_categories,
+        'selected_brands': selected_brands,
+        'selected_fuels': selected_fuels,
+
+        'price_floor': price_floor,
+        'price_ceiling': price_ceiling,
+        'slider_min': slider_min,
+        'slider_max': slider_max,
+
+        'sort': sort,
+        'total_cars': len(cars),
+    }
+
+    return render(
+        request,
+        'core/cars.html',
+        context
+    )
+
+
+def car_detail(request, car_id):
+
+    car = get_object_or_404(
+        Vehicle.objects.select_related('brand', 'category'),
+        id=car_id,
+        is_active=True,
+        is_published=True,
+        category__is_active=True,
+    )
+
+    gallery_images = get_image_urls(car.images)
+
+    features = get_feature_list(car.features)
+
+    context = {
+        'car': car,
+        'gallery_images': gallery_images,
+        'car_features': features,
+    }
+
+    return render(
+        request,
+        'core/car_detail.html',
+        context
+    )
+
+
+def contact(request):
+
+    return render(request, 'core/contact.html')
+
+
+@require_POST
+def contact_submit(request):
+
+    name = request.POST.get('full_name', '').strip()
+    email = request.POST.get('email', '').strip()
+    phone = request.POST.get('phone', '').strip()
+    subject = request.POST.get('subject', '').strip()
+    message = request.POST.get('message', '').strip()
+
+    # Check required fields
+    if not name or not email or not message:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Please fill in all required fields.'
+        }, status=400)
+
+    # Validate name
+    if len(name) < 2 or len(name) > 150:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Your name must be between 2 and 150 characters.'
+        }, status=400)
+
+    # Validate email length
+    if len(email) > 254:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Email address cannot exceed 254 characters.'
+        }, status=400)
+
+    # Validate phone
+    if len(phone) > 20:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Phone number cannot exceed 20 characters.'
+        }, status=400)
+
+    # Validate subject
+    if len(subject) > 255:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Subject cannot exceed 255 characters.'
+        }, status=400)
+
+    # Validate email format
+    try:
+        validate_email(email)
+    except ValidationError:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Please enter a valid email address.'
+        }, status=400)
+
+    # Validate message
+    if len(message) < 10:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Your message must be at least 10 characters long.'
+        }, status=400)
+
+    # Save enquiry
+    query = ContactQuery.objects.create(
+        user=request.user if request.user.is_authenticated else None,
+        name=name,
+        email=email,
+        phone=phone,
+        subject=subject or 'General enquiry',
+        initial_message=message,
+        status=ContactQuery.QueryStatus.OPEN,
+    )
+
+    # Remember this conversation for the visitor so they can come back
+    # to the chat (works for guests as well as logged-in users).
+    _remember_query(request, query)
+
+    return JsonResponse({
+        'ok': True,
+        'query_id': query.id,
+        'thread': _serialize_thread(query),
+    })
+
+
+# ------------------------------------------------------------------
+# CONTACT CHAT (customer side)
+# ------------------------------------------------------------------
+
+SESSION_QUERY_KEY = 'contact_query_ids'
+
+
+def _remember_query(request, query):
+    ids = list(request.session.get(SESSION_QUERY_KEY, []))
+
+    if query.id not in ids:
+        ids.append(query.id)
+
+    request.session[SESSION_QUERY_KEY] = ids
+
+
+def _visitor_queries(request):
+    """
+    Enquiries this visitor is allowed to see: those started in this
+    browser session, plus those linked to their account if logged in.
+    """
+
+    condition = Q(id__in=request.session.get(SESSION_QUERY_KEY, []))
+
+    if request.user.is_authenticated:
+        condition |= Q(user=request.user)
+
+    return ContactQuery.objects.filter(condition)
+
+
+def _serialize_message(query, *, pk, sender_type, text, created_at):
+    return {
+        'id': pk,
+        'sender_type': sender_type,
+        'sender_name': (
+            'FAST CARS Support' if sender_type == 'admin' else 'You'
+        ),
+        'message': text,
+        'created_at': timezone.localtime(created_at).strftime(
+            '%d %b %Y, %I:%M %p'
+        ),
+    }
+
+
+def _serialize_thread(query, after_id=0):
+    """
+    The thread is the customer's first message (stored on the query
+    itself, id 0) followed by every QueryMessage.
+    """
+
+    items = []
+
+    if after_id < 1:
+        items.append(_serialize_message(
+            query,
+            pk=0,
+            sender_type='customer',
+            text=query.initial_message,
+            created_at=query.created_at,
+        ))
+
+    for msg in query.messages.filter(id__gt=after_id).order_by('id'):
+        items.append(_serialize_message(
+            query,
+            pk=msg.id,
+            sender_type=msg.sender_type,
+            text=msg.message,
+            created_at=msg.created_at,
+        ))
+
+    return {
+        'id': query.id,
+        'subject': query.subject,
+        'status': query.status,
+        'status_label': query.get_status_display(),
+        'messages': items,
+    }
+
+
+def contact_conversations(request):
+    """List this visitor's enquiries."""
+
+    conversations = [
+        {
+            'id': q.id,
+            'subject': q.subject,
+            'status': q.status,
+            'status_label': q.get_status_display(),
+            'created_at': timezone.localtime(q.created_at).strftime(
+                '%d %b %Y'
+            ),
+        }
+        for q in _visitor_queries(request).order_by('-created_at')
+    ]
+
+    return JsonResponse({'ok': True, 'conversations': conversations})
+
+
+def contact_thread(request, query_id):
+    """Messages of one enquiry; ?after=<id> returns only newer ones."""
+
+    query = get_object_or_404(_visitor_queries(request), pk=query_id)
+
+    try:
+        after_id = int(request.GET.get('after', 0))
+    except ValueError:
+        after_id = 0
+
+    return JsonResponse({
+        'ok': True,
+        'thread': _serialize_thread(query, after_id),
+    })
+
+
+@require_POST
+def contact_reply(request, query_id):
+    """The customer sends a follow-up message in the chat."""
+
+    query = get_object_or_404(_visitor_queries(request), pk=query_id)
+
+    text = request.POST.get('message', '').strip()
+
+    if not text:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Please type a message.'
+        }, status=400)
+
+    if len(text) > 2000:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Messages cannot exceed 2000 characters.'
+        }, status=400)
+
+    if query.status == ContactQuery.QueryStatus.CLOSED:
+        return JsonResponse({
+            'ok': False,
+            'error': 'This enquiry has been closed. '
+                     'Please start a new enquiry.'
+        }, status=400)
+
+    message = QueryMessage.objects.create(
+        contact_query=query,
+        sender=request.user if request.user.is_authenticated else None,
+        sender_type=QueryMessage.SenderType.CUSTOMER,
+        message=text,
+    )
+
+    # A customer replying to a resolved enquiry re-opens it for the admin.
+    query.status = ContactQuery.QueryStatus.OPEN
+    query.save(update_fields=['status', 'updated_at'])
+
+    return JsonResponse({
+        'ok': True,
+        'message': _serialize_message(
+            query,
+            pk=message.id,
+            sender_type='customer',
+            text=message.message,
+            created_at=message.created_at,
+        ),
+    })
+
+
+def about(request):
+    return render(request, 'core/about.html')
+
+
+# TODO: confirm with whoever owns testimonials which value means "approved".
+TESTIMONIAL_VISIBLE_STATUS = 'active'
+
+
+def testimonials(request):
+
+    approved = Testimonial.objects.filter(
+        status=TESTIMONIAL_VISIBLE_STATUS
+    )
+
+    # Only retrieve columns that exist in the live users table.
+    # Avoids requesting the missing username column.
+    reviews = list(approved.values(
+        'id',
+        'rating',
+        'comment',
+        'created_at',
+        'user__first_name',
+        'user__last_name',
+    ))
+
+    for review in reviews:
+        review['author_name'] = (
+                                    f"{review['user__first_name'] or ''} "
+                                    f"{review['user__last_name'] or ''}"
+                                ).strip() or 'Customer'
+
+    stats = approved.aggregate(
+        average=Avg('rating'),
+        total=Count('id')
+    )
+
+    total = stats['total'] or 0
+
+    breakdown = []
+
+    for star in (5, 4, 3, 2, 1):
+        count = sum(
+            1 for review in reviews
+            if review['rating'] == star
+        )
+
+        breakdown.append({
+            'star': star,
+            'count': count,
+            'percent': round(count / total * 100, 2) if total else 0,
+        })
+
+    return render(request, 'core/testimonials.html', {
+        'reviews': reviews,
+        'total_reviews': total,
+        'average_rating': round(stats['average'], 1) if total else None,
+        'breakdown': breakdown,
+    })
+
+
+def terms(request):
+    return render(request, 'core/terms.html')
+
+
+@require_POST
+def subscribe(request):
+
+    email = request.POST.get('email', '').strip()
+
+    if len(email) > 254:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Email address cannot exceed 254 characters.'
+        }, status=400)
+
+    try:
+        validate_email(email)
+    except ValidationError:
+        return JsonResponse({
+            'ok': False,
+            'error': 'Please enter a valid email address.'
+        }, status=400)
+
+    subscriber, created = Subscriber.objects.get_or_create(
+        email=email,
+        defaults={'is_active': True}
+    )
+
+    if not created and not subscriber.is_active:
+        subscriber.is_active = True
+        subscriber.unsubscribed_at = None
+        subscriber.save(update_fields=['is_active', 'unsubscribed_at'])
+
+    return JsonResponse({
+        'ok': True,
+        'already_subscribed': not created
+    })
+
+
+def custom_404(request, exception):
+    return render(request, 'core/404.html', status=404)
 
 from django.shortcuts import render, redirect
 from django.contrib import messages
@@ -46,8 +766,7 @@ def login_page(request):
                 'Login successful! Welcome back.'
             )
 
-            # Temporary: remain on login page until dashboard is created
-            return redirect('login')
+            return redirect('home')
 
         messages.error(
             request,
@@ -152,7 +871,6 @@ def signup_page(request):
 
         # Create user
         user = User(
-            username=email,
             email=email,
             phone=phone,
             first_name=first_name,
@@ -160,9 +878,6 @@ def signup_page(request):
             security_question=security_question,
             security_answer_hash=make_password(security_answer)
         )
-
-        user.set_password(password)
-        user.save()
 
         messages.success(
             request,
@@ -173,8 +888,6 @@ def signup_page(request):
 
     return render(request, 'core/signup.html')
 
-
-# FORGOT PASSWORD - VERIFY ACCOUNT
 
 def forgot_verify_page(request):
 
