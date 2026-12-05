@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | FAST CARS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS LINKS -->
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/my_bookings.css' %}">
+    <link rel="stylesheet" href="{% static 'css/booking_details.css' %}">
+</head>
+<body>
+<header class="site-header">
+    <div class="nav-container">
+        <a href="{% url 'home' %}" class="brand"><span class="brand-mark">F</span><span>FAST CARS</span></a>
+        <nav class="main-nav">
+            <a href="{% url 'home' %}">Home</a><a href="{% url 'car_list' %}">Our cars</a><a href="#how-it-works">How it works</a><a href="{% url 'testimonials' %}">Testimonials</a><a href="{% url 'about' %}">About</a><a href="{% url 'contact' %}">Contact</a>
+        </nav>
+        <div class="nav-actions">
+            <a href="{% url 'my_bookings' %}" class="btn-my-bookings">My bookings</a>
+            <div class="user-menu" id="userMenu">
+                <button class="user-menu-trigger" id="userMenuTrigger">
+                    <span class="user-avatar">{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}</span>
+                    <span class="user-name">{{ user.first_name }} {{ user.last_name|slice:":1" }}.</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-dropdown-header">
+                        <span class="user-avatar large">{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}</span>
+                        <div><strong>{{ user.first_name }} {{ user.last_name }}</strong><span>{{ user.email }}</span></div>
+                    </div>
+                    <a href="{% url 'my_bookings' %}" class="dropdown-item"><i class="fa-regular fa-calendar"></i> My bookings</a>
+                    <a href="{% url 'profile' %}" class="dropdown-item"><i class="fa-regular fa-user"></i> Profile</a>
+                    <a href="{% url 'change_password' %}" class="dropdown-item"><i class="fa-solid fa-lock"></i> Change password</a>
+                    <a href="{% url 'my_reviews' %}" class="dropdown-item"><i class="fa-regular fa-star"></i> My reviews</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="{% url 'logout' %}" class="dropdown-item logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="bookings-main">
+    <div class="bookings-container">
+        <div class="page-header"><p class="breadcrumb">Home / My account</p><h1>My bookings</h1><p class="subtitle">{{ bookings.count }} bookings</p></div>
+        <div class="account-tabs">
+            <a href="{% url 'my_bookings' %}" class="tab-link active">My bookings</a>
+            <a href="{% url 'profile' %}" class="tab-link">Profile</a>
+            <a href="{% url 'change_password' %}" class="tab-link">Change password</a>
+            <a href="{% url 'my_reviews' %}" class="tab-link">My reviews</a>
+        </div>
+        <form method="get" action="{% url 'my_bookings' %}" class="filters-row">
+            <div class="status-filters">
+                <button type="submit" name="status" value="all" class="filter-pill {% if not request.GET.status or request.GET.status == 'all' %}active{% endif %}">All</button>
+                <button type="submit" name="status" value="pending" class="filter-pill {% if request.GET.status == 'pending' %}active{% endif %}">Pending</button>
+                <button type="submit" name="status" value="confirmed" class="filter-pill {% if request.GET.status == 'confirmed' %}active{% endif %}">Confirmed</button>
+                <button type="submit" name="status" value="cancelled" class="filter-pill {% if request.GET.status == 'cancelled' %}active{% endif %}">Cancelled</button>
+            </div>
+            <div class="search-box">
+                <label for="bookingSearch">Search</label>
+                <div class="search-input-wrapper"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="bookingSearch" name="q" value="{{ request.GET.q }}" placeholder="Search by booking number"></div>
+            </div>
+        </form>
+
+        {% if bookings %}
+        <div class="table-responsive">
+            <table class="bookings-table">
+                <thead><tr><th>Booking no.</th><th>Car</th><th>Dates</th><th>Days</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td><strong>FC-{{ booking.id }}</strong></td>
+                    <td>
+                        <div class="table-car-info">
+                            {% with car_image=booking.vehicle.images.0 %}
+                            {% if car_image %}<img src="{{ car_image }}" alt="{{ booking.vehicle.model }}">{% else %}<div style="width:50px; height:35px; background:#ddd; border-radius:4px;"></div>{% endif %}
+                            {% endwith %}
+                            <div><strong>{{ booking.vehicle.brand.name }} {{ booking.vehicle.model }}</strong><span>{{ booking.vehicle.registration_number }}</span></div>
+                        </div>
+                    </td>
+                    <td>{{ booking.pickup_datetime|date:"d M" }} → {{ booking.dropoff_datetime|date:"d M Y" }}</td>
+                    <td>{{ booking.rental_days }}</td>
+                    <td><strong>₦{{ booking.total_amount|floatformat:"0" }}</strong></td>
+                    <td>
+                        {% if booking.booking_status == 'pending' %}<span class="status-badge pending"><i class="fa-solid fa-circle"></i> Pending</span>
+                        {% elif booking.booking_status == 'confirmed' %}<span class="status-badge confirmed"><i class="fa-solid fa-circle"></i> Confirmed</span>
+                        {% elif booking.booking_status == 'cancelled' %}<span class="status-badge cancelled"><i class="fa-solid fa-circle"></i> Cancelled</span>{% endif %}
+                    </td>
+                    <td>
+                        <div class="table-actions">
+                            <a href="#" class="action-link view-booking-btn" data-booking-id="{{ booking.id }}">View</a>
+                            {% if booking.booking_status == 'pending' %}<a href="#" class="action-link cancel">Cancel</a>{% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="empty-state-text">Empty state (no bookings yet)</p>
+        <div class="empty-state-card">
+            <div class="empty-icon"><i class="fa-solid fa-car"></i></div>
+            <h3>No bookings yet</h3><p>When you book a car it will show up here.</p><a href="{% url 'car_list' %}" class="btn btn-primary">Browse cars</a>
+        </div>
+        {% endif %}
+    </div>
+</main>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="booking-drawer" id="bookingDrawer">
+    <div class="drawer-header">
+        <div><h2>Booking details</h2><div class="booking-id" id="drawerBookingId">FC-...</div><span class="status-badge pending" id="drawerStatusBadge"><i class="fa-solid fa-circle"></i> Pending</span></div>
+        <button class="close-drawer-btn" id="closeDrawer"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body">
+        <img src="" alt="Car" class="drawer-car-image" id="drawerCarImage">
+        <div class="drawer-car-info"><h3 id="drawerCarName">Car Name</h3><span id="drawerCarPlate">Plate</span></div>
+        <div class="drawer-detail-row"><span class="label">Pickup</span><span class="value" id="drawerPickup">-</span></div>
+        <div class="drawer-detail-row"><span class="label">Return</span><span class="value" id="drawerReturn">-</span></div>
+        <div class="drawer-detail-row"><span class="label">Location</span><span class="value" id="drawerLocation">-</span></div>
+        <div class="drawer-detail-row drawer-total"><span class="label">Total</span><span class="value" id="drawerTotal">-</span></div>
+        <div class="drawer-timeline">
+            <h4>Status</h4>
+            <div class="timeline-item"><div class="timeline-dot green"></div><div class="timeline-content"><strong>Requested</strong><span id="drawerCreatedAt">-</span></div></div>
+            <div class="timeline-item"><div class="timeline-dot orange"></div><div class="timeline-content"><strong>Waiting for confirmation</strong><span>We reply within 2 hours</span></div></div>
+            <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-content"><strong>Confirmed</strong><span>–</span></div></div>
+        </div>
+        <div class="pickup-instructions"><h4>Pickup instructions</h4><p>Come to 14 Admiralty Way, Lekki Phase 1. Bring your licence and ID. Ask for the FAST CARS desk on the ground floor.</p></div>
+    </div>
+    <div class="drawer-footer"><button class="cancel-booking-btn">Cancel booking</button><p class="cancel-notice">Free until 26 Nov 2026, 9:00am</p></div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-brand"><a href="{% url 'home' %}" class="brand footer-logo"><span class="brand-mark">F</span><span>FAST CARS</span></a><p>Self-drive and chauffeured car rental across Lagos and Ibadan. Book online in minutes.</p></div>
+        <div class="footer-column"><h4>Company</h4><a href="{% url 'about' %}">About us</a><a href="{% url 'terms' %}">Terms of use</a><a href="#">Privacy policy</a><a href="#">FAQs</a></div>
+        <div class="footer-column"><h4>Rent</h4><a href="{% url 'car_list' %}">Our cars</a><a href="#how-it-works">How it works</a><a href="{% url 'testimonials' %}">Testimonials</a><a href="{% url 'my_bookings' %}">My bookings</a></div>
+        <div class="footer-column"><h4>Contact</h4><span>14 Admiralty Way, Lekki, Lagos</span><a href="tel:+2348035550142">+234 803 555 0142</a><a href="mailto:hello@fastcars.ng">hello@fastcars.ng</a><span>Mon–Sat, 7am – 9pm</span></div>
+        <div class="footer-newsletter"><h4>Get weekend deals</h4><p>One email a week. Unsubscribe any time.</p><form id="newsletterForm" class="newsletter-form">{% csrf_token %}<input type="email" name="email" placeholder="you@email.com" required><button type="submit" class="btn btn-primary">Subscribe</button></form></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 FAST CARS Ltd. All rights reserved.</span><a href="/admin/">Admin login</a></div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // User Dropdown
+        const trigger = document.getElementById('userMenuTrigger');
+        const dropdown = document.getElementById('userDropdown');
+        const userMenu = document.getElementById('userMenu');
+        if (trigger && dropdown) {
+            trigger.addEventListener('click', function (e) { e.stopPropagation(); dropdown.classList.toggle('open'); });
+            document.addEventListener('click', function (e) { if (!userMenu.contains(e.target)) dropdown.classList.remove('open'); });
+        }
+        // Booking Drawer
+        const overlay = document.getElementById('drawerOverlay');
+        const drawer = document.getElementById('bookingDrawer');
+        const closeBtn = document.getElementById('closeDrawer');
+        function openDrawer() { overlay.classList.add('active'); drawer.classList.add('active'); }
+        function closeDrawer() { overlay.classList.remove('active'); drawer.classList.remove('active'); }
+        document.querySelectorAll('.view-booking-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const bookingId = this.getAttribute('data-booking-id');
+                fetch(`/api/booking/${bookingId}/`).then(res => res.json()).then(data => {
+                    if (data.ok) {
+                        const b = data.booking;
+                        document.getElementById('drawerBookingId').textContent = `FC-${b.id}`;
+                        document.getElementById('drawerCarImage').src = b.car_image || 'https://via.placeholder.com/400x200?text=No+Image';
+                        document.getElementById('drawerCarName').textContent = b.car_name;
+                        document.getElementById('drawerCarPlate').textContent = b.car_plate;
+                        document.getElementById('drawerPickup').textContent = b.pickup;
+                        document.getElementById('drawerReturn').textContent = b.return;
+                        document.getElementById('drawerLocation').textContent = b.location;
+                        document.getElementById('drawerTotal').textContent = b.total;
+                        document.getElementById('drawerCreatedAt').textContent = b.created_at;
+                        const badge = document.getElementById('drawerStatusBadge');
+                        badge.textContent = b.status; badge.className = 'status-badge ' + b.status_raw;
+                        openDrawer();
+                    }
+                });
+            });
+        });
+        if(closeBtn) closeBtn.addEventListener('click', closeDrawer);
+        if(overlay) overlay.addEventListener('click', closeDrawer);
+    });
+</script>
+</body>
+</html>

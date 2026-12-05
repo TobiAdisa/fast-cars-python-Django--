@@ -8,7 +8,6 @@ from decimal import Decimal
 from django.conf import settings
 
 
-
 class CustomUserManager(BaseUserManager):
 
     def create_user(self, email, password=None, **extra_fields):
@@ -82,6 +81,28 @@ class Users(AbstractUser):
         null=True,
         blank=True
     )
+
+    # --- NEW FIELDS FOR PROFILE PAGE ---
+    date_of_birth = models.DateField(
+        null=True,
+        blank=True
+    )
+    address = models.CharField(
+        max_length=255,
+        null=True,
+        blank=True
+    )
+    city = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+    drivers_licence = models.CharField(
+        max_length=50,
+        null=True,
+        blank=True
+    )
+    # -----------------------------------
 
     # Custom manager
     objects = CustomUserManager()
@@ -401,12 +422,12 @@ class Booking(models.Model):
         ]
     def calculate_rental_days(self):
         if not self.pickup_datetime or not self.dropoff_datetime:
-           return 0
+            return 0
 
         return (
-            self.dropoff_datetime.date()
-            - self.pickup_datetime.date()
-              ).days + 1
+                self.dropoff_datetime.date()
+                - self.pickup_datetime.date()
+        ).days + 1
 
     def calculate_booking_total(self):
         rental_days = self.calculate_rental_days()
@@ -419,15 +440,15 @@ class Booking(models.Model):
         chauffeur_cost = Decimal("0.00")
 
         if self.chauffeur_required:
-           chauffeur_cost = (
-                self.chauffeur_daily_rate * rental_days
-           )
+            chauffeur_cost = (
+                    self.chauffeur_daily_rate * rental_days
+            )
 
         self.rental_days = rental_days
         self.subtotal = vehicle_cost + chauffeur_cost
 
         self.vat_amount = (
-            self.subtotal * self.vat_rate / Decimal("100")
+                self.subtotal * self.vat_rate / Decimal("100")
         ).quantize(Decimal("0.01"))
 
         self.total_amount = self.subtotal + self.vat_amount
@@ -455,22 +476,22 @@ class Booking(models.Model):
                     })
 
                 overlapping_bookings = Booking.objects.filter(
-                     vehicle_id=self.vehicle_id,
-                     booking_status=Booking.BookingStatus.CONFIRMED,
-                     pickup_datetime__date__lte=self.dropoff_datetime.date(),
-                     dropoff_datetime__date__gte=self.pickup_datetime.date(),
+                    vehicle_id=self.vehicle_id,
+                    booking_status=Booking.BookingStatus.CONFIRMED,
+                    pickup_datetime__date__lte=self.dropoff_datetime.date(),
+                    dropoff_datetime__date__gte=self.pickup_datetime.date(),
                 )
 
                 if self.pk:
                     overlapping_bookings = overlapping_bookings.exclude(
-                         pk=self.pk
+                        pk=self.pk
                     )
 
                 if overlapping_bookings.exists():
-                     raise ValidationError(
-                         "This vehicle already has a confirmed booking "
-                         "during the selected rental dates."
-                      )
+                    raise ValidationError(
+                        "This vehicle already has a confirmed booking "
+                        "during the selected rental dates."
+                    )
 
 # Booking internal notes
 class BookingNote(models.Model):
