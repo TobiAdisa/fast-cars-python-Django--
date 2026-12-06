@@ -1,5 +1,5 @@
-
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,7 +23,6 @@
 
 <body>
 
-<!-- NAVIGATION -->
 
 <header class="site-header">
     <div class="nav-container">
@@ -60,7 +59,6 @@
 
 <main class="cars-page">
 
-    <!-- INTRODUCTION -->
 
     <section class="cars-intro section-container">
 
@@ -80,12 +78,10 @@
     </section>
 
 
-    <!-- CATALOGUE -->
 
     <section class="cars-layout section-container">
 
 
-        <!-- FILTER SIDEBAR -->
 
         <aside class="filters-panel">
 
@@ -104,7 +100,6 @@
                 </div>
 
 
-                <!-- SEARCH -->
 
                 <div class="filter-section search-filter">
 
@@ -126,7 +121,6 @@
                 </div>
 
 
-                <!-- CATEGORY -->
 
                 <fieldset class="filter-section">
 
@@ -161,7 +155,6 @@
                 </fieldset>
 
 
-                <!-- BRAND -->
 
                 <fieldset class="filter-section">
 
@@ -196,7 +189,6 @@
                 </fieldset>
 
 
-                <!-- FUEL TYPE -->
 
                 <fieldset class="filter-section">
 
@@ -231,7 +223,6 @@
                 </fieldset>
 
 
-                <!-- PRICE RANGE -->
 
                 <div class="filter-section price-filter">
 
@@ -278,7 +269,6 @@
                 </div>
 
 
-                <!-- SORT VALUE PRESERVED WHEN FILTERING -->
 
                 <input type="hidden" name="sort" value="{{ sort }}">
 
@@ -292,12 +282,9 @@
         </aside>
 
 
-        <!-- VEHICLE RESULTS -->
 
         <div class="cars-content">
 
-
-            <!-- TOOLBAR -->
 
             <div class="results-toolbar">
 
@@ -338,7 +325,6 @@
             </div>
 
 
-            <!-- DATABASE VEHICLE CARDS -->
 
             {% if cars %}
 
@@ -469,7 +455,6 @@
 </main>
 
 
-<!-- FOOTER -->
 
 <footer class="site-footer">
 
@@ -524,9 +509,11 @@
 
             <form class="newsletter-form" id="newsletterForm">
 
+                {% csrf_token %}
+
                 <input
                         type="email"
-                        id="newsletterEmail"
+                        id="newsletterEmail" name="email"
                         placeholder="you@email.com"
                         aria-label="Your email address"
                         required>
@@ -554,6 +541,7 @@
 </footer>
 
 
+<script src="{% static 'core/js/newsletter.js' %}"></script>
 <script src="{% static 'core/js/cars.js' %}"></script>
 
 </body>

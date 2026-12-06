@@ -18,16 +18,13 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Shared styles -->
     <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
 
-    <!-- 404 styles -->
     <link rel="stylesheet" href="{% static 'core/css/404.css' %}">
 </head>
 
 <body>
 
-<!-- ================= NAVIGATION ================= -->
 
 <header class="site-header">
 
@@ -84,14 +81,11 @@
 </header>
 
 
-<!-- ================= 404 CONTENT ================= -->
-
 <main class="not-found-page">
 
     <section class="not-found-stage">
 
 
-        <!-- Road illustration -->
 
         <div class="road-markings" aria-hidden="true"></div>
 
@@ -139,7 +133,6 @@
 </main>
 
 
-<!-- ================= FOOTER ================= -->
 
 <footer class="site-footer">
 
@@ -221,9 +214,11 @@
 
             <form class="newsletter-form" id="newsletterForm">
 
+                {% csrf_token %}
+
                 <input
                         type="email"
-                        id="newsletterEmail"
+                        id="newsletterEmail" name="email"
                         placeholder="you@email.com"
                         aria-label="Your email address"
                         required>
@@ -255,6 +250,7 @@
 </footer>
 
 
+<script src="{% static 'core/js/newsletter.js' %}"></script>
 <script src="{% static 'core/js/404.js' %}"></script>
 
 </body>

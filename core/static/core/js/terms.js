@@ -1,9 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // MOBILE NAVIGATION
-    // =====================================
 
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
@@ -40,9 +37,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // =====================================
-    // FAQ ACCORDIONS
-    // =====================================
 
     const faqItems = document.querySelectorAll(".faq-item");
 
@@ -69,9 +63,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // =====================================
-    // TERMS SIDEBAR NAVIGATION
-    // =====================================
 
     const navigationLinks =
         document.querySelectorAll(".terms-nav-link");
@@ -95,7 +86,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // Highlight the current section while scrolling.
 
     if ("IntersectionObserver" in window) {
 
@@ -135,35 +125,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         termsSections.forEach(function (section) {
             observer.observe(section);
-        });
-
-    }
-
-
-    // =====================================
-    // NEWSLETTER FORM
-    // =====================================
-
-    const newsletterForm =
-        document.getElementById("newsletterForm");
-
-    const newsletterMessage =
-        document.getElementById("newsletterMessage");
-
-
-    if (newsletterForm && newsletterMessage) {
-
-        newsletterForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            if (!newsletterForm.reportValidity()) {
-                return;
-            }
-
-            newsletterMessage.textContent =
-                "Newsletter delivery will be connected during email integration.";
-
         });
 
     }

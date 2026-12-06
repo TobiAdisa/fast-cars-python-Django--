@@ -28,7 +28,6 @@
 
 <body>
 
-<!-- ================= NAVIGATION ================= -->
 
 <header class="site-header">
 
@@ -76,7 +75,6 @@
 
 <main class="terms-page">
 
-    <!-- ================= PAGE INTRO ================= -->
 
     <section class="terms-intro section-container">
 
@@ -99,12 +97,10 @@
     </section>
 
 
-    <!-- ================= TERMS CONTENT ================= -->
 
     <section class="terms-layout section-container">
 
 
-        <!-- LEFT: PAGE NAVIGATION -->
 
         <aside class="terms-sidebar">
 
@@ -141,12 +137,10 @@
         </aside>
 
 
-        <!-- RIGHT: MAIN CONTENT -->
 
         <div class="terms-main">
 
 
-            <!-- TERMS CARD -->
 
             <article class="terms-card">
                 {% if page and page.content %}
@@ -245,9 +239,11 @@
 
             <form class="newsletter-form" id="newsletterForm">
 
+                {% csrf_token %}
+
                 <input
                         type="email"
-                        id="newsletterEmail"
+                        id="newsletterEmail" name="email"
                         placeholder="you@email.com"
                         aria-label="Your email address"
                         required>
@@ -279,6 +275,7 @@
 </footer>
 
 
+<script src="{% static 'core/js/newsletter.js' %}"></script>
 <script src="{% static 'core/js/terms.js' %}"></script>
 
 </body>

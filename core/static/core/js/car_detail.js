@@ -1,10 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // =====================================
-    // MOBILE NAVIGATION
-    // =====================================
-
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
 
@@ -37,11 +33,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     }
-
-
-    // =====================================
-    // VEHICLE IMAGE GALLERY
-    // =====================================
 
     const mainImage = document.getElementById("mainCarImage");
 
@@ -76,10 +67,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
-
-    // =====================================
-    // VEHICLE PRICING
-    // =====================================
 
     const bookingPanel = document.querySelector(".booking-panel");
 
@@ -123,10 +110,6 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("availabilityMessage");
 
 
-    // =====================================
-    // CURRENCY FORMAT
-    // =====================================
-
     function formatNaira(amount) {
 
         return new Intl.NumberFormat("en-NG", {
@@ -137,10 +120,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
-    // =====================================
-    // LOCAL DATE FORMAT
-    // =====================================
 
     function localDate(date) {
 
@@ -165,10 +144,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // =====================================
-    // RENTAL DURATION
-    // =====================================
-
     function getRentalDays() {
 
         if (!pickupDate?.value || !returnDate?.value) {
@@ -189,10 +164,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
-    // =====================================
-    // UPDATE RENTAL ESTIMATE
-    // =====================================
 
     function updateSummary() {
 
@@ -254,8 +225,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Status message
-
         if (!availabilityMessage) {
             return;
         }
@@ -299,10 +268,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
-    // =====================================
-    // DATE EVENT LISTENERS
-    // =====================================
 
     if (pickupDate && returnDate) {
 
@@ -351,10 +316,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // =====================================
-    // BOOKING FORM
-    // =====================================
-
     const bookingForm =
         document.getElementById("detailBookingForm");
 
@@ -379,12 +340,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
-            /*
-             * This form calculates a rental estimate only.
-             * Booking submission will be connected to the
-             * existing booking model and authentication flow.
-             */
-
             alert(
                 "Your estimated rental cost is " +
                 rentalTotal.textContent +
@@ -396,36 +351,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // =====================================
-    // NEWSLETTER INTERFACE
-    // =====================================
-
-    const newsletterForm =
-        document.getElementById("newsletterForm");
-
-    const newsletterMessage =
-        document.getElementById("newsletterMessage");
-
-
-    if (newsletterForm && newsletterMessage) {
-
-        newsletterForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            if (!newsletterForm.reportValidity()) {
-                return;
-            }
-
-            newsletterMessage.textContent =
-                "Newsletter delivery will be connected during email integration.";
-
-        });
-
-    }
-
-
-    // Initial calculation
     updateSummary();
 
 });

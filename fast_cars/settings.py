@@ -20,17 +20,18 @@ env = environ.Env(
 # Load .env file
 environ.Env.read_env(BASE_DIR / '.env')
 
-# Retrieve environment variables
 SECRET_KEY = env("SECRET_KEY")
+
 # Cloudinary configuration
 import cloudinary
 
 cloudinary.config(
-    cloud_name=env("CLOUDINARY_CLOUD_NAME"),
-    api_key=env("CLOUDINARY_API_KEY"),
-    api_secret=env("CLOUDINARY_API_SECRET"),
+    cloud_name=env("CLOUDINARY_CLOUD_NAME", default=""),
+    api_key=env("CLOUDINARY_API_KEY", default=""),
+    api_secret=env("CLOUDINARY_API_SECRET", default=""),
     secure=True,
 )
+
 DEBUG = env.bool("DEBUG", default=True)
 
 ALLOWED_HOSTS = [

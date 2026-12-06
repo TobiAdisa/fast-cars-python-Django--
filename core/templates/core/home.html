@@ -9,23 +9,19 @@
 
     <title>FAST CARS | Rent the Right Car</title>
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Icons -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
-    <!-- Home CSS -->
     <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
 </head>
 
 <body>
 
-<!-- ================= NAVIGATION ================= -->
 
 <header class="site-header">
     <div class="nav-container">
@@ -46,7 +42,7 @@
             <a href="/" class="active">Home</a>
             <a href="/cars/">Our cars</a>
             <a href="#how-it-works">How it works</a>
-            <a href="#testimonials">Testimonials</a>
+            <a href="/testimonials/">Testimonials</a>
             <a href="/about/">About</a>
             <a href="/contact/">Contact</a>
         </nav>
@@ -64,7 +60,6 @@
 
 <main>
 
-    <!-- ================= HERO SECTION ================= -->
 
     <section class="hero-section">
         <div class="hero-container">
@@ -100,10 +95,12 @@
 
                 <div class="hero-stats">
 
+                    {% if review_total %}
                     <div class="stat">
-                        <strong>4.8/5</strong>
-                        <span>2,100+ reviews</span>
+                        <strong>{{ review_average }}/5</strong>
+                        <span>{{ review_total }} review{{ review_total|pluralize }}</span>
                     </div>
+                    {% endif %}
 
                     <div class="stat">
                         <strong>24/7</strong>
@@ -138,8 +135,6 @@
         </div>
     </section>
 
-
-    <!-- ================= CAR SEARCH FORM ================= -->
 
     <section class="booking-search-section">
 
@@ -224,7 +219,6 @@
     </section>
 
 
-    <!-- ================= FEATURED CARS ================= -->
 
     <section class="featured-section section-container">
 
@@ -381,7 +375,6 @@
     </section>
 
 
-    <!-- ================= HOW IT WORKS ================= -->
 
     <section class="how-section" id="how-it-works">
 
@@ -428,7 +421,6 @@
     </section>
 
 
-    <!-- ================= TESTIMONIALS ================= -->
 
     <section class="testimonials-section section-container"
              id="testimonials">
@@ -442,64 +434,45 @@
 
         <div class="testimonials-grid">
 
+            {% for review in home_testimonials %}
+
             <article class="testimonial-card">
 
-                <div class="stars">★★★★★</div>
+                <div class="stars" aria-label="{{ review.rating }} out of 5 stars">
+                    {% for i in "12345" %}{% if forloop.counter <= review.rating %}★{% else %}☆{% endif %}{% endfor %}
+                </div>
 
                 <p>
-                    "Booked a Hiace for my sister's wedding on
-                    Wednesday night and it was confirmed by
-                    Thursday morning. Driver was early."
+                    “{{ review.comment|truncatewords:40 }}”
                 </p>
 
                 <div class="review-author">
-                    <strong>Tunde Bakare</strong>
-                    <span>Ikeja, Lagos</span>
+                    <strong>{{ review.author_name }}</strong>
+                    <span>{{ review.created_at|date:"j M Y" }}</span>
                 </div>
 
             </article>
 
+            {% empty %}
 
-            <article class="testimonial-card">
+            <p>No reviews yet. Be the first to share your experience.</p>
 
-                <div class="stars">★★★★★</div>
-
-                <p>
-                    "The price on the site was the price I paid.
-                    No surprise fees at pickup, which is rare in Lagos."
-                </p>
-
-                <div class="review-author">
-                    <strong>Chiamaka Eze</strong>
-                    <span>Lekki, Lagos</span>
-                </div>
-
-            </article>
-
-
-            <article class="testimonial-card">
-
-                <div class="stars">★★★★★</div>
-
-                <p>
-                    "I rent the Corolla every month for work trips
-                    to Ibadan. Booking history makes my expense
-                    claims easy."
-                </p>
-
-                <div class="review-author">
-                    <strong>Ibrahim Musa</strong>
-                    <span>Bodija, Ibadan</span>
-                </div>
-
-            </article>
+            {% endfor %}
 
         </div>
+
+        {% if home_testimonials %}
+        <div class="view-all-wrapper">
+            <a href="/testimonials/" class="btn btn-outline">
+                Read all reviews
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+        {% endif %}
 
     </section>
 
 
-    <!-- ================= REGISTER BANNER ================= -->
 
     <section class="register-banner section-container">
 
@@ -520,8 +493,6 @@
 
 </main>
 
-
-<!-- ================= FOOTER ================= -->
 
 <footer class="site-footer">
 
@@ -580,9 +551,12 @@
 
             <form id="newsletterForm" class="newsletter-form">
 
+                {% csrf_token %}
+
                 <input
                         type="email"
                         id="newsletterEmail"
+                        name="email"
                         placeholder="you@email.com"
                         aria-label="Your email address"
                         required>
@@ -613,9 +587,8 @@
 </footer>
 
 
-<!-- Home JS -->
+<script src="{% static 'core/js/newsletter.js' %}"></script>
 <script src="{% static 'core/js/home.js' %}"></script>
 
 </body>
 </html>
-
