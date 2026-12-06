@@ -40,7 +40,14 @@
                     <a href="{% url 'change_password' %}" class="dropdown-item"><i class="fa-solid fa-lock"></i> Change password</a>
                     <a href="{% url 'my_reviews' %}" class="dropdown-item"><i class="fa-regular fa-star"></i> My reviews</a>
                     <div class="dropdown-divider"></div>
-                    <a href="{% url 'logout' %}" class="dropdown-item logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</a>
+
+                    <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="dropdown-item logout">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+                        </button>
+                    </form>
+
                 </div>
             </div>
         </div>
