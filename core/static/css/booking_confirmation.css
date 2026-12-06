@@ -1,0 +1,37 @@
+.confirmation-main { background-color: #f8f7f4; padding: 60px 20px; min-height: calc(100vh - 200px); display: flex; justify-content: center; }
+.confirmation-container { width: 100%; max-width: 680px; }
+.confirmation-card { background: #ffffff; border-radius: 12px; padding: 40px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05); border: 1px solid #e5e5e5; }
+.confirmation-header { text-align: center; margin-bottom: 30px; }
+.success-icon { width: 56px; height: 56px; background-color: #e6f4ea; color: #1e8e3e; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 15px auto; }
+.confirmation-header h1 { font-family: 'Barlow', sans-serif; font-size: 28px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+.confirmation-header p { font-family: 'Barlow', sans-serif; font-size: 15px; color: #555; }
+.details-box { background-color: #f4f3ef; border-radius: 8px; padding: 24px; margin-bottom: 30px; font-family: 'Barlow', sans-serif; }
+.details-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.booking-id .label { display: block; font-size: 12px; color: #777; margin-bottom: 4px; }
+.booking-id strong { font-size: 16px; color: #1a1a1a; }
+.status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.status-badge.pending { background-color: #fff3cd; color: #856404; }
+.status-badge.pending i { font-size: 8px; }
+.car-info-row { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-top: 1px solid #e0ded8; border-bottom: 1px solid #e0ded8; margin-bottom: 20px; }
+.car-info-row img { width: 80px; height: 50px; object-fit: cover; border-radius: 6px; }
+.car-info-row h3 { font-size: 16px; font-weight: 600; margin: 0 0 4px 0; color: #1a1a1a; }
+.car-info-row p { font-size: 13px; color: #666; margin: 0; }
+.trip-details { display: flex; flex-direction: column; gap: 12px; }
+.detail-row { display: flex; justify-content: space-between; font-size: 14px; }
+.detail-row .label { color: #666; }
+.detail-row .value { color: #1a1a1a; font-weight: 500; text-align: right; }
+.details-divider { border: none; border-top: 1px solid #e0ded8; margin: 20px 0; }
+.total-row .label { font-weight: 600; color: #1a1a1a; }
+.total-amount { font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; color: #1a1a1a; }
+.action-buttons { display: flex; gap: 15px; justify-content: center; margin-bottom: 30px; }
+.action-buttons .btn { padding: 12px 24px; font-size: 15px; text-align: center; border-radius: 6px; font-weight: 600; text-decoration: none; font-family: 'Barlow', sans-serif; }
+.action-buttons .btn-dark { background-color: #1a1a1a; color: #fff; border: 1px solid #1a1a1a; }
+.action-buttons .btn-outline { background-color: transparent; color: #1a1a1a; border: 1px solid #ccc; }
+.action-buttons .btn-outline:hover { background-color: #f0f0f0; }
+.main-divider { border: none; border-top: 1px solid #e5e5e5; margin: 30px 0; }
+.next-steps h3 { font-family: 'Barlow', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 20px; color: #1a1a1a; }
+.step-item { display: flex; gap: 15px; margin-bottom: 20px; }
+.step-num { width: 28px; height: 28px; background-color: #fdf0c8; color: #b58b00; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.step-item strong { display: block; font-family: 'Barlow', sans-serif; font-size: 15px; color: #1a1a1a; margin-bottom: 4px; }
+.step-item p { font-family: 'Barlow', sans-serif; font-size: 14px; color: #666; margin: 0; line-height: 1.4; }
+@media (max-width: 600px) { .confirmation-card { padding: 24px; } .action-buttons { flex-direction: column; } .detail-row { flex-direction: column; gap: 4px; } .detail-row .value { text-align: left; } }

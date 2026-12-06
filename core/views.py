@@ -1,12 +1,16 @@
 from decimal import Decimal, InvalidOperation
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.db.models import Avg, Count, Q, Min, Max
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-
 from django.utils import timezone
+from django.contrib import messages
+from django.contrib.auth import get_user_model, authenticate, login
+from django.contrib.auth.hashers import make_password, check_password
+from django.contrib.auth.password_validation import validate_password
+from django.contrib.auth.decorators import login_required
 
 from .models import (
     Vehicle,
@@ -16,27 +20,24 @@ from .models import (
     ContactQuery,
     QueryMessage,
     Subscriber,
+    Booking,
     Showcase,
     ContactInfo,
 )
+
+User = get_user_model()
 
 
 def get_image_urls(images):
     """
     Converts the vehicle's JSON images column into
     a list of image URLs.
-
-    Supports a list of URL strings or image dictionaries.
     """
-
     if not images:
         return []
 
     if isinstance(images, dict):
-        images = images.get(
-            'images',
-            images.get('gallery', [images])
-        )
+        images = images.get('images', images.get('gallery', [images]))
 
     if isinstance(images, str):
         images = [images]
@@ -47,19 +48,15 @@ def get_image_urls(images):
     image_urls = []
 
     for image in images:
-
         if isinstance(image, str) and image.strip():
             image_urls.append(image)
-
         elif isinstance(image, dict):
-
             image_url = (
                     image.get('url')
                     or image.get('image_url')
                     or image.get('image')
                     or image.get('src')
             )
-
             if isinstance(image_url, str) and image_url.strip():
                 image_urls.append(image_url)
 
@@ -70,7 +67,6 @@ def get_feature_list(features):
     """
     Normalises the JSON features column for display.
     """
-
     if not features:
         return []
 
@@ -78,37 +74,28 @@ def get_feature_list(features):
         return [features]
 
     if isinstance(features, dict):
-        return [
-            str(value)
-            for value in features.values()
-            if value
-        ]
+        return [str(value) for value in features.values() if value]
 
     if isinstance(features, list):
         result = []
-
         for feature in features:
-
             if isinstance(feature, str):
                 result.append(feature)
-
             elif isinstance(feature, dict):
                 name = (
                         feature.get('name')
                         or feature.get('title')
                         or feature.get('label')
                 )
-
                 if name:
                     result.append(str(name))
-
         return result
 
     return []
 
 
 def home(request):
-
+    # 1. Fetch featured cars
     featured = list(
         Vehicle.objects.filter(
             is_active=True,
@@ -120,13 +107,9 @@ def home(request):
     )
 
     for car in featured:
-        car.display_image = (
-                get_image_urls(car.images) or [None]
-        )[0]
+        car.display_image = (get_image_urls(car.images) or [None])[0]
 
-    featured_category_ids = {
-        car.category_id for car in featured
-    }
+    featured_category_ids = {car.category_id for car in featured}
 
     featured_categories = VehicleCategory.objects.filter(
         id__in=featured_category_ids,
@@ -137,8 +120,7 @@ def home(request):
         is_active=True
     ).order_by('name')
 
-    # Testimonials shown on the homepage come from the database:
-    # only approved (active) ones, newest first, limited to three.
+    # 2. Fetch Testimonials
     approved = Testimonial.objects.filter(
         status=TESTIMONIAL_VISIBLE_STATUS
     )
@@ -160,6 +142,14 @@ def home(request):
 
     review_total = stats['total'] or 0
 
+    # 3. Fetch Pending Booking for the logged-in user
+    pending_booking = None
+    if request.user.is_authenticated:
+        pending_booking = Booking.objects.filter(
+            user=request.user,
+            booking_status=Booking.BookingStatus.PENDING
+        ).order_by('-created_at').first()
+
     return render(request, 'core/home.html', {
         'featured_cars': featured,
         'featured_categories': featured_categories,
@@ -169,11 +159,11 @@ def home(request):
         'review_average': (
             round(stats['average'], 1) if review_total else None
         ),
+        'pending_booking': pending_booking,
     })
 
 
 def car_list(request):
-
     all_cars = Vehicle.objects.filter(
         is_active=True,
         is_published=True,
@@ -184,7 +174,6 @@ def car_list(request):
 
     # SEARCH
     search_query = request.GET.get('q', '').strip()
-
     if search_query:
         cars = cars.filter(
             Q(model_name__icontains=search_query)
@@ -194,44 +183,26 @@ def car_list(request):
 
     # CATEGORY FILTER
     selected_categories = request.GET.getlist('category')
-
-    selected_categories = [
-        value for value in selected_categories
-        if value.isdigit()
-    ]
-
+    selected_categories = [value for value in selected_categories if value.isdigit()]
     if selected_categories:
-        cars = cars.filter(
-            category_id__in=selected_categories
-        )
+        cars = cars.filter(category_id__in=selected_categories)
 
     # BRAND FILTER
     selected_brands = request.GET.getlist('brand')
-
-    selected_brands = [
-        value for value in selected_brands
-        if value.isdigit()
-    ]
-
+    selected_brands = [value for value in selected_brands if value.isdigit()]
     if selected_brands:
-        cars = cars.filter(
-            brand_id__in=selected_brands
-        )
+        cars = cars.filter(brand_id__in=selected_brands)
 
     # FUEL FILTER
     selected_fuels = request.GET.getlist('fuel')
-
     if selected_fuels:
-        cars = cars.filter(
-            fuel_type__in=selected_fuels
-        )
+        cars = cars.filter(fuel_type__in=selected_fuels)
 
     # PRICE RANGE
     price_data = all_cars.aggregate(
         minimum=Min('daily_rate'),
         maximum=Max('daily_rate')
     )
-
     price_floor = int(price_data['minimum'] or 0)
     price_ceiling = int(price_data['maximum'] or 500000)
 
@@ -247,64 +218,44 @@ def car_list(request):
     try:
         if min_price_value:
             min_price = Decimal(min_price_value)
-
             if min_price >= 0:
                 cars = cars.filter(daily_rate__gte=min_price)
             else:
                 min_price = None
-
     except (InvalidOperation, ValueError):
         min_price = None
 
     try:
         if max_price_value:
             max_price = Decimal(max_price_value)
-
             if max_price >= 0:
                 cars = cars.filter(daily_rate__lte=max_price)
             else:
                 max_price = None
-
     except (InvalidOperation, ValueError):
         max_price = None
 
-    slider_min = (
-        int(min_price) if min_price is not None else price_floor
-    )
-
-    slider_max = (
-        int(max_price) if max_price is not None else price_ceiling
-    )
+    slider_min = int(min_price) if min_price is not None else price_floor
+    slider_max = int(max_price) if max_price is not None else price_ceiling
 
     # SORTING
     sort = request.GET.get('sort', 'price-low')
-
     if sort == 'price-high':
         cars = cars.order_by('-daily_rate')
-
     elif sort == 'name':
         cars = cars.order_by('brand__name', 'model_name')
-
     else:
         sort = 'price-low'
         cars = cars.order_by('daily_rate')
 
     # LOAD VEHICLES AND PREPARE THEIR IMAGES
     cars = list(cars)
-
     for car in cars:
-        car.display_image = (
-                get_image_urls(car.images) or [None]
-        )[0]
+        car.display_image = (get_image_urls(car.images) or [None])[0]
 
     # ACTIVE BRANDS AND CATEGORIES
-    brands = VehicleBrand.objects.filter(
-        is_active=True
-    ).order_by('name')
-
-    categories = VehicleCategory.objects.filter(
-        is_active=True
-    ).order_by('name')
+    brands = VehicleBrand.objects.filter(is_active=True).order_by('name')
+    categories = VehicleCategory.objects.filter(is_active=True).order_by('name')
 
     # AVAILABLE FUEL TYPES
     fuel_types = (
@@ -319,30 +270,22 @@ def car_list(request):
         'brands': brands,
         'categories': categories,
         'fuel_types': fuel_types,
-
         'search_query': search_query,
         'selected_categories': selected_categories,
         'selected_brands': selected_brands,
         'selected_fuels': selected_fuels,
-
         'price_floor': price_floor,
         'price_ceiling': price_ceiling,
         'slider_min': slider_min,
         'slider_max': slider_max,
-
         'sort': sort,
         'total_cars': len(cars),
     }
 
-    return render(
-        request,
-        'core/cars.html',
-        context
-    )
+    return render(request, 'core/cars.html', context)
 
 
 def car_detail(request, car_id):
-
     car = get_object_or_404(
         Vehicle.objects.select_related('brand', 'category'),
         id=car_id,
@@ -352,7 +295,6 @@ def car_detail(request, car_id):
     )
 
     gallery_images = get_image_urls(car.images)
-
     features = get_feature_list(car.features)
 
     context = {
@@ -361,11 +303,7 @@ def car_detail(request, car_id):
         'car_features': features,
     }
 
-    return render(
-        request,
-        'core/car_detail.html',
-        context
-    )
+    return render(request, 'core/car_detail.html', context)
 
 
 def contact(request):
@@ -380,65 +318,35 @@ def contact(request):
 
 @require_POST
 def contact_submit(request):
-
     name = request.POST.get('full_name', '').strip()
     email = request.POST.get('email', '').strip()
     phone = request.POST.get('phone', '').strip()
     subject = request.POST.get('subject', '').strip()
     message = request.POST.get('message', '').strip()
 
-    # Check required fields
     if not name or not email or not message:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Please fill in all required fields.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Please fill in all required fields.'}, status=400)
 
-    # Validate name
     if len(name) < 2 or len(name) > 150:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Your name must be between 2 and 150 characters.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Your name must be between 2 and 150 characters.'}, status=400)
 
-    # Validate email length
     if len(email) > 254:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Email address cannot exceed 254 characters.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Email address cannot exceed 254 characters.'}, status=400)
 
-    # Validate phone
     if len(phone) > 20:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Phone number cannot exceed 20 characters.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Phone number cannot exceed 20 characters.'}, status=400)
 
-    # Validate subject
     if len(subject) > 255:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Subject cannot exceed 255 characters.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Subject cannot exceed 255 characters.'}, status=400)
 
-    # Validate email format
     try:
         validate_email(email)
     except ValidationError:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Please enter a valid email address.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Please enter a valid email address.'}, status=400)
 
-    # Validate message
     if len(message) < 10:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Your message must be at least 10 characters long.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Your message must be at least 10 characters long.'}, status=400)
 
-    # Save enquiry
     query = ContactQuery.objects.create(
         user=request.user if request.user.is_authenticated else None,
         name=name,
@@ -449,8 +357,6 @@ def contact_submit(request):
         status=ContactQuery.QueryStatus.OPEN,
     )
 
-    # Remember this conversation for the visitor so they can come back
-    # to the chat (works for guests as well as logged-in users).
     _remember_query(request, query)
 
     return JsonResponse({
@@ -469,24 +375,15 @@ SESSION_QUERY_KEY = 'contact_query_ids'
 
 def _remember_query(request, query):
     ids = list(request.session.get(SESSION_QUERY_KEY, []))
-
     if query.id not in ids:
         ids.append(query.id)
-
     request.session[SESSION_QUERY_KEY] = ids
 
 
 def _visitor_queries(request):
-    """
-    Enquiries this visitor is allowed to see: those started in this
-    browser session, plus those linked to their account if logged in.
-    """
-
     condition = Q(id__in=request.session.get(SESSION_QUERY_KEY, []))
-
     if request.user.is_authenticated:
         condition |= Q(user=request.user)
-
     return ContactQuery.objects.filter(condition)
 
 
@@ -494,40 +391,24 @@ def _serialize_message(query, *, pk, sender_type, text, created_at):
     return {
         'id': pk,
         'sender_type': sender_type,
-        'sender_name': (
-            'FAST CARS Support' if sender_type == 'admin' else 'You'
-        ),
+        'sender_name': ('FAST CARS Support' if sender_type == 'admin' else 'You'),
         'message': text,
-        'created_at': timezone.localtime(created_at).strftime(
-            '%d %b %Y, %I:%M %p'
-        ),
+        'created_at': timezone.localtime(created_at).strftime('%d %b %Y, %I:%M %p'),
     }
 
 
 def _serialize_thread(query, after_id=0):
-    """
-    The thread is the customer's first message (stored on the query
-    itself, id 0) followed by every QueryMessage.
-    """
-
     items = []
-
     if after_id < 1:
         items.append(_serialize_message(
-            query,
-            pk=0,
-            sender_type='customer',
-            text=query.initial_message,
-            created_at=query.created_at,
+            query, pk=0, sender_type='customer',
+            text=query.initial_message, created_at=query.created_at,
         ))
 
     for msg in query.messages.filter(id__gt=after_id).order_by('id'):
         items.append(_serialize_message(
-            query,
-            pk=msg.id,
-            sender_type=msg.sender_type,
-            text=msg.message,
-            created_at=msg.created_at,
+            query, pk=msg.id, sender_type=msg.sender_type,
+            text=msg.message, created_at=msg.created_at,
         ))
 
     return {
@@ -540,66 +421,41 @@ def _serialize_thread(query, after_id=0):
 
 
 def contact_conversations(request):
-    """List this visitor's enquiries."""
-
     conversations = [
         {
             'id': q.id,
             'subject': q.subject,
             'status': q.status,
             'status_label': q.get_status_display(),
-            'created_at': timezone.localtime(q.created_at).strftime(
-                '%d %b %Y'
-            ),
+            'created_at': timezone.localtime(q.created_at).strftime('%d %b %Y'),
         }
         for q in _visitor_queries(request).order_by('-created_at')
     ]
-
     return JsonResponse({'ok': True, 'conversations': conversations})
 
 
 def contact_thread(request, query_id):
-    """Messages of one enquiry; ?after=<id> returns only newer ones."""
-
     query = get_object_or_404(_visitor_queries(request), pk=query_id)
-
     try:
         after_id = int(request.GET.get('after', 0))
     except ValueError:
         after_id = 0
-
-    return JsonResponse({
-        'ok': True,
-        'thread': _serialize_thread(query, after_id),
-    })
+    return JsonResponse({'ok': True, 'thread': _serialize_thread(query, after_id)})
 
 
 @require_POST
 def contact_reply(request, query_id):
-    """The customer sends a follow-up message in the chat."""
-
     query = get_object_or_404(_visitor_queries(request), pk=query_id)
-
     text = request.POST.get('message', '').strip()
 
     if not text:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Please type a message.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Please type a message.'}, status=400)
 
     if len(text) > 2000:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Messages cannot exceed 2000 characters.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Messages cannot exceed 2000 characters.'}, status=400)
 
     if query.status == ContactQuery.QueryStatus.CLOSED:
-        return JsonResponse({
-            'ok': False,
-            'error': 'This enquiry has been closed. '
-                     'Please start a new enquiry.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'This enquiry has been closed. Please start a new enquiry.'}, status=400)
 
     message = QueryMessage.objects.create(
         contact_query=query,
@@ -608,18 +464,14 @@ def contact_reply(request, query_id):
         message=text,
     )
 
-    # A customer replying to a resolved enquiry re-opens it for the admin.
     query.status = ContactQuery.QueryStatus.OPEN
     query.save(update_fields=['status', 'updated_at'])
 
     return JsonResponse({
         'ok': True,
         'message': _serialize_message(
-            query,
-            pk=message.id,
-            sender_type='customer',
-            text=message.message,
-            created_at=message.created_at,
+            query, pk=message.id, sender_type='customer',
+            text=message.message, created_at=message.created_at,
         ),
     })
 
@@ -670,25 +522,14 @@ def faqs(request):
 
 
 
-# TODO: confirm with whoever owns testimonials which value means "approved".
 TESTIMONIAL_VISIBLE_STATUS = 'active'
 
 
 def testimonials(request):
-
-    approved = Testimonial.objects.filter(
-        status=TESTIMONIAL_VISIBLE_STATUS
-    )
-
-    # Only retrieve columns that exist in the live users table.
-    # Avoids requesting the missing username column.
+    approved = Testimonial.objects.filter(status=TESTIMONIAL_VISIBLE_STATUS)
     reviews = list(approved.values(
-        'id',
-        'rating',
-        'comment',
-        'created_at',
-        'user__first_name',
-        'user__last_name',
+        'id', 'rating', 'comment', 'created_at',
+        'user__first_name', 'user__last_name',
     ))
 
     for review in reviews:
@@ -697,21 +538,12 @@ def testimonials(request):
                                     f"{review['user__last_name'] or ''}"
                                 ).strip() or 'Customer'
 
-    stats = approved.aggregate(
-        average=Avg('rating'),
-        total=Count('id')
-    )
-
+    stats = approved.aggregate(average=Avg('rating'), total=Count('id'))
     total = stats['total'] or 0
 
     breakdown = []
-
     for star in (5, 4, 3, 2, 1):
-        count = sum(
-            1 for review in reviews
-            if review['rating'] == star
-        )
-
+        count = sum(1 for review in reviews if review['rating'] == star)
         breakdown.append({
             'star': star,
             'count': count,
@@ -728,22 +560,15 @@ def testimonials(request):
 
 @require_POST
 def subscribe(request):
-
     email = request.POST.get('email', '').strip()
 
     if len(email) > 254:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Email address cannot exceed 254 characters.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Email address cannot exceed 254 characters.'}, status=400)
 
     try:
         validate_email(email)
     except ValidationError:
-        return JsonResponse({
-            'ok': False,
-            'error': 'Please enter a valid email address.'
-        }, status=400)
+        return JsonResponse({'ok': False, 'error': 'Please enter a valid email address.'}, status=400)
 
     subscriber, created = Subscriber.objects.get_or_create(
         email=email,
@@ -755,79 +580,47 @@ def subscribe(request):
         subscriber.unsubscribed_at = None
         subscriber.save(update_fields=['is_active', 'unsubscribed_at'])
 
-    return JsonResponse({
-        'ok': True,
-        'already_subscribed': not created
-    })
+    return JsonResponse({'ok': True, 'already_subscribed': not created})
 
 
 def custom_404(request, exception):
     return render(request, 'core/404.html', status=404)
 
-from django.shortcuts import render, redirect
-from django.contrib import messages
-from django.contrib.auth import get_user_model, authenticate, login
-from django.contrib.auth.hashers import make_password
-from django.contrib.auth.password_validation import validate_password
-from django.core.exceptions import ValidationError
-from django.contrib.auth.hashers import check_password
 
-User = get_user_model()
+# ------------------------------------------------------------------
+# AUTHENTICATION
+# ------------------------------------------------------------------
 
-
-# LOGIN PAGE
 def login_page(request):
-
     if request.method == 'POST':
-
         email = request.POST.get('email', '').strip()
         password = request.POST.get('password', '')
         remember_me = request.POST.get('remember_me')
 
         if not email or not password:
-            messages.error(
-                request,
-                'Please enter your email and password.'
-            )
+            messages.error(request, 'Please enter your email and password.')
             return redirect('login')
 
-        user = authenticate(
-            request,
-            email=email,
-            password=password
-        )
+        user = authenticate(request, email=email, password=password)
 
         if user is not None:
-
             login(request, user)
-
             if remember_me:
                 request.session.set_expiry(1209600)
             else:
                 request.session.set_expiry(0)
 
-            messages.success(
-                request,
-                'Login successful! Welcome back.'
-            )
-
+            messages.success(request, 'Login successful! Welcome back.')
             return redirect('home')
 
-        messages.error(
-            request,
-            'Invalid email or password.'
-        )
-
+        messages.error(request, 'Invalid email or password.')
         return redirect('login')
 
     return render(request, 'core/login.html')
 
 
-# SIGNUP PAGE
 def signup_page(request):
-
     if request.method == 'POST':
-
         full_name = request.POST.get('full_name', '').strip()
         email = request.POST.get('email', '').strip()
         phone = request.POST.get('phone', '').strip()
@@ -837,81 +630,40 @@ def signup_page(request):
         security_answer = request.POST.get('security_answer', '').strip()
         terms = request.POST.get('terms')
 
-        # Check required fields
-        if not all([
-            full_name,
-            email,
-            phone,
-            password,
-            confirm_password,
-            security_question,
-            security_answer
-        ]):
-            messages.error(
-                request,
-                'Please complete all required fields.'
-            )
+        if not all([full_name, email, phone, password, confirm_password, security_question, security_answer]):
+            messages.error(request, 'Please complete all required fields.')
             return redirect('signup')
 
-        # Check terms and conditions
         if not terms:
-            messages.error(
-                request,
-                'Please accept the terms and conditions.'
-            )
+            messages.error(request, 'Please accept the terms and conditions.')
             return redirect('signup')
 
-        # Check password confirmation
         if password != confirm_password:
-            messages.error(
-                request,
-                'Your passwords do not match.'
-            )
+            messages.error(request, 'Your passwords do not match.')
             return redirect('signup')
 
-        # Check existing email
         if User.objects.filter(email__iexact=email).exists():
-            messages.error(
-                request,
-                'An account with this email already exists.'
-            )
+            messages.error(request, 'An account with this email already exists.')
             return redirect('signup')
 
-        # Check existing phone number
         if User.objects.filter(phone=phone).exists():
-            messages.error(
-                request,
-                'An account with this phone number already exists.'
-            )
+            messages.error(request, 'An account with this phone number already exists.')
             return redirect('signup')
 
-        # Validate security question
-        allowed_questions = [
-            'mothers_maiden',
-            'first_pet',
-            'birth_city'
-        ]
-
+        allowed_questions = ['mothers_maiden', 'first_pet', 'birth_city']
         if security_question not in allowed_questions:
-            messages.error(
-                request,
-                'Please select a valid security question.'
-            )
+            messages.error(request, 'Please select a valid security question.')
             return redirect('signup')
 
-        # Validate full name
         name_parts = full_name.split(maxsplit=1)
-
         first_name = name_parts[0]
         last_name = name_parts[1] if len(name_parts) > 1 else ''
 
-        # Validate password
         try:
             validate_password(password)
         except ValidationError as error:
             for message in error.messages:
                 messages.error(request, message)
-
             return redirect('signup')
 
         # Create user
@@ -924,93 +676,60 @@ def signup_page(request):
             security_question=security_question,
             security_answer_hash=make_password(security_answer)
         )
+        user.save()
 
-        messages.success(
-            request,
-            'Your account has been created successfully. Please log in.'
-        )
-
+        messages.success(request, 'Your account has been created successfully. Please log in.')
         return redirect('login')
 
     return render(request, 'core/signup.html')
 
 
 def forgot_verify_page(request):
-
     if request.method == 'POST':
-
         email = request.POST.get('email', '').strip()
         phone = request.POST.get('phone', '').strip()
         security_answer = request.POST.get('security_answer', '').strip()
 
         try:
-            user = User.objects.get(
-                email__iexact=email,
-                phone=phone
-            )
+            user = User.objects.get(email__iexact=email, phone=phone)
         except User.DoesNotExist:
             user = None
 
-        if (
-                user is None
-                or not user.security_answer_hash
-                or not check_password(
-            security_answer,
-            user.security_answer_hash
-        )
-        ):
-            messages.error(
-                request,
-                'The details you entered could not be verified.'
-            )
+        if (user is None or not user.security_answer_hash
+                or not check_password(security_answer, user.security_answer_hash)):
+            messages.error(request, 'The details you entered could not be verified.')
             return redirect('forgot_verify')
 
         request.session['password_reset_user_id'] = user.id
-
         return redirect('forgot_reset')
 
     return render(request, 'core/forgot_verify.html')
 
-# FORGOT PASSWORD - RESET PASSWORD
 
 def forgot_reset_page(request):
-
     user_id = request.session.get('password_reset_user_id')
 
     if not user_id:
-        messages.error(
-            request,
-            'Please verify your account before resetting your password.'
-        )
+        messages.error(request, 'Please verify your account before resetting your password.')
         return redirect('forgot_verify')
 
     try:
         user = User.objects.get(id=user_id)
     except User.DoesNotExist:
         request.session.pop('password_reset_user_id', None)
-        messages.error(
-            request,
-            'Your verification session has expired. Please try again.'
-        )
+        messages.error(request, 'Your verification session has expired. Please try again.')
         return redirect('forgot_verify')
 
     if request.method == 'POST':
-
         new_password = request.POST.get('new_password', '')
         confirm_password = request.POST.get('confirm_password', '')
 
         if not new_password or not confirm_password:
-            messages.error(
-                request,
-                'Please complete both password fields.'
-            )
+            messages.error(request, 'Please complete both password fields.')
             return redirect('forgot_reset')
 
         if new_password != confirm_password:
-            messages.error(
-                request,
-                'Your passwords do not match.'
-            )
+            messages.error(request, 'Your passwords do not match.')
             return redirect('forgot_reset')
 
         try:
@@ -1018,23 +737,229 @@ def forgot_reset_page(request):
         except ValidationError as error:
             for message in error.messages:
                 messages.error(request, message)
-
             return redirect('forgot_reset')
 
         user.set_password(new_password)
         user.save()
 
         request.session.pop('password_reset_user_id', None)
-
-        messages.success(
-            request,
-            'Your password has been updated successfully. Please log in.'
-        )
-
+        messages.success(request, 'Your password has been updated successfully. Please log in.')
         return redirect('login')
 
-    return render(
-        request,
-        'core/forgot_reset.html',
-        {'email': user.email}
+    return render(request, 'core/forgot_reset.html', {'email': user.email})
+
+
+# ------------------------------------------------------------------
+# BOOKINGS (User Side)
+# ------------------------------------------------------------------
+
+@login_required
+def booking_confirmation(request, booking_id):
+    """
+    Displays the confirmation page for a specific booking.
+    """
+    booking = get_object_or_404(
+        Booking,
+        id=booking_id,
+        user=request.user
     )
+
+    car_image = (get_image_urls(booking.vehicle.images) or [None])[0]
+
+    context = {
+        'booking': booking,
+        'car_image': car_image,
+    }
+
+    return render(request, 'core/booking_confirmation.html', context)
+
+
+@login_required
+def my_bookings(request):
+    """
+    Displays the logged-in user's bookings with filters and search.
+    """
+    bookings = Booking.objects.filter(user=request.user).select_related('vehicle', 'vehicle__brand')
+
+    # Handle Status Filter (?status=pending)
+    status_filter = request.GET.get('status', 'all')
+    if status_filter != 'all':
+        bookings = bookings.filter(booking_status=status_filter)
+
+    # Handle Search (?q=FC-123)
+    search_query = request.GET.get('q', '').strip()
+    if search_query:
+        clean_query = search_query.replace('FC-', '').replace('fc-', '')
+
+        if clean_query.isdigit():
+            bookings = bookings.filter(id=clean_query)
+        else:
+            bookings = bookings.filter(
+                Q(vehicle__model__icontains=search_query) |
+                Q(vehicle__registration_number__icontains=search_query)
+            )
+
+    # Order by newest first
+    bookings = bookings.order_by('-created_at')
+
+    context = {
+        'bookings': bookings,
+    }
+
+    return render(request, 'core/my_bookings.html', context)
+@login_required
+def booking_details_api(request, booking_id):
+    """
+    Returns booking details as JSON for the slide-out drawer.
+    """
+    booking = get_object_or_404(
+        Booking,
+        id=booking_id,
+        user=request.user
+    )
+
+    # Get the first car image
+    car_image = (get_image_urls(booking.vehicle.images) or [None])[0]
+
+    # Format the dates nicely
+    pickup_date = timezone.localtime(booking.pickup_datetime).strftime('%d %b %Y · %I:%M%p')
+    dropoff_date = timezone.localtime(booking.dropoff_datetime).strftime('%d %b %Y · %I:%M%p')
+    created_date = timezone.localtime(booking.created_at).strftime('%d %b %Y, %I:%M%p')
+
+    # Determine the timeline status
+    status = booking.booking_status
+    is_confirmed = status == 'confirmed'
+    is_cancelled = status == 'cancelled'
+
+    return JsonResponse({
+        'ok': True,
+        'booking': {
+            'id': booking.id,
+            'car_name': f"{booking.vehicle.brand.name} {booking.vehicle.model}",
+            'car_plate': booking.vehicle.registration_number,
+            'car_image': car_image or '',
+            'pickup': pickup_date,
+            'return': dropoff_date,
+            'location': booking.pickup_location,
+            'total': f"₦{booking.total_amount:,.0f}",
+            'payment_method': booking.get_payment_method_display() or 'Pay at pickup',
+            'status': booking.get_booking_status_display(),
+            'status_raw': status,
+            'created_at': created_date,
+            'is_confirmed': is_confirmed,
+            'is_cancelled': is_cancelled,
+        }
+    })
+@login_required
+def profile(request):
+    """
+    Displays and updates the user's profile.
+    """
+    user = request.user
+
+    if request.method == 'POST':
+        # Get data from the form
+        full_name = request.POST.get('full_name', '').strip()
+        phone = request.POST.get('phone', '').strip()
+        date_of_birth = request.POST.get('date_of_birth')
+        address = request.POST.get('address', '').strip()
+        city = request.POST.get('city', '').strip()
+        drivers_licence = request.POST.get('drivers_licence', '').strip()
+
+        # Update user fields
+        if full_name:
+            name_parts = full_name.split(maxsplit=1)
+            user.first_name = name_parts[0]
+            user.last_name = name_parts[1] if len(name_parts) > 1 else ''
+
+        user.phone = phone if phone else None
+        user.address = address
+        user.city = city
+        user.drivers_licence = drivers_licence
+
+        # Handle date of birth (if provided)
+        if date_of_birth:
+            user.date_of_birth = date_of_birth
+        else:
+            user.date_of_birth = None
+
+        user.save()
+
+        messages.success(request, 'Profile updated')
+        return redirect('profile')
+
+    # Fetch stats for the left card
+    bookings_count = Booking.objects.filter(user=user).count()
+    reviews_count = Testimonial.objects.filter(user=user).count()
+
+    # Calculate total days rented
+    bookings = Booking.objects.filter(user=user)
+    days_rented = sum(b.rental_days for b in bookings)
+
+    context = {
+        'bookings_count': bookings_count,
+        'reviews_count': reviews_count,
+        'days_rented': days_rented,
+    }
+
+    return render(request, 'core/profile.html', context)
+@login_required
+def change_password(request):
+    """
+    Allows the logged-in user to change their password.
+    """
+    if request.method == 'POST':
+        current_password = request.POST.get('current_password', '')
+        new_password = request.POST.get('new_password', '')
+        confirm_password = request.POST.get('confirm_password', '')
+
+        # 1. Check all fields are filled
+        if not current_password or not new_password or not confirm_password:
+            messages.error(request, 'Please fill in all fields.')
+            return redirect('change_password')
+
+        # 2. Check the current password is correct
+        if not request.user.check_password(current_password):
+            messages.error(request, 'Your current password is incorrect.')
+            return redirect('change_password')
+
+        # 3. Check new passwords match
+        if new_password != confirm_password:
+            messages.error(request, 'Your new passwords do not match.')
+            return redirect('change_password')
+
+        # 4. Validate the new password (Django's built-in rules)
+        try:
+            validate_password(new_password, request.user)
+        except ValidationError as error:
+            for message in error.messages:
+                messages.error(request, message)
+            return redirect('change_password')
+
+        # 5. Save the new password
+        request.user.set_password(new_password)
+        request.user.save()
+
+        from django.contrib.auth import update_session_auth_hash
+        update_session_auth_hash(request, request.user)
+
+        messages.success(request, 'Password updated')
+        return redirect('change_password')
+
+    return render(request, 'core/change_password.html')
+
+@login_required
+def my_reviews(request):
+    """
+    Displays the logged-in user's submitted reviews.
+    """
+    # Fetch reviews for the current user, newest first
+    reviews = Testimonial.objects.filter(
+        user=request.user
+    ).order_by('-created_at')
+
+    context = {
+        'reviews': reviews,
+    }
+
+    return render(request, 'core/my_reviews.html', context)
