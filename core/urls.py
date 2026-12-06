@@ -29,3 +29,6 @@ urlpatterns = [
     path('reset-password/', views.forgot_reset_page, name='forgot_reset'),
     path('logout/', auth_views.LogoutView.as_view(next_page='home'), name='logout'),
 ]
+    path('privacy/', views.privacy, name='privacy'),
+    path('faqs/', views.faqs, name='faqs'),
+]

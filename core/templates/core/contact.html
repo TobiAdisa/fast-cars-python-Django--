@@ -104,9 +104,18 @@
 
                     <span class="contact-card-label">Visit us</span>
 
-                    <strong>14 Admiralty Way, Lekki Phase 1, Lagos</strong>
+                    {% if contact_info %}
+                    <strong>{{ contact_info.address|linebreaksbr }}</strong>
 
+                    <p>
+                        {% if contact_info.city %}{{ contact_info.city }}{% endif %}
+                        {% if contact_info.state %}, {{ contact_info.state }}{% endif %}
+                        {% if contact_info.country %}, {{ contact_info.country }}{% endif %}
+                    </p>
+                    {% else %}
+                    <strong>14 Admiralty Way, Lekki Phase 1, Lagos</strong>
                     <p>Ibadan: 22 Ring Road, Challenge</p>
+                    {% endif %}
 
                 </article>
 
@@ -120,16 +129,23 @@
 
                     <span class="contact-card-label">Call us</span>
 
-                    <a href="tel:+2348035550142">
-                        +234 803 555 0142
+                    {% if contact_info %}
+                    <a href="tel:{{ contact_info.phone }}">
+                        {{ contact_info.phone }}
                     </a>
 
+                    {% if contact_info.alternative_phone %}
                     <p>
-                        Roadside help:
-                        <a href="tel:+2348095550199">
-                            +234 809 555 0199
+                        Alternative:
+                        <a href="tel:{{ contact_info.alternative_phone }}">
+                            {{ contact_info.alternative_phone }}
                         </a>
                     </p>
+                    {% endif %}
+                    {% else %}
+                    <a href="tel:+2348035550142">+234 803 555 0142</a>
+                    <p>Roadside help: +234 809 555 0199</p>
+                    {% endif %}
 
                 </article>
 
@@ -143,16 +159,15 @@
 
                     <span class="contact-card-label">Email us</span>
 
+                    {% if contact_info %}
+                    <a href="mailto:{{ contact_info.email }}">
+                        {{ contact_info.email }}
+                    </a>
+                    {% else %}
                     <a href="mailto:hello@fastcars.ng">
                         hello@fastcars.ng
                     </a>
-
-                    <p>
-                        Bookings:
-                        <a href="mailto:bookings@fastcars.ng">
-                            bookings@fastcars.ng
-                        </a>
-                    </p>
+                    {% endif %}
 
                 </article>
 
@@ -165,12 +180,17 @@
                     </div>
 
                     <span class="contact-card-label">
-                        Opening hours
-                    </span>
+        Opening hours
+    </span>
 
+                    {% if contact_info and contact_info.opening_hours.display %}
+                    <strong>
+                        {{ contact_info.opening_hours.display }}
+                    </strong>
+                    {% else %}
                     <strong>Mon – Sat, 7am – 9pm</strong>
-
                     <p>Sunday: 12pm – 6pm</p>
+                    {% endif %}
 
                 </article>
 

@@ -88,7 +88,7 @@
 
         </div>
 
-        <h1>Terms of use</h1>
+        <h1>{{ page.title|default:"Terms of Use" }}</h1>
 
         <p class="last-updated">
             Last updated 12 Nov 2026
@@ -143,190 +143,12 @@
 
 
             <article class="terms-card">
-
-
-
-                <section class="terms-section" id="who-can-rent">
-
-                    <h2>1. Who can rent</h2>
-
-                    <p>
-                        You must be at least 23 years old and have held
-                        a full driving licence for two years or more.
-                        Drivers under 25 pay a young driver fee of
-                        ₦5,000 per day.
-                    </p>
-
-                </section>
-
-
-
-                <section class="terms-section" id="documents">
-
-                    <h2>2. Documents you need</h2>
-
-                    <p>
-                        Bring a valid Nigerian or international driving
-                        licence, a government ID (NIN slip, passport or
-                        voter’s card) and a recent utility bill showing
-                        your address.
-                    </p>
-
-                </section>
-
-
-
-                <section class="terms-section" id="payment">
-
-                    <h2>3. Payment and deposit</h2>
-
-                    <p>
-                        You pay at pickup by card or bank transfer.
-                        We hold a refundable deposit of ₦100,000 for
-                        small and premium cars and ₦200,000 for large
-                        cars. It is released within 3 working days
-                        of return.
-                    </p>
-
-                </section>
-
-
-
-                <section class="terms-section" id="cancellations">
-
-                    <h2>4. Cancellations</h2>
-
-                    <p>
-                        Cancel for free up to 24 hours before pickup.
-                        Later cancellations are charged one day’s rental.
-                        You can cancel any pending booking from
-                        My bookings.
-                    </p>
-
-                </section>
-
-
-                <!-- 5. FUEL AND MILEAGE -->
-
-                <section class="terms-section" id="fuel">
-
-                    <h2>5. Fuel and mileage</h2>
-
-                    <p>
-                        Cars are given with a full tank and must be
-                        returned full. Each day includes 250 km;
-                        extra distance costs ₦150 per km.
-                    </p>
-
-                </section>
-
-
-                <!-- 6. DAMAGE AND INSURANCE -->
-
-                <section class="terms-section" id="damage">
-
-                    <h2>6. Damage and insurance</h2>
-
-                    <p>
-                        Every rental includes third-party and
-                        comprehensive cover. You pay the first
-                        ₦150,000 of any damage claim unless you
-                        add the damage waiver at pickup.
-                    </p>
-
-                </section>
-
-
+                {% if page and page.content %}
+                {{ page.content|safe }}
+                {% else %}
+                <p>Our terms of use will be available soon.</p>
+                {% endif %}
             </article>
-
-
-            <!-- ================= FAQ ================= -->
-
-            <section class="terms-faq">
-
-                <h2>Frequently asked questions</h2>
-
-
-                <div class="faq-list">
-
-
-                    <!-- FAQ 1 -->
-
-                    <details class="faq-item" open>
-
-                        <summary>
-                            <span>Can I pick up in Ibadan and return in Lagos?</span>
-
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </summary>
-
-                        <div class="faq-answer">
-
-                            <p>
-                                Yes. One-way rentals between our Ibadan
-                                and Lekki branches cost an extra ₦25,000.
-                                Choose both locations when you book.
-                            </p>
-
-                        </div>
-
-                    </details>
-
-
-                    <!-- FAQ 2 -->
-
-                    <details class="faq-item">
-
-                        <summary>
-                            <span>Can someone else drive the car?</span>
-
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </summary>
-
-                        <div class="faq-answer">
-                            <!-- Answer not provided in the reference PDF. -->
-                        </div>
-
-                    </details>
-
-
-                    <!-- FAQ 3 -->
-
-                    <details class="faq-item">
-
-                        <summary>
-                            <span>Do you offer chauffeur service?</span>
-
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </summary>
-
-                        <div class="faq-answer">
-                            <!-- Answer not provided in the reference PDF. -->
-                        </div>
-
-                    </details>
-
-
-                    <!-- FAQ 4 -->
-
-                    <details class="faq-item">
-
-                        <summary>
-                            <span>What happens if the car breaks down?</span>
-
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </summary>
-
-                        <div class="faq-answer">
-                            <!-- Answer not provided in the reference PDF. -->
-                        </div>
-
-                    </details>
-
-
-                </div>
-
-            </section>
 
         </div>
 

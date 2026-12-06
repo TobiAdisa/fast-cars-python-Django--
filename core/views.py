@@ -21,6 +21,8 @@ from .models import (
     QueryMessage,
     Subscriber,
     Booking,
+    Showcase,
+    ContactInfo,
 )
 
 User = get_user_model()
@@ -305,7 +307,13 @@ def car_detail(request, car_id):
 
 
 def contact(request):
-    return render(request, 'core/contact.html')
+    contact_info = ContactInfo.objects.order_by(
+        "-updated_at", "-pk"
+    ).first()
+
+    return render(request, 'core/contact.html', {
+        'contact_info': contact_info,
+    })
 
 
 @require_POST
@@ -467,9 +475,51 @@ def contact_reply(request, query_id):
         ),
     })
 
-
 def about(request):
-    return render(request, 'core/about.html')
+    page = Showcase.objects.filter(
+        content_type=Showcase.ContentType.ABOUT,
+        is_published=True
+    ).order_by("display_order", "pk").first()
+
+    return render(request, 'core/about.html', {
+        'page': page,
+    })
+
+
+def terms(request):
+    page = Showcase.objects.filter(
+        content_type=Showcase.ContentType.TERMS,
+        is_published=True
+    ).order_by("display_order", "pk").first()
+
+    return render(request, 'core/terms.html', {
+        'page': page,
+    })
+
+
+def privacy(request):
+    page = Showcase.objects.filter(
+        content_type=Showcase.ContentType.PRIVACY,
+        is_published=True
+    ).order_by("display_order", "pk").first()
+
+    return render(request, 'core/showcase_page.html', {
+        'page': page,
+        'fallback_title': 'Privacy Policy',
+    })
+
+
+def faqs(request):
+    page = Showcase.objects.filter(
+        content_type=Showcase.ContentType.FAQ,
+        is_published=True
+    ).order_by("display_order", "pk").first()
+
+    return render(request, 'core/showcase_page.html', {
+        'page': page,
+        'fallback_title': 'Frequently Asked Questions',
+    })
+
 
 
 TESTIMONIAL_VISIBLE_STATUS = 'active'
@@ -506,10 +556,6 @@ def testimonials(request):
         'average_rating': round(stats['average'], 1) if total else None,
         'breakdown': breakdown,
     })
-
-
-def terms(request):
-    return render(request, 'core/terms.html')
 
 
 @require_POST
@@ -620,8 +666,10 @@ def signup_page(request):
                 messages.error(request, message)
             return redirect('signup')
 
-        user = User(
+        # Create user
+        user = User.objects.create_user(
             email=email,
+            password=password,
             phone=phone,
             first_name=first_name,
             last_name=last_name,
