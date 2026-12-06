@@ -13,6 +13,8 @@ from .models import (
     Testimonial,
     ContactQuery,
     Subscriber,
+    Showcase,
+    ContactInfo,
 )
 
 
@@ -340,11 +342,13 @@ def car_detail(request, car_id):
 
 
 def contact(request):
-    # Business contact information remains hardcoded in contact.html.
-    # If a business contact table is connected in the future,
-    # its values can be retrieved here and passed to the template.
+    contact_info = ContactInfo.objects.order_by(
+        "-updated_at", "-pk"
+    ).first()
 
-    return render(request, 'core/contact.html')
+    return render(request, 'core/contact.html', {
+        'contact_info': contact_info,
+    })
 
 
 @require_POST
@@ -420,9 +424,51 @@ def contact_submit(request):
 
     return JsonResponse({'ok': True})
 
-
 def about(request):
-    return render(request, 'core/about.html')
+    page = Showcase.objects.filter(
+        content_type=Showcase.ContentType.ABOUT,
+        is_published=True
+    ).order_by("display_order", "pk").first()
+
+    return render(request, 'core/about.html', {
+        'page': page,
+    })
+
+
+def terms(request):
+    page = Showcase.objects.filter(
+        content_type=Showcase.ContentType.TERMS,
+        is_published=True
+    ).order_by("display_order", "pk").first()
+
+    return render(request, 'core/terms.html', {
+        'page': page,
+    })
+
+
+def privacy(request):
+    page = Showcase.objects.filter(
+        content_type=Showcase.ContentType.PRIVACY,
+        is_published=True
+    ).order_by("display_order", "pk").first()
+
+    return render(request, 'core/showcase_page.html', {
+        'page': page,
+        'fallback_title': 'Privacy Policy',
+    })
+
+
+def faqs(request):
+    page = Showcase.objects.filter(
+        content_type=Showcase.ContentType.FAQ,
+        is_published=True
+    ).order_by("display_order", "pk").first()
+
+    return render(request, 'core/showcase_page.html', {
+        'page': page,
+        'fallback_title': 'Frequently Asked Questions',
+    })
+
 
 
 # TODO: confirm with whoever owns testimonials which value means "approved".
@@ -479,10 +525,6 @@ def testimonials(request):
         'average_rating': round(stats['average'], 1) if total else None,
         'breakdown': breakdown,
     })
-
-
-def terms(request):
-    return render(request, 'core/terms.html')
 
 
 @require_POST
@@ -673,8 +715,9 @@ def signup_page(request):
             return redirect('signup')
 
         # Create user
-        user = User(
+        user = User.objects.create_user(
             email=email,
+            password=password,
             phone=phone,
             first_name=first_name,
             last_name=last_name,

@@ -96,13 +96,7 @@
         </div>
 
 
-        <h1>Car rental, the way it should work</h1>
-
-
-        <p class="about-subtitle">
-            We started for you, we grew for you,
-            we're still here for you.
-        </p>
+        <h1>{{ page.title|default:"About Us" }}</h1>
 
 
         <!-- ================= COMPANY STORY ================= -->
@@ -111,33 +105,15 @@
 
             <div class="story-content">
 
+                {% if page and page.content %}
+                {{ page.content|safe }}
+                {% else %}
                 <p>
-                    FAST CARS started in 2016 with four saloon cars
-                    and a phone line in Lekki. For years every booking
-                    was taken by phone or at the counter, which meant
-                    long calls, missed messages and cars standing
-                    idle while customers waited.
+                    Information about FAST CARS will be available soon.
                 </p>
-
-
-                <p>
-                    In 2026 we moved bookings online. Customers can
-                    now see every car, its daily price and its
-                    availability, and book in a few minutes.
-                    Our team confirms each booking and keeps
-                    the fleet moving.
-                </p>
-
-
-                <p>
-                    Today we run 42 cars from two branches,
-                    Lekki in Lagos and Challenge in Ibadan,
-                    serving families, wedding parties, tourists
-                    and companies that need reliable transport.
-                </p>
+                {% endif %}
 
             </div>
-
 
             <div class="story-image">
 
