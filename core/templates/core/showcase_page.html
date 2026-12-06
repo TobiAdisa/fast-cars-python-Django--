@@ -13,6 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/auth-navbar.css' %}">
 
     <style>
         .showcase-page {
@@ -73,10 +74,82 @@
             <a href="/contact/">Contact</a>
         </nav>
 
+
         <div class="nav-actions">
-            <a href="/login/" class="login-link">Log in</a>
-            <a href="/register/" class="btn btn-primary register-btn">Register</a>
+
+            {% if user.is_authenticated %}
+
+            <a href="{% url 'my_bookings' %}" class="btn-my-bookings">
+                My bookings
+            </a>
+
+            <div class="user-menu" id="userMenu">
+
+                <button class="user-menu-trigger" id="userMenuTrigger">
+                <span class="user-avatar">
+                    {{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}
+                </span>
+
+                    <span class="user-name">
+                    {{ user.first_name }} {{ user.last_name|slice:":1" }}.
+                </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+
+                <div class="user-dropdown" id="userDropdown">
+
+                    <div class="user-dropdown-header">
+                    <span class="user-avatar large">
+                        {{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}
+                    </span>
+
+                        <div>
+                            <strong>{{ user.first_name }} {{ user.last_name }}</strong>
+                            <span>{{ user.email }}</span>
+                        </div>
+                    </div>
+
+                    <a href="{% url 'my_bookings' %}" class="dropdown-item">
+                        <i class="fa-regular fa-calendar"></i> My bookings
+                    </a>
+
+                    <a href="{% url 'profile' %}" class="dropdown-item">
+                        <i class="fa-regular fa-user"></i> Profile
+                    </a>
+
+                    <a href="{% url 'change_password' %}" class="dropdown-item">
+                        <i class="fa-solid fa-lock"></i> Change password
+                    </a>
+
+                    <a href="{% url 'my_reviews' %}" class="dropdown-item">
+                        <i class="fa-regular fa-star"></i> My reviews
+                    </a>
+
+                    <div class="dropdown-divider"></div>
+
+                    <form method="POST" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="dropdown-item logout">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+            {% else %}
+
+            <a href="{% url 'login' %}" class="login-link">Log in</a>
+
+            <a href="{% url 'register' %}" class="btn btn-primary register-btn">
+                Register
+            </a>
+
+            {% endif %}
+
         </div>
+
     </div>
 </header>
 
