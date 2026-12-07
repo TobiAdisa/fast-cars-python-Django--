@@ -80,6 +80,15 @@
             </div>
             <div class="action-buttons">
                 <a href="{% url 'my_bookings' %}" class="btn btn-dark">View my bookings</a>
+                <a href="{% url 'notifications' %}" class="notification-bell" aria-label="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+
+                    {% if unread_notification_count > 0 %}
+                    <span class="notification-badge">
+        {{ unread_notification_count }}
+    </span>
+                    {% endif %}
+                </a>
                 <a href="{% url 'car_list' %}" class="btn btn-outline">Back to cars</a>
             </div>
             <hr class="main-divider">

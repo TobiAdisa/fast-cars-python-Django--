@@ -101,6 +101,45 @@ img {
     background: var(--light-grey);
 }
 
+/* Notification Bell */
+.notification-bell {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--dark);
+    font-size: 17px;
+    transition: all 0.2s ease;
+}
+
+.notification-bell:hover {
+    background: var(--light-grey);
+    border-color: var(--primary);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dc2626;
+    color: #fff;
+    border: 2px solid #fff;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+
 /* User Dropdown */
 .user-menu {
     position: relative;

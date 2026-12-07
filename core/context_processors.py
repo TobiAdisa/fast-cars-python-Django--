@@ -6,6 +6,7 @@ from .models import (
     Testimonial,
     ContactQuery,
     Subscriber,
+    Notification,
 )
 
 
@@ -20,4 +21,17 @@ def admin_sidebar_counts(request):
             "contact_queries": ContactQuery.objects.count(),
             "subscribers": Subscriber.objects.count(),
         }
+    }
+
+def customer_notification_count(request):
+    if request.user.is_authenticated:
+        unread_count = Notification.objects.filter(
+            user=request.user,
+            is_read=False
+        ).count()
+    else:
+        unread_count = 0
+
+    return {
+        "unread_notification_count": unread_count
     }
