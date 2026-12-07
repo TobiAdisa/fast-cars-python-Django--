@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand"><a href="{% url 'home' %}" class="brand footer-logo"><span class="brand-mark">F</span><span>FAST CARS</span></a><p>Self-drive and chauffeured car rental across Lagos and Ibadan. Book online in minutes.</p></div>
+    <div class="footer-column"><h4>Company</h4><a href="{% url 'about' %}">About us</a><a href="{% url 'terms' %}">Terms of use</a><a href="{% url 'privacy' %}">Privacy policy</a><a href="{% url 'faqs' %}">FAQs</a></div>
+    <div class="footer-column"><h4>Rent</h4><a href="{% url 'car_list' %}">Our cars</a><a href="#how-it-works">How it works</a><a href="{% url 'testimonials' %}">Testimonials</a><a href="{% url 'my_bookings' %}">My bookings</a></div>
+    <div class="footer-column"><h4>Contact</h4><span>14 Admiralty Way, Lekki, Lagos</span><a href="tel:+2348035550142">+234 803 555 0142</a><a href="mailto:hello@fastcars.ng">hello@fastcars.ng</a><span>Mon–Sat, 7am – 9pm</span></div>
+    <div class="footer-newsletter"><h4>Get weekend deals</h4><p>One email a week. Unsubscribe any time.</p><form id="newsletterForm" class="newsletter-form">{% csrf_token %}<input type="email" name="email" placeholder="you@email.com" required><button type="submit" class="btn btn-primary">Subscribe</button></form></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 FAST CARS Ltd. All rights reserved.</span><a href="/admin/">Admin login</a></div>
+</footer>

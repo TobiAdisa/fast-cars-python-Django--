@@ -528,7 +528,9 @@
 </main>
 
 
-
+{% if user.is_authenticated %}
+   {% include 'core/includes/dashboard_footer.html' %}
+{% else %}
 <footer class="site-footer">
 
     <div class="footer-container">
@@ -612,6 +614,7 @@
     </div>
 
 </footer>
+{% endif %}
 
 
 <script src="{% static 'core/js/newsletter.js' %}"></script>

@@ -144,33 +144,26 @@
 <main class="terms-page">
 
 
-    <section class="terms-intro section-container">
-
-        <div class="breadcrumb">
-
-            <a href="/">Home</a>
-
-            <i class="fa-solid fa-chevron-right"></i>
-
-            <span>Terms of use</span>
-
-        </div>
-
-        <h1>{{ page.title|default:"Terms of Use" }}</h1>
-
-        <p class="last-updated">
-            Last updated 12 Nov 2026
-        </p>
-
-    </section>
-
-
 
     <section class="terms-layout section-container">
 
-
-
         <aside class="terms-sidebar">
+
+            <div class="terms-intro">
+
+                <div class="breadcrumb">
+                    <a href="/">Home</a>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span>Terms of use</span>
+                </div>
+
+                <h1>{{ page.title|default:"Terms of Use" }}</h1>
+
+                <p class="last-updated">
+                    Last updated 12 Nov 2026
+                </p>
+
+            </div>
 
             <p class="sidebar-heading">On this page</p>
 
@@ -204,23 +197,22 @@
 
         </aside>
 
-
-
         <div class="terms-main">
 
-
-
             <article class="terms-card">
+
                 {% if page and page.content %}
                 {{ page.content|safe }}
                 {% else %}
                 <p>Our terms of use will be available soon.</p>
                 {% endif %}
+
             </article>
 
         </div>
 
     </section>
+
 
 </main>
 

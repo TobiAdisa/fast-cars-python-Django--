@@ -230,6 +230,7 @@
         </div>
     </section>
 
+    {% if not user.is_authenticated %}
     <!-- REGISTER BANNER -->
     <section class="register-banner-section">
         <div class="section-container">
@@ -238,13 +239,20 @@
                     <h2>Create a free account</h2>
                     <p>Book faster, see your booking history and leave a review after your trip.</p>
                 </div>
-                <a href="{% url 'register' %}" class="btn btn-dark">Register now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="{% url 'register' %}" class="btn btn-dark">
+                    Register now <i class="fa-solid fa-arrow-right"></i>
+                </a>
             </div>
         </div>
     </section>
+    {% endif %}
+
 </main>
 
 <!-- FOOTER -->
+{% if user.is_authenticated %}
+    {% include 'core/includes/dashboard_footer.html' %}
+{% else %}
 <footer class="site-footer">
     <div class="footer-container">
         <div class="footer-brand">
@@ -261,7 +269,7 @@
     </div>
     <div class="footer-bottom"><span>© 2026 FAST CARS Ltd. All rights reserved.</span><a href="/admin/">Admin login</a></div>
 </footer>
-
+{% endif %}
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         // 1. User Dropdown
