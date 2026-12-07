@@ -1,4 +1,4 @@
-from django.core.cache import cache
+from django.core.cache import cache, caches
 from django.http import JsonResponse
 from django.contrib.admin.views.decorators import staff_member_required
 
@@ -17,7 +17,7 @@ def redis_cache_check(request):
             return JsonResponse({
                 "status": "success",
                 "message": "Cache connection is working.",
-                "backend": cache.__class__.__name__,
+                "backend": caches["default"].__class__.__name__,
                 "write_test": "passed",
                 "read_test": "passed",
                 "delete_test": "passed",
