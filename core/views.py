@@ -26,6 +26,7 @@ from .models import (
     Booking,
     Showcase,
     ContactInfo,
+    Notification,
 )
 
 User = get_user_model()
@@ -175,7 +176,9 @@ def home(request):
     # Keep customer-specific information outside the cache.
     pending_booking = None
 
-    if request.user.is_authenticated:
+    if request.user.is_authenticated and not (
+            request.user.is_staff or request.user.is_superuser
+    ):
         pending_booking = Booking.objects.filter(
             user=request.user,
             booking_status=Booking.BookingStatus.PENDING
@@ -1080,7 +1083,47 @@ def my_bookings(request):
         'bookings': bookings,
     }
 
-    return render(request, 'core/my_bookings.html', context)
+    return render(request, 'core/my_bookings.html', context)\
+
+@login_required
+def notifications(request):
+    """
+    Displays notifications belonging to the logged-in customer.
+    """
+    user_notifications = Notification.objects.filter(
+        user=request.user
+    ).order_by('-created_at')
+
+    unread_count = user_notifications.filter(is_read=False).count()
+
+    context = {
+        'notifications': user_notifications,
+        'unread_count': unread_count,
+    }
+
+    return render(request, 'core/notifications.html', context)
+
+@login_required
+def open_notification(request, notification_id):
+    """
+    Marks a customer's notification as read and redirects
+    them to its destination.
+    """
+    notification = get_object_or_404(
+        Notification,
+        pk=notification_id,
+        user=request.user
+    )
+
+    if not notification.is_read:
+        notification.is_read = True
+        notification.save(update_fields=["is_read"])
+
+    if notification.target_url:
+        return redirect(notification.target_url)
+
+    return redirect("notifications")
+
 @login_required
 def booking_details_api(request, booking_id):
     """

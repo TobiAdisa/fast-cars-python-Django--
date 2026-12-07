@@ -13,6 +13,8 @@ from .models import (
     OTP,
     ContactInfo,
     Showcase,
+    Notification,
+    Announcement,
 )
 
 # Register your models here.
@@ -248,3 +250,61 @@ class ShowcaseAdmin(admin.ModelAdmin):
 
     search_fields = ("title", "content")
     list_filter = ("content_type", "is_published")
+
+
+# Customer notifications
+@admin.register(Notification)
+class NotificationAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "title",
+        "user",
+        "notification_type",
+        "is_read",
+        "created_at",
+    )
+
+    search_fields = (
+        "title",
+        "message",
+        "user__email",
+    )
+
+    list_filter = (
+        "notification_type",
+        "is_read",
+        "created_at",
+    )
+
+    readonly_fields = ("created_at",)
+
+    date_hierarchy = "created_at"
+
+
+# General announcements
+@admin.register(Announcement)
+class AnnouncementAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "title",
+        "priority",
+        "is_published",
+        "published_at",
+        "created_by",
+    )
+
+    search_fields = (
+        "title",
+        "message",
+    )
+
+    list_filter = (
+        "priority",
+        "is_published",
+        "created_at",
+    )
+
+    readonly_fields = (
+        "created_at",
+        "published_at",
+    )

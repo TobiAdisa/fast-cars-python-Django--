@@ -805,3 +805,105 @@ class Showcase(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Notification(models.Model):
+
+    class NotificationType(models.TextChoices):
+        BOOKING = "booking", "Booking Update"
+        MESSAGE = "message", "New Message"
+        ANNOUNCEMENT = "announcement", "Announcement"
+        GENERAL = "general", "General"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="notifications"
+    )
+
+    title = models.CharField(max_length=200)
+    message = models.TextField()
+
+    notification_type = models.CharField(
+        max_length=20,
+        choices=NotificationType.choices,
+        default=NotificationType.GENERAL
+    )
+
+    related_booking = models.ForeignKey(
+        Booking,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="notifications"
+    )
+
+    related_query = models.ForeignKey(
+        ContactQuery,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="notifications"
+    )
+
+    target_url = models.CharField(
+        max_length=500,
+        blank=True
+    )
+
+    is_read = models.BooleanField(default=False)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "notifications"
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["user", "is_read"]),
+            models.Index(fields=["user", "created_at"]),
+        ]
+
+    def __str__(self):
+        return f"{self.title} - {self.user.email}"
+
+
+
+class Announcement(models.Model):
+
+    class Priority(models.TextChoices):
+        NORMAL = "normal", "Normal"
+        IMPORTANT = "important", "Important"
+        URGENT = "urgent", "Urgent"
+
+    title = models.CharField(max_length=200)
+    message = models.TextField()
+
+    priority = models.CharField(
+        max_length=20,
+        choices=Priority.choices,
+        default=Priority.NORMAL
+    )
+
+    is_published = models.BooleanField(default=False)
+
+    published_at = models.DateTimeField(
+        null=True,
+        blank=True
+    )
+
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="created_announcements"
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "announcements"
+        ordering = ["-published_at", "-created_at"]
+
+    def __str__(self):
+        return self.title

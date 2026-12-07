@@ -35,6 +35,7 @@ from core.models import (
     QueryMessage,
     Showcase,
     ContactInfo,
+    Notification,
 )
 
 
@@ -315,6 +316,19 @@ def send_query_message(request, query_id):
         sender_type=QueryMessage.SenderType.ADMIN,
         message=message_text
     )
+
+    if contact_query.user:
+        Notification.objects.create(
+            user=contact_query.user,
+            title="New Reply to Your Enquiry",
+            message=(
+                f"Our support team has replied to your enquiry: "
+                f"{contact_query.subject}"
+            ),
+            notification_type=Notification.NotificationType.MESSAGE,
+            related_query=contact_query,
+            target_url=f"/contact/chat/{contact_query.pk}/"
+        )
 
     if contact_query.status == ContactQuery.QueryStatus.OPEN:
         contact_query.status = ContactQuery.QueryStatus.IN_PROGRESS
@@ -1097,6 +1111,20 @@ def confirm_booking(request, booking_id):
             performed_by=request.user
         )
 
+        Notification.objects.create(
+            user=booking.user,
+            title="Booking Confirmed",
+            message=(
+                f"Your booking #{booking.pk} for "
+                f"{booking.vehicle.brand} {booking.vehicle.model} "
+                "has been confirmed. Please complete your payment "
+                f"before {timezone.localtime(payment_deadline).strftime('%d %b %Y, %I:%M %p')}."
+            ),
+            notification_type=Notification.NotificationType.BOOKING,
+            related_booking=booking,
+            target_url="/my-bookings/"
+        )
+
         messages.success(
             request,
             f"Booking #{booking.pk} has been confirmed successfully."
@@ -1194,6 +1222,21 @@ def cancel_booking(request, booking_id):
             f"Reason: {booking.get_cancellation_reason_display()}."
         ),
         performed_by=request.user
+    )
+
+    Notification.objects.create(
+        user=booking.user,
+        title="Booking Cancelled",
+        message=(
+                f"Your booking #{booking.pk} for "
+                f"{booking.vehicle.brand} {booking.vehicle.model} "
+                "has been cancelled by the administrator. "
+                f"Reason: {booking.get_cancellation_reason_display()}."
+                + (f" Additional information: {note}" if note else "")
+        ),
+        notification_type=Notification.NotificationType.BOOKING,
+        related_booking=booking,
+        target_url="/my-bookings/"
     )
 
     messages.success(
