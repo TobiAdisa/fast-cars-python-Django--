@@ -6,6 +6,7 @@ For more information on this file, see
 https://docs.djangoproject.com/en/6.1/topics/settings/
 
 """
+import os
 from pathlib import Path
 import environ
 
@@ -165,3 +166,28 @@ EMAILJS_SERVICE_ID = env('EMAILJS_SERVICE_ID', default='')
 EMAILJS_PUBLIC_KEY = env('EMAILJS_PUBLIC_KEY', default='')
 EMAILJS_OTP_TEMPLATE_ID = env('EMAILJS_OTP_TEMPLATE_ID', default='')
 EMAILJS_RENTAL_TEMPLATE_ID = env('EMAILJS_RENTAL_TEMPLATE_ID', default='')
+
+# ==========================================
+# CACHE CONFIGURATION
+# ==========================================
+
+if os.environ.get("REDIS_URL"):
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.redis.RedisCache",
+            "LOCATION": os.environ.get("REDIS_URL"),
+            "TIMEOUT": 300,
+            "OPTIONS": {
+                "socket_connect_timeout": 5,
+                "socket_timeout": 5,
+            },
+        }
+    }
+else:
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+            "LOCATION": "fast-cars-local-cache",
+            "TIMEOUT": 300,
+        }
+    }

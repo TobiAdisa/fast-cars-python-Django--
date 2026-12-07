@@ -11,6 +11,9 @@ from django.contrib.auth import get_user_model, authenticate, login
 from django.contrib.auth.hashers import make_password, check_password
 from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.decorators import login_required
+from datetime import datetime, time
+from django.core.cache import cache
+from hashlib import sha256
 
 from .models import (
     Vehicle,
@@ -94,56 +97,84 @@ def get_feature_list(features):
     return []
 
 
+
 def home(request):
-    # 1. Fetch featured cars
-    featured = list(
-        Vehicle.objects.filter(
-            is_active=True,
-            is_published=True,
-            is_featured=True,
-            category__is_active=True,
+
+    def load_homepage_data():
+
+        # 1. Featured vehicles
+        featured = list(
+            Vehicle.objects.filter(
+                is_active=True,
+                is_published=True,
+                is_featured=True,
+                category__is_active=True,
+            )
+            .select_related('brand', 'category')[:3]
         )
-        .select_related('brand', 'category')[:3]
+
+        for car in featured:
+            car.display_image = (get_image_urls(car.images) or [None])[0]
+
+        featured_category_ids = {
+            car.category_id for car in featured
+        }
+
+        featured_categories = list(
+            VehicleCategory.objects.filter(
+                id__in=featured_category_ids,
+                is_active=True
+            ).order_by('name')
+        )
+
+        car_categories = list(
+            VehicleCategory.objects.filter(
+                is_active=True
+            ).order_by('name')
+        )
+
+        # 2. Approved testimonials
+        approved = Testimonial.objects.filter(
+            status=TESTIMONIAL_VISIBLE_STATUS
+        )
+
+        home_testimonials = list(
+            approved.select_related('user')[:3]
+        )
+
+        for review in home_testimonials:
+            review.author_name = (
+                                     f"{review.user.first_name or ''} "
+                                     f"{review.user.last_name or ''}"
+                                 ).strip() or 'Customer'
+
+        # 3. Review statistics
+        stats = approved.aggregate(
+            average=Avg('rating'),
+            total=Count('id')
+        )
+
+        return {
+            'featured_cars': featured,
+            'featured_categories': featured_categories,
+            'car_categories': car_categories,
+            'home_testimonials': home_testimonials,
+            'stats': stats,
+        }
+
+    # Retrieve cached public homepage data.
+    homepage_data = cache.get_or_set(
+        'homepage_public_data_v1',
+        load_homepage_data,
+        timeout=300
     )
 
-    for car in featured:
-        car.display_image = (get_image_urls(car.images) or [None])[0]
-
-    featured_category_ids = {car.category_id for car in featured}
-
-    featured_categories = VehicleCategory.objects.filter(
-        id__in=featured_category_ids,
-        is_active=True
-    ).order_by('name')
-
-    car_categories = VehicleCategory.objects.filter(
-        is_active=True
-    ).order_by('name')
-
-    # 2. Fetch Testimonials
-    approved = Testimonial.objects.filter(
-        status=TESTIMONIAL_VISIBLE_STATUS
-    )
-
-    home_testimonials = list(
-        approved.select_related('user')[:3]
-    )
-
-    for review in home_testimonials:
-        review.author_name = (
-                                 f"{review.user.first_name or ''} "
-                                 f"{review.user.last_name or ''}"
-                             ).strip() or 'Customer'
-
-    stats = approved.aggregate(
-        average=Avg('rating'),
-        total=Count('id')
-    )
-
+    stats = homepage_data['stats']
     review_total = stats['total'] or 0
 
-    # 3. Fetch Pending Booking for the logged-in user
+    # Keep customer-specific information outside the cache.
     pending_booking = None
+
     if request.user.is_authenticated:
         pending_booking = Booking.objects.filter(
             user=request.user,
@@ -151,10 +182,10 @@ def home(request):
         ).order_by('-created_at').first()
 
     return render(request, 'core/home.html', {
-        'featured_cars': featured,
-        'featured_categories': featured_categories,
-        'car_categories': car_categories,
-        'home_testimonials': home_testimonials,
+        'featured_cars': homepage_data['featured_cars'],
+        'featured_categories': homepage_data['featured_categories'],
+        'car_categories': homepage_data['car_categories'],
+        'home_testimonials': homepage_data['home_testimonials'],
         'review_total': review_total,
         'review_average': (
             round(stats['average'], 1) if review_total else None
@@ -163,135 +194,326 @@ def home(request):
     })
 
 
+
 def car_list(request):
-    all_cars = Vehicle.objects.filter(
-        is_active=True,
-        is_published=True,
-        category__is_active=True,
-    ).select_related('brand', 'category')
 
-    cars = all_cars
+    # Build a unique cache key for the current filters and sorting.
+    catalogue_version = cache.get('vehicle_catalog_version', 0)
 
-    # SEARCH
-    search_query = request.GET.get('q', '').strip()
-    if search_query:
-        cars = cars.filter(
-            Q(model_name__icontains=search_query)
-            | Q(brand__name__icontains=search_query)
-            | Q(registration_number__icontains=search_query)
+    query_string = request.GET.urlencode()
+    query_hash = sha256(query_string.encode()).hexdigest()
+
+    cache_key = (
+        f'vehicle_listing_v{catalogue_version}_{query_hash}'
+    )
+
+    def load_vehicle_listing():
+
+        all_cars = Vehicle.objects.filter(
+            is_active=True,
+            is_published=True,
+            category__is_active=True,
+        ).select_related('brand', 'category')
+
+        cars = all_cars
+
+        # SEARCH
+        search_query = request.GET.get('q', '').strip()
+
+        if search_query:
+            cars = cars.filter(
+                Q(model_name__icontains=search_query)
+                | Q(brand__name__icontains=search_query)
+                | Q(registration_number__icontains=search_query)
+            )
+
+        # CATEGORY FILTER
+        selected_categories = request.GET.getlist('category')
+        selected_categories = [
+            value for value in selected_categories if value.isdigit()
+        ]
+
+        if selected_categories:
+            cars = cars.filter(category_id__in=selected_categories)
+
+        # BRAND FILTER
+        selected_brands = request.GET.getlist('brand')
+        selected_brands = [
+            value for value in selected_brands if value.isdigit()
+        ]
+
+        if selected_brands:
+            cars = cars.filter(brand_id__in=selected_brands)
+
+        # FUEL FILTER
+        selected_fuels = request.GET.getlist('fuel')
+
+        if selected_fuels:
+            cars = cars.filter(fuel_type__in=selected_fuels)
+
+        # PRICE RANGE
+        price_data = all_cars.aggregate(
+            minimum=Min('daily_rate'),
+            maximum=Max('daily_rate')
         )
 
-    # CATEGORY FILTER
-    selected_categories = request.GET.getlist('category')
-    selected_categories = [value for value in selected_categories if value.isdigit()]
-    if selected_categories:
-        cars = cars.filter(category_id__in=selected_categories)
+        price_floor = int(price_data['minimum'] or 0)
+        price_ceiling = int(price_data['maximum'] or 500000)
 
-    # BRAND FILTER
-    selected_brands = request.GET.getlist('brand')
-    selected_brands = [value for value in selected_brands if value.isdigit()]
-    if selected_brands:
-        cars = cars.filter(brand_id__in=selected_brands)
+        if price_ceiling <= price_floor:
+            price_ceiling = price_floor + 1000
 
-    # FUEL FILTER
-    selected_fuels = request.GET.getlist('fuel')
-    if selected_fuels:
-        cars = cars.filter(fuel_type__in=selected_fuels)
+        min_price_value = request.GET.get('min_price', '')
+        max_price_value = request.GET.get('max_price', '')
 
-    # PRICE RANGE
-    price_data = all_cars.aggregate(
-        minimum=Min('daily_rate'),
-        maximum=Max('daily_rate')
-    )
-    price_floor = int(price_data['minimum'] or 0)
-    price_ceiling = int(price_data['maximum'] or 500000)
-
-    if price_ceiling <= price_floor:
-        price_ceiling = price_floor + 1000
-
-    min_price_value = request.GET.get('min_price', '')
-    max_price_value = request.GET.get('max_price', '')
-
-    min_price = None
-    max_price = None
-
-    try:
-        if min_price_value:
-            min_price = Decimal(min_price_value)
-            if min_price >= 0:
-                cars = cars.filter(daily_rate__gte=min_price)
-            else:
-                min_price = None
-    except (InvalidOperation, ValueError):
         min_price = None
-
-    try:
-        if max_price_value:
-            max_price = Decimal(max_price_value)
-            if max_price >= 0:
-                cars = cars.filter(daily_rate__lte=max_price)
-            else:
-                max_price = None
-    except (InvalidOperation, ValueError):
         max_price = None
 
-    slider_min = int(min_price) if min_price is not None else price_floor
-    slider_max = int(max_price) if max_price is not None else price_ceiling
+        try:
+            if min_price_value:
+                min_price = Decimal(min_price_value)
 
-    # SORTING
-    sort = request.GET.get('sort', 'price-low')
-    if sort == 'price-high':
-        cars = cars.order_by('-daily_rate')
-    elif sort == 'name':
-        cars = cars.order_by('brand__name', 'model_name')
-    else:
-        sort = 'price-low'
-        cars = cars.order_by('daily_rate')
+                if min_price >= 0:
+                    cars = cars.filter(daily_rate__gte=min_price)
+                else:
+                    min_price = None
 
-    # LOAD VEHICLES AND PREPARE THEIR IMAGES
-    cars = list(cars)
-    for car in cars:
-        car.display_image = (get_image_urls(car.images) or [None])[0]
+        except (InvalidOperation, ValueError):
+            min_price = None
 
-    # ACTIVE BRANDS AND CATEGORIES
-    brands = VehicleBrand.objects.filter(is_active=True).order_by('name')
-    categories = VehicleCategory.objects.filter(is_active=True).order_by('name')
+        try:
+            if max_price_value:
+                max_price = Decimal(max_price_value)
 
-    # AVAILABLE FUEL TYPES
-    fuel_types = (
-        all_cars
-        .values_list('fuel_type', flat=True)
-        .distinct()
-        .order_by('fuel_type')
+                if max_price >= 0:
+                    cars = cars.filter(daily_rate__lte=max_price)
+                else:
+                    max_price = None
+
+        except (InvalidOperation, ValueError):
+            max_price = None
+
+        slider_min = (
+            int(min_price) if min_price is not None else price_floor
+        )
+
+        slider_max = (
+            int(max_price) if max_price is not None else price_ceiling
+        )
+
+        # SORTING
+        sort = request.GET.get('sort', 'price-low')
+
+        if sort == 'price-high':
+            cars = cars.order_by('-daily_rate')
+
+        elif sort == 'name':
+            cars = cars.order_by('brand__name', 'model_name')
+
+        else:
+            sort = 'price-low'
+            cars = cars.order_by('daily_rate')
+
+        # LOAD VEHICLES AND PREPARE THEIR IMAGES
+        cars = list(cars)
+
+        for car in cars:
+            car.display_image = (
+                    get_image_urls(car.images) or [None]
+            )[0]
+
+        # ACTIVE BRANDS AND CATEGORIES
+        brands = list(
+            VehicleBrand.objects.filter(
+                is_active=True
+            ).order_by('name')
+        )
+
+        categories = list(
+            VehicleCategory.objects.filter(
+                is_active=True
+            ).order_by('name')
+        )
+
+        # AVAILABLE FUEL TYPES
+        fuel_types = list(
+            all_cars
+            .values_list('fuel_type', flat=True)
+            .distinct()
+            .order_by('fuel_type')
+        )
+
+        return {
+            'cars': cars,
+            'brands': brands,
+            'categories': categories,
+            'fuel_types': fuel_types,
+            'search_query': search_query,
+            'selected_categories': selected_categories,
+            'selected_brands': selected_brands,
+            'selected_fuels': selected_fuels,
+            'price_floor': price_floor,
+            'price_ceiling': price_ceiling,
+            'slider_min': slider_min,
+            'slider_max': slider_max,
+            'sort': sort,
+            'total_cars': len(cars),
+        }
+
+    # Reuse the cached listing for identical filters.
+    context = cache.get_or_set(
+        cache_key,
+        load_vehicle_listing,
+        timeout=300
     )
-
-    context = {
-        'cars': cars,
-        'brands': brands,
-        'categories': categories,
-        'fuel_types': fuel_types,
-        'search_query': search_query,
-        'selected_categories': selected_categories,
-        'selected_brands': selected_brands,
-        'selected_fuels': selected_fuels,
-        'price_floor': price_floor,
-        'price_ceiling': price_ceiling,
-        'slider_min': slider_min,
-        'slider_max': slider_max,
-        'sort': sort,
-        'total_cars': len(cars),
-    }
 
     return render(request, 'core/cars.html', context)
 
 
-def car_detail(request, car_id):
+
+@login_required
+@require_POST
+def create_booking(request, car_id):
+
     car = get_object_or_404(
-        Vehicle.objects.select_related('brand', 'category'),
+        Vehicle.objects.select_related("brand", "category"),
         id=car_id,
         is_active=True,
         is_published=True,
         category__is_active=True,
+    )
+
+    # Confirm that the vehicle can be booked.
+    if car.availability_status != Vehicle.AvailabilityStatus.AVAILABLE:
+        messages.error(request, "This vehicle is currently unavailable.")
+        return redirect("car_detail", car_id=car.id)
+
+    # Get the office address configured by the administrator.
+    office = ContactInfo.objects.order_by(
+        "-updated_at", "-pk"
+    ).first()
+
+    if not office or not office.address.strip():
+        messages.error(
+            request,
+            "The office address has not been configured. Please contact FAST CARS."
+        )
+        return redirect("car_detail", car_id=car.id)
+
+    office_location = ", ".join(
+        part.strip()
+        for part in [
+            office.address,
+            office.city,
+            office.state,
+            office.country,
+        ]
+        if part and part.strip()
+    )
+
+    # Read and validate submitted dates.
+    try:
+        pickup_date = datetime.strptime(
+            request.POST.get("pickup_date", ""), "%Y-%m-%d"
+        ).date()
+
+        return_date = datetime.strptime(
+            request.POST.get("return_date", ""), "%Y-%m-%d"
+        ).date()
+
+    except (ValueError, TypeError):
+        messages.error(request, "Please provide valid pickup and return dates.")
+        return redirect("car_detail", car_id=car.id)
+
+    if pickup_date < timezone.localdate():
+        messages.error(request, "Pickup date cannot be in the past.")
+        return redirect("car_detail", car_id=car.id)
+
+    if return_date <= pickup_date:
+        messages.error(
+            request,
+            "Return date must be after the pickup date."
+        )
+        return redirect("car_detail", car_id=car.id)
+
+    # Use 9:00 AM as the standard office collection and return time.
+    pickup_datetime = timezone.make_aware(
+        datetime.combine(pickup_date, time(9, 0))
+    )
+
+    dropoff_datetime = timezone.make_aware(
+        datetime.combine(return_date, time(9, 0))
+    )
+
+    chauffeur_required = request.POST.get("include_chauffeur") == "on"
+
+    special_requests = request.POST.get("message", "").strip()
+
+    # Build the booking using server-side vehicle prices.
+    booking = Booking(
+        user=request.user,
+        vehicle=car,
+        pickup_location=office_location,
+        dropoff_location=office_location,
+        pickup_datetime=pickup_datetime,
+        dropoff_datetime=dropoff_datetime,
+        daily_rate=car.daily_rate,
+        chauffeur_required=chauffeur_required,
+        chauffeur_daily_rate=(
+            car.chauffeur_daily_rate if chauffeur_required else Decimal("0.00")
+        ),
+        rental_days=0,
+        subtotal=Decimal("0.00"),
+        vat_rate=Decimal("7.50"),
+        vat_amount=Decimal("0.00"),
+        total_amount=Decimal("0.00"),
+        booking_status=Booking.BookingStatus.PENDING,
+        payment_method=Booking.PaymentMethod.PAY_AT_PICKUP,
+        payment_status=Booking.PaymentStatus.PENDING,
+        special_requests=special_requests,
+    )
+
+    try:
+        booking.calculate_booking_total()
+        booking.full_clean()
+        booking.save()
+
+    except ValidationError as error:
+        messages.error(
+            request,
+            "We could not process your booking: " + "; ".join(error.messages)
+        )
+        return redirect("car_detail", car_id=car.id)
+
+    messages.success(
+        request,
+        "Your booking request has been submitted successfully."
+    )
+
+    return redirect("booking_confirmation", booking_id=booking.id)
+
+
+
+def car_detail(request, car_id):
+
+    detail_version = cache.get('vehicle_detail_version', 0)
+
+    cache_key = f'vehicle_detail_v{detail_version}_{car_id}'
+
+    def load_vehicle_detail():
+
+        return get_object_or_404(
+            Vehicle.objects.select_related('brand', 'category'),
+            id=car_id,
+            is_active=True,
+            is_published=True,
+            category__is_active=True,
+        )
+
+    car = cache.get_or_set(
+        cache_key,
+        load_vehicle_detail,
+        timeout=300
     )
 
     gallery_images = get_image_urls(car.images)
@@ -306,14 +528,21 @@ def car_detail(request, car_id):
     return render(request, 'core/car_detail.html', context)
 
 
+
+
 def contact(request):
-    contact_info = ContactInfo.objects.order_by(
-        "-updated_at", "-pk"
-    ).first()
+    contact_info = cache.get_or_set(
+        'contact_info_public_v1',
+        lambda: ContactInfo.objects.order_by(
+            "-updated_at", "-pk"
+        ).first(),
+        timeout=300
+    )
 
     return render(request, 'core/contact.html', {
         'contact_info': contact_info,
     })
+
 
 
 @require_POST
@@ -475,11 +704,16 @@ def contact_reply(request, query_id):
         ),
     })
 
+
 def about(request):
-    page = Showcase.objects.filter(
-        content_type=Showcase.ContentType.ABOUT,
-        is_published=True
-    ).order_by("display_order", "pk").first()
+    page = cache.get_or_set(
+        'showcase_about_v1',
+        lambda: Showcase.objects.filter(
+            content_type=Showcase.ContentType.ABOUT,
+            is_published=True
+        ).order_by("display_order", "pk").first(),
+        timeout=300
+    )
 
     return render(request, 'core/about.html', {
         'page': page,
@@ -487,10 +721,14 @@ def about(request):
 
 
 def terms(request):
-    page = Showcase.objects.filter(
-        content_type=Showcase.ContentType.TERMS,
-        is_published=True
-    ).order_by("display_order", "pk").first()
+    page = cache.get_or_set(
+        'showcase_terms_v1',
+        lambda: Showcase.objects.filter(
+            content_type=Showcase.ContentType.TERMS,
+            is_published=True
+        ).order_by("display_order", "pk").first(),
+        timeout=300
+    )
 
     return render(request, 'core/terms.html', {
         'page': page,
@@ -498,10 +736,14 @@ def terms(request):
 
 
 def privacy(request):
-    page = Showcase.objects.filter(
-        content_type=Showcase.ContentType.PRIVACY,
-        is_published=True
-    ).order_by("display_order", "pk").first()
+    page = cache.get_or_set(
+        'showcase_privacy_v1',
+        lambda: Showcase.objects.filter(
+            content_type=Showcase.ContentType.PRIVACY,
+            is_published=True
+        ).order_by("display_order", "pk").first(),
+        timeout=300
+    )
 
     return render(request, 'core/showcase_page.html', {
         'page': page,
@@ -510,10 +752,14 @@ def privacy(request):
 
 
 def faqs(request):
-    page = Showcase.objects.filter(
-        content_type=Showcase.ContentType.FAQ,
-        is_published=True
-    ).order_by("display_order", "pk").first()
+    page = cache.get_or_set(
+        'showcase_faq_v1',
+        lambda: Showcase.objects.filter(
+            content_type=Showcase.ContentType.FAQ,
+            is_published=True
+        ).order_by("display_order", "pk").first(),
+        timeout=300
+    )
 
     return render(request, 'core/showcase_page.html', {
         'page': page,
@@ -522,40 +768,68 @@ def faqs(request):
 
 
 
+
 TESTIMONIAL_VISIBLE_STATUS = 'active'
 
 
+
 def testimonials(request):
-    approved = Testimonial.objects.filter(status=TESTIMONIAL_VISIBLE_STATUS)
-    reviews = list(approved.values(
-        'id', 'rating', 'comment', 'created_at',
-        'user__first_name', 'user__last_name',
-    ))
 
-    for review in reviews:
-        review['author_name'] = (
-                                    f"{review['user__first_name'] or ''} "
-                                    f"{review['user__last_name'] or ''}"
-                                ).strip() or 'Customer'
+    def load_testimonials_data():
 
-    stats = approved.aggregate(average=Avg('rating'), total=Count('id'))
-    total = stats['total'] or 0
+        approved = Testimonial.objects.filter(
+            status=TESTIMONIAL_VISIBLE_STATUS
+        )
 
-    breakdown = []
-    for star in (5, 4, 3, 2, 1):
-        count = sum(1 for review in reviews if review['rating'] == star)
-        breakdown.append({
-            'star': star,
-            'count': count,
-            'percent': round(count / total * 100, 2) if total else 0,
-        })
+        reviews = list(approved.values(
+            'id', 'rating', 'comment', 'created_at',
+            'user__first_name', 'user__last_name',
+        ))
 
-    return render(request, 'core/testimonials.html', {
-        'reviews': reviews,
-        'total_reviews': total,
-        'average_rating': round(stats['average'], 1) if total else None,
-        'breakdown': breakdown,
-    })
+        for review in reviews:
+            review['author_name'] = (
+                                        f"{review['user__first_name'] or ''} "
+                                        f"{review['user__last_name'] or ''}"
+                                    ).strip() or 'Customer'
+
+        stats = approved.aggregate(
+            average=Avg('rating'),
+            total=Count('id')
+        )
+
+        total = stats['total'] or 0
+
+        breakdown = []
+
+        for star in (5, 4, 3, 2, 1):
+            count = sum(
+                1 for review in reviews
+                if review['rating'] == star
+            )
+
+            breakdown.append({
+                'star': star,
+                'count': count,
+                'percent': round(count / total * 100, 2) if total else 0,
+            })
+
+        return {
+            'reviews': reviews,
+            'total_reviews': total,
+            'average_rating': (
+                round(stats['average'], 1) if total else None
+            ),
+            'breakdown': breakdown,
+        }
+
+    context = cache.get_or_set(
+        'testimonials_page_public_v1',
+        load_testimonials_data,
+        timeout=300
+    )
+
+    return render(request, 'core/testimonials.html', context)
+
 
 
 @require_POST

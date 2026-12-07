@@ -5,164 +5,181 @@
 
 .terms-page {
     min-height: 75vh;
-    padding: 29px 0 70px;
+    padding: 12px 0 65px;
 }
 
-
-/* =========================================
-   PAGE INTRODUCTION
-========================================= */
-
 .terms-intro {
-    margin-bottom: 25px;
+    margin-bottom: 24px;
 }
 
 .terms-intro .breadcrumb {
-    margin-bottom: 9px;
+    margin-bottom: 8px;
+    white-space: nowrap;
 }
 
 .terms-intro h1 {
-    font-size: 42px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.05;
     letter-spacing: -0.7px;
-    margin-bottom: 5px;
+    margin: 0 0 5px;
 }
 
 .last-updated {
     color: var(--ink-500);
     font-size: 12px;
+    margin: 0;
 }
 
-
-/* =========================================
-   MAIN TWO COLUMN LAYOUT
-========================================= */
+/* MAIN LAYOUT */
 
 .terms-layout {
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
     align-items: start;
-    gap: 32px;
+    gap: 35px;
 }
 
-
-/* =========================================
-   LEFT SIDEBAR
-========================================= */
+/* SIDEBAR */
 
 .terms-sidebar {
     position: sticky;
     top: 25px;
-    padding-top: 8px;
+    padding-top: 5px;
 }
-
 
 .sidebar-heading {
     color: var(--ink-500);
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 600;
     margin-bottom: 10px;
 }
-
 
 .terms-navigation {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 1px;
+    gap: 3px;
 }
-
 
 .terms-nav-link {
-    position: relative;
-
     display: block;
-
-    padding: 7px 10px;
-
+    padding: 9px 12px;
     color: var(--ink-700);
-
     border-left: 3px solid transparent;
-
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.4;
-
-    transition: color 0.2s ease, border-color 0.2s ease;
+    text-decoration: none;
+    transition: all 0.2s ease;
 }
-
 
 .terms-nav-link:hover {
     color: var(--ink-900);
+    background: rgba(245, 243, 238, 0.65);
 }
-
 
 .terms-nav-link.active {
     color: var(--ink-900);
     border-left-color: var(--signal-500);
+    background: rgba(245, 180, 0, 0.08);
     font-weight: 700;
 }
 
-
-/* =========================================
-   TERMS CARD
-========================================= */
+/* CONTENT CARD */
 
 .terms-main {
     min-width: 0;
-    max-width: 760px;
+    max-width: 100%;
 }
-
 
 .terms-card {
-    padding: 34px 34px 36px;
-
+    padding: 35px 38px;
     background: var(--paper-0);
-
     border: 1px solid var(--line-200);
     border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.025);
 }
 
+/* ADMIN-POPULATED CONTENT */
 
-/* Individual sections */
-
-.terms-section {
-    scroll-margin-top: 25px;
-    margin-bottom: 24px;
+.terms-card > *:first-child {
+    margin-top: 0;
 }
 
-
-.terms-section:last-child {
-    margin-bottom: 0;
-}
-
-
-.terms-section h2 {
+.terms-card h2 {
     color: var(--ink-900);
-    font-size: 21px;
-    line-height: 1.2;
-    margin-bottom: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 25px 0 7px;
+    scroll-margin-top: 30px;
 }
 
+.terms-card h3 {
+    color: var(--ink-900);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 20px 0 7px;
+    scroll-margin-top: 30px;
+}
 
-.terms-section p {
+.terms-card p {
     color: var(--ink-700);
-    font-size: 12px;
-    line-height: 1.65;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 12px;
 }
 
+.terms-card ul,
+.terms-card ol {
+    padding-left: 22px;
+    margin: 8px 0 16px;
+}
 
-/* =========================================
-   FREQUENTLY ASKED QUESTIONS
-========================================= */
+.terms-card li {
+    color: var(--ink-700);
+    font-size: 14px;
+    line-height: 1.75;
+    padding-left: 2px;
+    margin-bottom: 3px;
+}
+
+.terms-card strong,
+.terms-card b {
+    color: var(--ink-900);
+    font-weight: 700;
+}
+
+.terms-card a {
+    color: var(--signal-700);
+    text-decoration: underline;
+}
+
+.terms-card hr {
+    border: 0;
+    border-top: 1px solid var(--line-200);
+    margin: 22px 0;
+}
+
+/* MATCHED SIDEBAR DESTINATIONS */
+
+.terms-card .terms-section {
+    scroll-margin-top: 30px;
+}
+
+/* FAQ */
 
 .terms-faq {
     margin-top: 34px;
 }
 
-
 .terms-faq > h2 {
-    font-size: 23px;
-    margin-bottom: 12px;
+    font-size: 25px;
+    margin-bottom: 14px;
 }
-
 
 .faq-list {
     display: flex;
@@ -170,132 +187,91 @@
     gap: 9px;
 }
 
-
-/* FAQ item */
-
 .faq-item {
     overflow: hidden;
-
     background: var(--paper-0);
     border: 1px solid var(--line-200);
     border-radius: 11px;
-
     transition: border-color 0.2s ease;
 }
-
 
 .faq-item[open] {
     border-color: var(--ink-900);
 }
-
-
-/* Question */
 
 .faq-item summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-
-    min-height: 44px;
-    padding: 12px 15px;
-
+    min-height: 48px;
+    padding: 13px 16px;
     color: var(--ink-900);
-
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 700;
-
     list-style: none;
     cursor: pointer;
 }
-
 
 .faq-item summary::-webkit-details-marker {
     display: none;
 }
 
-
-.faq-item summary::marker {
-    display: none;
-    content: "";
-}
-
-
 .faq-item summary i {
     flex-shrink: 0;
-
     color: var(--ink-700);
-    font-size: 10px;
-
+    font-size: 11px;
     transition: transform 0.2s ease;
 }
-
 
 .faq-item[open] summary i {
     transform: rotate(180deg);
 }
 
-
 .faq-item summary:hover {
     background: rgba(245, 243, 238, 0.5);
 }
 
-
-/* Answer */
-
 .faq-answer {
-    padding: 0 15px 13px;
+    padding: 0 16px 15px;
 }
-
 
 .faq-answer p {
     color: var(--ink-700);
-    font-size: 11px;
-    line-height: 1.6;
+    font-size: 13px;
+    line-height: 1.7;
 }
 
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* RESPONSIVE */
 
 @media (max-width: 850px) {
-
     .terms-layout {
-        grid-template-columns: 190px minmax(0, 1fr);
-        gap: 20px;
+        grid-template-columns: 185px minmax(0, 1fr);
+        gap: 22px;
     }
 
     .terms-card {
-        padding: 27px 23px;
+        padding: 28px 25px;
     }
-
-    .terms-section h2 {
-        font-size: 20px;
-    }
-
 }
 
-
 @media (max-width: 650px) {
-
     .terms-page {
-        padding-top: 22px;
+        padding-top: 15px;
     }
 
     .terms-intro h1 {
-        font-size: 36px;
+        font-size: 37px;
     }
 
     .terms-layout {
         grid-template-columns: 1fr;
-        gap: 19px;
+        gap: 17px;
     }
 
     .terms-sidebar {
         position: static;
-        padding: 13px;
-
+        padding: 14px;
         background: var(--paper-0);
         border: 1px solid var(--line-200);
         border-radius: 10px;
@@ -308,58 +284,55 @@
     }
 
     .terms-nav-link {
-        padding: 6px 9px;
+        padding: 7px 10px;
         border: 1px solid var(--line-200);
         border-radius: 20px;
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .terms-nav-link.active {
-        background: var(--signal-100);
         border-color: var(--signal-500);
+        background: rgba(245, 180, 0, 0.1);
     }
 
     .terms-card {
-        padding: 23px 18px;
+        padding: 24px 18px;
     }
 
-    .terms-section {
-        margin-bottom: 22px;
+    .terms-card h2 {
+        font-size: 23px;
     }
 
-    .terms-section h2 {
+    .terms-card h3 {
         font-size: 19px;
     }
 
-    .terms-section p {
-        font-size: 12px;
+    .terms-card p,
+    .terms-card li {
+        font-size: 13px;
     }
-
-    .terms-faq {
-        margin-top: 25px;
-    }
-
 }
 
 
-@media (max-width: 380px) {
 
-    .terms-navigation {
-        gap: 6px;
-    }
-
-    .terms-nav-link {
-        font-size: 9px;
-        padding: 6px 7px;
-    }
-
-    .terms-card {
-        padding: 20px 14px;
-    }
-
-    .faq-item summary {
-        padding: 11px;
-        font-size: 10px;
-    }
-
+/* Match the introductory H1 to the other Terms section headings */
+.terms-card > h1 {
+    font-family: 'Barlow Condensed', sans-serif !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    line-height: 1.25 !important;
+    color: var(--ink-900) !important;
+    margin: 25px 0 7px !important;
 }
+
+/* Override the inline 15px font size supplied by the admin */
+.terms-card > h1 span {
+    font-size: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    color: inherit !important;
+}
+
+
+
+

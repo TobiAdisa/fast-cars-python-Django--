@@ -19,6 +19,7 @@ from django.http import HttpResponse
 from django.contrib.auth.forms import PasswordChangeForm
 from django.urls import reverse_lazy
 from django.contrib.auth import update_session_auth_hash
+from django.core.cache import cache
 
 from core.models import (
     Users,
@@ -40,122 +41,134 @@ from core.models import (
 def dashboard(request):
     today = timezone.localdate()
 
-    # Dashboard summary figures
-    stats = {
-        "total_users": Users.objects.count(),
-        "total_vehicles": Vehicle.objects.count(),
-        "total_bookings": Booking.objects.count(),
-        "total_subscribers": Subscriber.objects.count(),
-        "total_queries": ContactQuery.objects.count(),
-        "total_testimonials": Testimonial.objects.count(),
-    }
+    def load_dashboard_metrics():
 
-    # Items requiring admin attention
-    attention = {
-        "pending_bookings": Booking.objects.filter(
-            booking_status=Booking.BookingStatus.PENDING
-        ).count(),
-
-        "new_queries": ContactQuery.objects.filter(
-            status="open"
-        ).count(),
-
-        "pending_testimonials": Testimonial.objects.filter(
-            status="pending"
-        ).count(),
-    }
-
-    #Fleet grouped by vehicle category
-    fleet_categories = []
-
-    for category in VehicleCategory.objects.filter(is_active=True):
-        count = Vehicle.objects.filter(
-            category=category,
-            is_active=True
-        ).count()
-
-        fleet_categories.append({
-            "name": category.name,
-            "count": count,
-        })
-    max_category_count = max(
-        (item["count"] for item in fleet_categories),
-        default=0
-    )
-
-    for item in fleet_categories:
-        item["percentage"] = (
-            round(item["count"] / max_category_count * 100)
-            if max_category_count else 0
-        )
-
-   #Bookings for the last six calendar months
-    current_month = today.replace(day=1)
-    months = []
-
-    for offset in range(5, -1, -1):
-        year = current_month.year
-        month = current_month.month - offset
-
-        while month <= 0:
-            month += 12
-            year -= 1
-
-        months.append(date(year, month, 1))
-
-    first_month = months[0]
-
-    monthly_data = (
-        Booking.objects
-        .filter(created_at__date__gte=first_month)
-        .annotate(month=TruncMonth("created_at"))
-        .values("month")
-        .annotate(total=Count("id"))
-        .order_by("month")
-    )
-
-    monthly_lookup = {
-        item["month"].date(): item["total"]
-        for item in monthly_data
-    }
-
-    monthly_bookings = [
-        {
-            "label": month.strftime("%b"),
-            "total": monthly_lookup.get(month, 0),
+        # Dashboard summary figures
+        stats = {
+            "total_users": Users.objects.count(),
+            "total_vehicles": Vehicle.objects.count(),
+            "total_bookings": Booking.objects.count(),
+            "total_subscribers": Subscriber.objects.count(),
+            "total_queries": ContactQuery.objects.count(),
+            "total_testimonials": Testimonial.objects.count(),
         }
-        for month in months
-    ]
 
-    highest_month = max(
-        (item["total"] for item in monthly_bookings),
-        default=0
-    )
+        # Items requiring admin attention
+        attention = {
+            "pending_bookings": Booking.objects.filter(
+                booking_status=Booking.BookingStatus.PENDING
+            ).count(),
 
-    for item in monthly_bookings:
-        item["height"] = (
-            round(item["total"] / highest_month * 100)
-            if highest_month else 0
+            "new_queries": ContactQuery.objects.filter(
+                status="open"
+            ).count(),
+
+            "pending_testimonials": Testimonial.objects.filter(
+                status="pending"
+            ).count(),
+        }
+
+        # Fleet grouped by vehicle category
+        fleet_categories = []
+
+        for category in VehicleCategory.objects.filter(is_active=True):
+            count = Vehicle.objects.filter(
+                category=category,
+                is_active=True
+            ).count()
+
+            fleet_categories.append({
+                "name": category.name,
+                "count": count,
+            })
+
+        max_category_count = max(
+            (item["count"] for item in fleet_categories),
+            default=0
         )
 
+        for item in fleet_categories:
+            item["percentage"] = (
+                round(item["count"] / max_category_count * 100)
+                if max_category_count else 0
+            )
 
+        # Bookings for the last six calendar months
+        current_month = today.replace(day=1)
+        months = []
 
-    # Latest bookings
+        for offset in range(5, -1, -1):
+            year = current_month.year
+            month = current_month.month - offset
+
+            while month <= 0:
+                month += 12
+                year -= 1
+
+            months.append(date(year, month, 1))
+
+        first_month = months[0]
+
+        monthly_data = (
+            Booking.objects
+            .filter(created_at__date__gte=first_month)
+            .annotate(month=TruncMonth("created_at"))
+            .values("month")
+            .annotate(total=Count("id"))
+            .order_by("month")
+        )
+
+        monthly_lookup = {
+            item["month"].date(): item["total"]
+            for item in monthly_data
+        }
+
+        monthly_bookings = [
+            {
+                "label": month.strftime("%b"),
+                "total": monthly_lookup.get(month, 0),
+            }
+            for month in months
+        ]
+
+        highest_month = max(
+            (item["total"] for item in monthly_bookings),
+            default=0
+        )
+
+        for item in monthly_bookings:
+            item["height"] = (
+                round(item["total"] / highest_month * 100)
+                if highest_month else 0
+            )
+
+        return {
+            "stats": stats,
+            "attention": attention,
+            "fleet_categories": fleet_categories,
+            "monthly_bookings": monthly_bookings,
+        }
+
+    # Cache dashboard metrics for 60 seconds.
+    # Model signals clear this cache when relevant records change.
+    dashboard_metrics = cache.get_or_set(
+        "admin_dashboard_metrics_v1",
+        load_dashboard_metrics,
+        timeout=60
+    )
+
+    # Keep recent bookings live (not cached).
     recent_bookings = (
         Booking.objects
         .select_related("user", "vehicle")
         .order_by("-created_at")[:5]
     )
 
-    #dashboard context
     context = {
         **admin.site.each_context(request),
         "title": "Dashboard",
         "today": today,
-        "stats": stats,
-        "attention": attention,
-        "fleet_categories": fleet_categories,
-        "monthly_bookings": monthly_bookings,
+        **dashboard_metrics,
         "recent_bookings": recent_bookings,
     }
 

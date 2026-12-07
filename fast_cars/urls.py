@@ -17,6 +17,7 @@ Including another URLconf
 from django.urls import path
 from django.contrib import admin
 from django.urls import path, include
+from core.cache_diagnostics import redis_cache_check
 from core.admin_views import (
     dashboard,
     bookings,
@@ -222,6 +223,11 @@ urlpatterns = [
         name="admin-delete-subscriber",
     ),
 
+    path(
+        "admin/cache-diagnostics/",
+        redis_cache_check,
+        name="admin-cache-diagnostics",
+    ),
 
     path("admin/", admin.site.urls),
 ]

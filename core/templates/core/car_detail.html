@@ -413,7 +413,12 @@
 
 
 
-            <form id="detailBookingForm">
+            <form
+                    id="detailBookingForm"
+                    method="POST"
+                    action="{% url 'create_booking' car.id %}"
+            >
+                {% csrf_token %}
 
                 <div class="booking-dates">
 
@@ -471,9 +476,8 @@
                         <input
                                 type="text"
                                 id="pickupLocation"
-                                name="pickup_location"
-                                placeholder="Enter pickup location"
-                                required>
+                                value="FAST CARS Office"
+                                readonly>
 
                     </div>
 

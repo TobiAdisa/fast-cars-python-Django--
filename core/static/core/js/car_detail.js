@@ -315,37 +315,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-
     const bookingForm =
         document.getElementById("detailBookingForm");
-
 
     if (bookingForm) {
 
         bookingForm.addEventListener("submit", function (event) {
 
-            event.preventDefault();
-
             if (!bookingForm.reportValidity()) {
+                event.preventDefault();
                 return;
             }
 
             if (getRentalDays() <= 0) {
+
+                event.preventDefault();
 
                 alert(
                     "Please select a valid pickup and return date."
                 );
 
                 return;
-
             }
 
-            alert(
-                "Your estimated rental cost is " +
-                rentalTotal.textContent +
-                ". Your booking has not yet been submitted."
-            );
-
+            // Allow the form to submit normally to Django.
+            // Django will calculate and save the actual booking.
         });
 
     }
