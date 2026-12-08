@@ -17,14 +17,6 @@
 </head>
 <body>
 
-{% if messages %}
-{% for message in messages %}
-<div class="form-message {{ message.tags }}">
-    {{ message }}
-</div>
-{% endfor %}
-{% endif %}
-
 <!-- PENDING BOOKING BAR -->
 {% if pending_booking %}
 <div class="pending-bar">
@@ -289,6 +281,19 @@
 {% endif %}
 <script>
     document.addEventListener('DOMContentLoaded', function () {
+    // Django flash message handling
+document.querySelectorAll('.flash-message').forEach(message => {
+    const closeButton = message.querySelector('.flash-close');
+
+    const dismissMessage = () => {
+        message.classList.add('hide');
+        setTimeout(() => message.remove(), 300);
+    };
+
+    closeButton.addEventListener('click', dismissMessage);
+
+    setTimeout(dismissMessage, 5000);
+});
         // 1. User Dropdown
         const trigger = document.getElementById('userMenuTrigger');
         const dropdown = document.getElementById('userDropdown');
