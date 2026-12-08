@@ -837,3 +837,98 @@ img {
         grid-template-columns: 1fr;
     }
 }
+
+/* Django Flash Messages */
+.flash-messages-container {
+    position: fixed;
+    top: 90px;
+    right: 30px;
+    z-index: 9999;
+    width: min(420px, calc(100% - 40px));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.flash-message {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+    animation: flashSlideIn 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.flash-message.success {
+    border-left-color: #16a34a;
+}
+
+.flash-message.error {
+    border-left-color: #dc2626;
+}
+
+.flash-message.warning {
+    border-left-color: #f59e0b;
+}
+
+.flash-message.info {
+    border-left-color: #2563eb;
+}
+
+.flash-message.success > i {
+    color: #16a34a;
+}
+
+.flash-message.error > i {
+    color: #dc2626;
+}
+
+.flash-message.warning > i {
+    color: #f59e0b;
+}
+
+.flash-message.info > i {
+    color: #2563eb;
+}
+
+.flash-close {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: var(--grey);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+}
+
+.flash-message.hide {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+@keyframes flashSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .flash-messages-container {
+        top: 80px;
+        right: 15px;
+        width: calc(100% - 30px);
+    }
+}
